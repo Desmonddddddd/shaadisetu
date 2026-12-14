@@ -1,9 +1,15 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { VendorRowCard } from "./VendorRowCard";
 import { makeVendor } from "@/test/fixtures";
 import { CompareProvider } from "@/context/CompareContext";
+
+// The card contains SaveButton, which needs the app router and a server action.
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
+}));
+vi.mock("@/lib/actions/saved", () => ({ toggleSaveVendor: vi.fn() }));
 
 const v = makeVendor();
 
