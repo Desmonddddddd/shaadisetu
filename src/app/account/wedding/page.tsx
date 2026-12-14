@@ -20,7 +20,7 @@ export default async function WeddingMicrositePage() {
         </h1>
         <p className="text-sm text-ink-soft font-light">
           A shareable URL for your guests with event details, venues, and dress
-          code. RSVP collection coming next.
+          code.
         </p>
       </div>
       <SiteEditor

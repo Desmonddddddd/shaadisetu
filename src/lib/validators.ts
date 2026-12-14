@@ -156,12 +156,3 @@ export const weddingSiteSchema = z.object({
   isPublic: z.boolean(),
 });
 export type WeddingSiteInput = z.infer<typeof weddingSiteSchema>;
-
-export const rsvpSchema = z.object({
-  rsvpToken: z.string().trim().min(8).max(40),
-  status: z.enum(["yes", "no", "maybe"]),
-  plusOnes: z.number().int().min(0).max(8).optional(),
-  dietary: z.string().trim().max(120).optional(),
-  notes: z.string().trim().max(500).optional(),
-});
-export type RsvpInput = z.infer<typeof rsvpSchema>;

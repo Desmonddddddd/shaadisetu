@@ -8,10 +8,13 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const site = await getPublicSiteBySlug(slug);
-  if (!site) return { title: "Not found | ShaadiSetu" };
+  // Couple sites carry names, venues and dates: keep them out of search engines.
+  const robots = { index: false, follow: false };
+  if (!site) return { title: "Not found | ShaadiSetu", robots };
   return {
     title: `${site.coupleNames} — ${site.headline} | ShaadiSetu`,
     description: `${site.coupleNames}'s wedding events and venues.`,
+    robots,
   };
 }
 

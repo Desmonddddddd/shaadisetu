@@ -68,23 +68,3 @@ export async function upsertSite(userId: string, data: SitePayload) {
     },
   });
 }
-
-export async function recordRSVP(input: {
-  rsvpToken: string;
-  status: "yes" | "no" | "maybe";
-  plusOnes?: number;
-  dietary?: string;
-  notes?: string;
-}) {
-  const guest = await db.guest.findUnique({ where: { rsvpToken: input.rsvpToken } });
-  if (!guest) return null;
-  return db.guest.update({
-    where: { id: guest.id },
-    data: {
-      rsvpStatus: input.status,
-      plusOnes: input.plusOnes ?? guest.plusOnes,
-      dietary: input.dietary ?? guest.dietary,
-      notes: input.notes ?? guest.notes,
-    },
-  });
-}
