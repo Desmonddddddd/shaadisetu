@@ -19,7 +19,7 @@ Tone of the site: calm, editorial, serif-display, cream/ink/champagne/bordeaux.
 - Finance (/finance) — Wedding insurance & wedding-loan guidance.
 - Legal: /privacy, /terms, /cookies, /refund.
 - Blog (/blog) — written guides.
-- About (/about), Login (/login), Sign up (/signup), Account (/account), Membership (/membership).
+- About (/about), Sign in or join (/welcome), Account (/account).
 
 ## Categories (16 total at /categories)
 Venues & Locations, Decor & Setup, Catering & Food, Photography & Media,
@@ -70,7 +70,7 @@ Two forms feed the same inbox (hello@shaadisetu.com):
 Both submit asynchronously; the user sees "Request submitted" and the team replies within ~48h.
 
 ## Membership / Account
-Sign in at /login, sign up at /signup, manage profile at /account.
+Sign in at /account/login, sign up at /account/signup, manage profile at /account.
 Membership tiers documented at /membership.
 `.trim();
 

@@ -365,7 +365,7 @@ export default function CategoryDetailPage({
                 Join ShaadiSetu and reach thousands of couples looking for your services.
               </p>
               <Link
-                href="/signup/vendor"
+                href="/vendor/signup"
                 className={`mt-4 inline-block px-6 py-2.5 text-sm font-semibold text-white rounded-lg transition-opacity hover:opacity-90 shadow-sm ${
                   isPremium
                     ? "bg-gradient-to-r from-amber-500 to-orange-500"
