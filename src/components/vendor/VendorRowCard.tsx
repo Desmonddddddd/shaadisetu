@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { Vendor } from "@/types/vendor";
 import { useCompare } from "@/context/CompareContext";
+import { SampleListingTag } from "@/components/vendor/SampleListingTag";
 import { SaveButton } from "@/components/account/SaveButton";
 
 interface Props {
@@ -43,11 +44,8 @@ export function VendorRowCard({ vendor, isAuthed = false, initialSaved = false }
           {vendor.tags.join(" · ")}
         </p>
         <p className="text-sm text-ink-soft mt-2 flex items-center gap-3">
-          <span className="text-bordeaux">★ {vendor.rating}</span>
-          <span className="text-ink-soft/30">|</span>
-          <span>{vendor.reviewCount} reviews</span>
-          <span className="text-ink-soft/30">|</span>
           <span className="font-medium">{vendor.priceRange}</span>
+          <SampleListingTag vendor={vendor} />
         </p>
       </div>
 

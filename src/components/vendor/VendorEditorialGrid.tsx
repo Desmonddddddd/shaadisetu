@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { Vendor } from "@/types/vendor";
+import { SampleListingTag } from "@/components/vendor/SampleListingTag";
 import { useCompare } from "@/context/CompareContext";
 
 interface Props {
@@ -63,14 +64,7 @@ function VendorEditorialCard({ vendor, index }: { vendor: Vendor; index: number 
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        {vendor.verified && (
-          <span className="absolute top-2.5 left-2.5 text-[0.55rem] uppercase tracking-[0.2em] px-2 py-0.5 bg-cream/95 text-bordeaux">
-            Verified
-          </span>
-        )}
-        <span className="absolute top-2.5 right-2.5 text-[0.6rem] tracking-[0.1em] px-2 py-0.5 bg-ink/85 text-cream backdrop-blur-sm">
-          ★ {vendor.rating.toFixed(1)}
-        </span>
+        <SampleListingTag vendor={vendor} className="absolute top-2.5 left-2.5" />
       </Link>
 
       <div className="p-4 flex flex-col gap-2 flex-1">
@@ -89,8 +83,6 @@ function VendorEditorialCard({ vendor, index }: { vendor: Vendor; index: number 
         <div className="flex items-center justify-between mt-auto pt-2.5 border-t border-ink/8">
           <div className="text-[0.7rem] text-ink-soft min-w-0">
             <span className="font-medium text-ink">{vendor.priceRange}</span>
-            <span className="text-ink/20 mx-1.5">·</span>
-            <span>{vendor.reviewCount} reviews</span>
           </div>
           <button
             type="button"

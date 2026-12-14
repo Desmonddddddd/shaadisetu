@@ -7,9 +7,8 @@ import { VendorProfileHero } from "@/components/vendor/VendorProfileHero";
 import { VendorPortfolio } from "@/components/vendor/VendorPortfolio";
 import { VendorPackages } from "@/components/vendor/VendorPackages";
 import { VendorAvailabilityCalendar } from "@/components/vendor/VendorAvailabilityCalendar";
-import { VendorReviews } from "@/components/vendor/VendorReviews";
 import { VendorEnquiryRail } from "@/components/vendor/VendorEnquiryRail";
-import { VendorServicesList } from "@/components/vendor/VendorServicesList";
+import { isSampleListing } from "@/lib/sample-listing";
 
 export async function generateMetadata({
   params,
@@ -44,19 +43,22 @@ export default async function VendorProfile({
       <div className="space-y-8 min-w-0">
         <VendorProfileHero
           vendor={vendor}
-          stats={vendor.stats}
           isAuthed={!!userSess}
           initialSaved={initialSaved}
         />
+        {isSampleListing(vendor) && (
+          <p className="border border-champagne bg-cream-soft p-4 text-sm text-ink-soft">
+            This is a sample listing that shows what a vendor profile looks like.
+            It is not a real business, and its photos, prices and dates are made up.
+          </p>
+        )}
         <section>
           <h2 className="text-lg font-semibold text-slate-900 mb-2">About</h2>
           <p className="text-slate-700">{vendor.description}</p>
         </section>
         <VendorPortfolio images={vendor.portfolio} />
-        <VendorServicesList vendor={vendor} />
         <VendorPackages packages={vendor.packages} />
         <VendorAvailabilityCalendar bookedDates={bookedDates} />
-        <VendorReviews reviews={vendor.reviews} />
       </div>
       <VendorEnquiryRail vendor={vendor} />
     </main>

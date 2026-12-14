@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { SampleListingTag } from "@/components/vendor/SampleListingTag";
+import { isSampleListing } from "@/lib/sample-listing";
 import { useCompare } from "@/context/CompareContext";
 import type { VendorWithProfile } from "@/types/vendor";
 
@@ -39,17 +41,15 @@ export function ComparisonTable({ vendors }: Props) {
           <div key={v.id} className="space-y-1">
             <div className="aspect-[4/3] bg-gradient-to-br from-shaadi-light to-shaadi-rose rounded-lg" aria-hidden />
             <h3 className="font-semibold text-slate-900 truncate">{v.name}</h3>
+            <SampleListingTag vendor={v} />
             <button onClick={() => remove(v.id)} className="text-xs text-slate-500 hover:text-red-700">Remove</button>
           </div>
         ))}
       </div>
 
-      <Row label="Rating" render={(v) => <>⭐ {v.rating} ({v.reviewCount})</>} />
       <Row label="Starting price" render={(v) => formatINR(v.packages[0]?.price ?? 0)} />
       <Row label="City" render={(v) => v.city.name} />
-      <Row label="Experience" render={(v) => `${v.yearsExperience} yrs`} />
-      <Row label="Verified" render={(v) => (v.verified ? "✓ Yes" : "—")} />
-      <Row label="Response time" render={(v) => v.stats?.responseTime ?? "—"} />
+      <Row label="Experience" render={(v) => (isSampleListing(v) ? "—" : `${v.yearsExperience} yrs`)} />
       <Row label="Tags" render={(v) => v.tags.join(", ")} />
 
       <div className="grid items-stretch gap-3 pt-4" style={{ gridTemplateColumns: cols }}>

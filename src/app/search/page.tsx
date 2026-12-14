@@ -12,7 +12,6 @@ interface SearchParams {
   q?: string;
   city?: string;
   category?: string;
-  rating?: string;
   price?: string;
 }
 
@@ -22,14 +21,11 @@ export default async function SearchPage({
   searchParams: Promise<SearchParams>;
 }) {
   const sp = await searchParams;
-  const minRating = sp.rating ? Number(sp.rating) : undefined;
-
   const [vendors, cities, categories, priceRanges] = await Promise.all([
     searchVendors({
       q: sp.q,
       cityId: sp.city,
       categoryId: sp.category,
-      minRating: Number.isFinite(minRating) ? minRating : undefined,
       priceRange: sp.price,
     }),
     db.city.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true, state: true } }),
@@ -59,7 +55,7 @@ export default async function SearchPage({
             cities={cities}
             categories={categories}
             priceRanges={priceRanges}
-            current={{ city: sp.city, category: sp.category, rating: sp.rating, price: sp.price }}
+            current={{ city: sp.city, category: sp.category, price: sp.price }}
           />
         </Suspense>
         <div>

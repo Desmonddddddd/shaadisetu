@@ -67,7 +67,7 @@ async function fetchLiveVendors(): Promise<Vendor[]> {
     FROM "Vendor" v
     JOIN "City" c ON c."id" = v."cityId"
     WHERE v."moderationState" = 'live'
-    ORDER BY v."rating" DESC, v."reviewCount" DESC
+    ORDER BY v."name" ASC
   `);
   return rows.map(rowToVendor);
 }
@@ -81,7 +81,7 @@ export interface BudgetTierBucket {
 /**
  * For a budget tier, compute the per-category rupee allowance and return
  * vendors whose estimated total fits within that allowance, grouped per
- * category. Sorted by rating, capped per category.
+ * category. Sorted by name, capped per category.
  */
 export async function getVendorsForBudgetTier(
   tier: BudgetTier,

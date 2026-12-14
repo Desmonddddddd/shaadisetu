@@ -5,7 +5,6 @@ export interface SearchParams {
   q?: string;
   cityId?: string;
   categoryId?: string;
-  minRating?: number;
   priceRange?: string;
   limit?: number;
 }
@@ -42,8 +41,10 @@ function decodeTags(tagsJson: string): string[] {
 
 /**
  * Search vendors with optional full-text query + filters.
- * - When `q` is given: ranks by tsvector match, then rating.
- * - When `q` is empty: filters only, sorts by rating desc.
+ * - When `q` is given: ranks by tsvector match, then name.
+ * - When `q` is empty: filters only, sorts by name.
+ *
+ * Ratings are not used: there is no review system behind the stored values.
  *
  * Uses parameterised raw SQL via Prisma.$queryRaw to leverage the GIN
  * tsvector index (Prisma's typed query builder doesn't expose tsvector
@@ -64,7 +65,6 @@ export async function searchVendors(params: SearchParams): Promise<Vendor[]> {
 
   if (params.cityId) conds.push(`v."cityId" = ${bind(params.cityId)}`);
   if (params.categoryId) conds.push(`v."categoryId" = ${bind(params.categoryId)}`);
-  if (typeof params.minRating === "number") conds.push(`v."rating" >= ${bind(params.minRating)}`);
   if (params.priceRange) conds.push(`v."priceRange" = ${bind(params.priceRange)}`);
 
   let rankExpr = `1.0`;
@@ -89,7 +89,7 @@ export async function searchVendors(params: SearchParams): Promise<Vendor[]> {
     FROM "Vendor" v
     JOIN "City" c ON c."id" = v."cityId"
     WHERE ${where}
-    ORDER BY "rank" DESC, v."rating" DESC, v."reviewCount" DESC
+    ORDER BY "rank" DESC, v."name" ASC
     LIMIT ${limitParam}
   `;
 

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { useVendorFilters, applyFilters, FilterState } from "./useVendorFilters";
+import { useVendorFilters, applyFilters } from "./useVendorFilters";
 import { makeVendor } from "@/test/fixtures";
 
 const replaceMock = vi.fn();
@@ -18,35 +18,36 @@ beforeEach(() => {
 });
 
 const photog = [
-  makeVendor({ id: "v1", rating: 4.9, reviewCount: 200, priceRange: "₹50K-₹1L" }),
-  makeVendor({ id: "v2", rating: 4.6, reviewCount: 80, priceRange: "₹1L-₹2L" }),
-  makeVendor({ id: "v3", rating: 4.3, reviewCount: 50, priceRange: "₹2L+" }),
+  makeVendor({ id: "v1", priceRange: "₹2L+" }),
+  makeVendor({ id: "v2", priceRange: "₹50K-₹1L" }),
+  makeVendor({ id: "v3", priceRange: "₹1L-₹2L" }),
 ];
 
 describe("applyFilters", () => {
-  it("filters by min rating", () => {
-    const out = applyFilters(photog, { rating: 4.7 } as FilterState);
-    expect(out.every((v) => v.rating >= 4.7)).toBe(true);
+  it("keeps the given order by default", () => {
+    const out = applyFilters(photog, { sort: "default" });
+    expect(out.map((v) => v.id)).toEqual(["v1", "v2", "v3"]);
   });
-  it("sorts by rating desc", () => {
-    const out = applyFilters(photog, { sort: "rating" } as FilterState);
-    for (let i = 1; i < out.length; i++) expect(out[i - 1].rating).toBeGreaterThanOrEqual(out[i].rating);
+  it("sorts by price", () => {
+    const out = applyFilters(photog, { sort: "price-asc" });
+    expect(out.map((v) => v.id)).toEqual(["v2", "v3", "v1"]);
   });
-  it("ignores invalid rating", () => {
-    const out = applyFilters(photog, { rating: NaN } as FilterState);
-    expect(out.length).toBe(photog.length);
+  it("filters by budget label", () => {
+    const out = applyFilters(photog, { sort: "default", budget: "₹2L+" });
+    expect(out.map((v) => v.id)).toEqual(["v1"]);
   });
 });
 
 describe("useVendorFilters", () => {
-  it("reads rating from URL", () => {
-    searchParams = new URLSearchParams("rating=4");
-    const { result } = renderHook(() => useVendorFilters());
-    expect(result.current.filters.rating).toBe(4);
+  it("reads sort from URL and ignores the removed rating sort", () => {
+    searchParams = new URLSearchParams("sort=price-desc");
+    expect(renderHook(() => useVendorFilters()).result.current.filters.sort).toBe("price-desc");
+    searchParams = new URLSearchParams("sort=rating");
+    expect(renderHook(() => useVendorFilters()).result.current.filters.sort).toBe("default");
   });
   it("setFilter calls router.replace with new param", () => {
     const { result } = renderHook(() => useVendorFilters());
-    act(() => result.current.setFilter("rating", 4.5));
-    expect(replaceMock).toHaveBeenCalledWith(expect.stringContaining("rating=4.5"));
+    act(() => result.current.setFilter("sort", "price-asc"));
+    expect(replaceMock).toHaveBeenCalledWith(expect.stringContaining("sort=price-asc"));
   });
 });

@@ -13,8 +13,8 @@ function decodeTags(tagsJson: string): string[] {
 
 export default async function TopVendors() {
   const rows = await db.vendor.findMany({
-    where: { verified: true, rating: { gte: 4.7 } },
-    orderBy: [{ rating: "desc" }, { reviewCount: "desc" }],
+    where: { moderationState: "live" },
+    orderBy: [{ name: "asc" }],
     take: 6,
     include: {
       city: { select: { name: true } },
@@ -25,5 +25,6 @@ export default async function TopVendors() {
     vendor: { ...r, tags: decodeTags(r.tags) } as Vendor,
     categoryName: r.category.name,
   }));
+  if (vendors.length === 0) return null;
   return <TopVendorsClient vendors={vendors} />;
 }

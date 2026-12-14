@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { Vendor } from "@/types/vendor";
+import { isSampleListing } from "@/lib/sample-listing";
 import { useEnquiry } from "@/hooks/useEnquiry";
 import { enquirySchema } from "@/lib/validators";
 
@@ -23,7 +24,9 @@ export function VendorEnquiryRail({ vendor }: { vendor: Vendor }) {
       <aside className="lg:sticky lg:top-20 bg-shaadi-cream border border-shaadi-light rounded-xl p-5">
         <h2 className="font-semibold text-slate-900">We&apos;ve sent your enquiry 🎉</h2>
         <p className="text-sm text-slate-700 mt-2">
-          {vendor.name} will reach out within 24 hours. We&apos;ve saved this enquiry to your browser too.
+          {isSampleListing(vendor)
+            ? "This was a sample listing, so no vendor will reply."
+            : "We've saved this enquiry to your browser too."}
         </p>
         <button onClick={reset} className="text-sm text-shaadi-deep underline mt-3">
           Send another enquiry
@@ -48,6 +51,11 @@ export function VendorEnquiryRail({ vendor }: { vendor: Vendor }) {
   return (
     <aside className="lg:sticky lg:top-20 bg-shaadi-cream border border-shaadi-light rounded-xl p-5 space-y-3">
       <h2 className="font-semibold text-slate-900">Send Enquiry</h2>
+      {isSampleListing(vendor) && (
+        <p className="text-xs text-slate-600">
+          This is a sample listing, not a real business, so nobody there will reply.
+        </p>
+      )}
       <form onSubmit={onSubmit} className="space-y-3" noValidate>
         <Field label="Name" id="name" error={errors.name}>
           <input id="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getUserSessionOrRedirect } from "@/lib/auth/session";
 import { getSavedVendors } from "@/lib/queries/saved";
+import { SampleListingTag } from "@/components/vendor/SampleListingTag";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function SavedVendorsPage() {
                 </p>
               </div>
               <div className="text-right text-sm shrink-0">
-                <span className="text-slate-700">★ {vendor.rating.toFixed(1)}</span>
+                <SampleListingTag vendor={vendor} />
                 <p className="text-xs text-slate-500">{vendor.priceRange}</p>
               </div>
             </li>

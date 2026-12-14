@@ -15,11 +15,6 @@ export function VendorPackages({ packages }: { packages: Package[] }) {
               p.popular ? "border-shaadi-deep bg-shaadi-light" : "border-gray-200 bg-white"
             }`}
           >
-            {p.popular && (
-              <span className="absolute -top-2 left-4 text-[10px] bg-shaadi-deep text-white px-2 py-0.5 rounded-full uppercase">
-                Most Popular
-              </span>
-            )}
             <h3 className="text-sm uppercase text-slate-500">{p.tier}</h3>
             <div className="text-xl font-semibold text-slate-900 mt-1">{p.name}</div>
             <div className="text-2xl font-bold text-shaadi-deep mt-2">{formatINR(p.price)}</div>

@@ -20,16 +20,9 @@ interface Props {
   current: {
     city?: string;
     category?: string;
-    rating?: string;
     price?: string;
   };
 }
-
-const RATINGS = [
-  { v: "4.5", label: "4.5+" },
-  { v: "4", label: "4+" },
-  { v: "3.5", label: "3.5+" },
-];
 
 export function SearchFacets({ cities, categories, priceRanges, current }: Props) {
   const router = useRouter();
@@ -49,7 +42,7 @@ export function SearchFacets({ cities, categories, priceRanges, current }: Props
     router.push(`/search?${next.toString()}`);
   }
 
-  const hasFilters = current.city || current.category || current.rating || current.price;
+  const hasFilters = current.city || current.category || current.price;
 
   return (
     <aside className="space-y-5 text-sm">
@@ -76,30 +69,6 @@ export function SearchFacets({ cities, categories, priceRanges, current }: Props
             ...cities.map((c) => ({ value: c.id, label: `${c.name}, ${c.state}` })),
           ]}
         />
-      </Section>
-
-      <Section title="Rating">
-        <div className="space-y-1">
-          {RATINGS.map((r) => (
-            <label key={r.v} className="flex items-center gap-2">
-              <input
-                type="radio"
-                name="rating"
-                checked={current.rating === r.v}
-                onChange={() => setFacet("rating", r.v)}
-              />
-              {r.label} stars
-            </label>
-          ))}
-          {current.rating && (
-            <button
-              onClick={() => setFacet("rating", undefined)}
-              className="text-xs text-slate-500 underline"
-            >
-              clear
-            </button>
-          )}
-        </div>
       </Section>
 
       <Section title="Price range">

@@ -18,7 +18,7 @@ describe("VendorListingFilters", () => {
     expect(screen.getByText(/Sort/)).toBeInTheDocument();
   });
 
-  it("Clear all hidden when no filters set (default sort=popularity)", () => {
+  it("Clear all hidden when no filters set (default sort)", () => {
     render(<VendorListingFilters cityName="Mumbai" categoryName="Photography" />);
     expect(screen.queryByRole("button", { name: /clear all/i })).not.toBeInTheDocument();
   });

@@ -4,10 +4,10 @@ test("browse listing then open vendor profile", async ({ page }) => {
   await page.goto("/vendors/mumbai/photography");
   await expect(page.getByRole("heading", { name: /Photography/i })).toBeVisible();
 
-  // Apply rating filter
-  await page.getByRole("button", { name: /Rating/i }).click();
-  await page.getByRole("menuitem", { name: /4\.5\+ stars/i }).click();
-  await expect(page).toHaveURL(/rating=4\.5/);
+  // Sort by price
+  await page.getByRole("button", { name: /Sort/i }).click();
+  await page.getByRole("menuitem", { name: /low to high/i }).click();
+  await expect(page).toHaveURL(/sort=price-asc/);
 
   // Open first vendor
   const firstVendor = page.locator("article").first();

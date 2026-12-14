@@ -4,24 +4,22 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { z } from "zod";
 import type { Vendor } from "@/types/vendor";
 
-export type SortKey = "popularity" | "rating" | "price-asc" | "price-desc";
+export type SortKey = "default" | "price-asc" | "price-desc";
 
 export interface FilterState {
   budget?: string;     // raw label, matched against vendor.priceRange
-  rating?: number;
   date?: string;       // ISO YYYY-MM-DD
   sort: SortKey;
 }
 
 const filterSchema = z.object({
   budget: z.string().optional().catch(undefined),
-  rating: z.coerce.number().min(0).max(5).optional().catch(undefined),
   date: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .optional()
     .catch(undefined),
-  sort: z.enum(["popularity", "rating", "price-asc", "price-desc"]).catch("popularity"),
+  sort: z.enum(["default", "price-asc", "price-desc"]).catch("default"),
 });
 
 function parseLow(range: string): number {
@@ -36,22 +34,10 @@ function parseLow(range: string): number {
 
 export function applyFilters(vendors: Vendor[], f: FilterState): Vendor[] {
   let out = vendors.slice();
-  if (typeof f.rating === "number" && !Number.isNaN(f.rating)) {
-    out = out.filter((v) => v.rating >= f.rating!);
-  }
   if (f.budget) out = out.filter((v) => v.priceRange === f.budget);
 
-  // Build the secondary comparator from the chosen sort key.
-  const secondary = (() => {
-    switch (f.sort) {
-      case "rating":     return (a: Vendor, b: Vendor) => b.rating - a.rating;
-      case "price-asc":  return (a: Vendor, b: Vendor) => parseLow(a.priceRange) - parseLow(b.priceRange);
-      case "price-desc": return (a: Vendor, b: Vendor) => parseLow(b.priceRange) - parseLow(a.priceRange);
-      default:           return (a: Vendor, b: Vendor) => b.reviewCount - a.reviewCount;
-    }
-  })();
-
-  out.sort(secondary);
+  if (f.sort === "price-asc") out.sort((a, b) => parseLow(a.priceRange) - parseLow(b.priceRange));
+  if (f.sort === "price-desc") out.sort((a, b) => parseLow(b.priceRange) - parseLow(a.priceRange));
   return out;
 }
 
@@ -63,7 +49,6 @@ export function useVendorFilters() {
   const filters: FilterState = useMemo(() => {
     const raw = {
       budget: params.get("budget") ?? undefined,
-      rating: params.get("rating") ?? undefined,
       date: params.get("date") ?? undefined,
       sort: params.get("sort") ?? undefined,
     };

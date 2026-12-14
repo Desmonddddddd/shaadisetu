@@ -1,5 +1,6 @@
 "use client";
 
+import { SampleListingTag } from "@/components/vendor/SampleListingTag";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { CONCIERGE_QUESTIONS, type ChoiceOption } from "@/data/conciergeQuestions";
@@ -404,7 +405,7 @@ function PlanResults({
         <div className="mt-12">
           <p className="eyebrow"><span className="eyebrow-num">★</span>Your priorities, vendor by vendor</p>
           <h4 className="font-serif-display text-2xl md:text-3xl text-ink mt-3 leading-tight">
-            We&apos;d book these first.
+            Start with these.
           </h4>
           <SectionDivider className="mt-4" />
 
@@ -506,12 +507,7 @@ function PriorityBlock({ pick }: { pick: import("@/lib/actions/concierge").Prior
                     {v.description}
                   </p>
                 </div>
-                <div className="text-right shrink-0">
-                  <p className="text-champagne text-sm">★ {v.rating.toFixed(1)}</p>
-                  <p className="text-[0.6rem] uppercase tracking-[0.2em] text-ink-soft mt-1">
-                    {v.reviewCount} reviews
-                  </p>
-                </div>
+                <SampleListingTag vendor={v} className="shrink-0" />
               </Link>
             </li>
           ))}
@@ -544,6 +540,7 @@ function CompactPick({ pick }: { pick: import("@/lib/actions/concierge").Priorit
           <p className="text-[0.6rem] uppercase tracking-[0.2em] text-ink-soft mt-0.5">
             {top.city.name} · {top.priceRange}
           </p>
+          <SampleListingTag vendor={top} className="mt-1" />
           {pick.vendors.length > 1 && (
             <p className="mt-2 text-[0.6rem] uppercase tracking-[0.2em] text-bordeaux editorial-link">
               + {pick.vendors.length - 1} more

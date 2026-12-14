@@ -7,10 +7,8 @@ interface Props {
   categoryName: string;
 }
 
-const RATINGS = [4.5, 4, 3.5];
 const SORT_OPTIONS: { v: SortKey; label: string }[] = [
-  { v: "popularity", label: "Popularity" },
-  { v: "rating", label: "Top rated" },
+  { v: "default", label: "Name" },
   { v: "price-asc", label: "Price: low to high" },
   { v: "price-desc", label: "Price: high to low" },
 ];
@@ -27,7 +25,7 @@ export function VendorListingFilters({ cityName, categoryName }: Props) {
   const { filters, setFilter, clear } = useVendorFilters();
   const [open, setOpen] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const hasFilters = !!(filters.budget || filters.rating || filters.date) || filters.sort !== "popularity";
+  const hasFilters = !!(filters.budget || filters.date) || filters.sort !== "default";
 
   useEffect(() => {
     if (open === null) return;
@@ -56,34 +54,6 @@ export function VendorListingFilters({ cityName, categoryName }: Props) {
 
       <FilterChip
         label={
-          filters.rating ? (
-            <>
-              <span aria-hidden>⭐</span> {filters.rating}+
-            </>
-          ) : (
-            <>
-              <span aria-hidden>⭐</span> Rating
-            </>
-          )
-        }
-        active={!!filters.rating}
-        onOpen={() => setOpen(open === "rating" ? null : "rating")}
-        isOpen={open === "rating"}
-      >
-        {RATINGS.map((r) => (
-          <button
-            key={r}
-            role="menuitem"
-            onClick={() => { setFilter("rating", r); setOpen(null); }}
-            className="block w-full text-left px-3 py-1.5 hover:bg-shaadi-light text-sm"
-          >
-            {r}+ stars
-          </button>
-        ))}
-      </FilterChip>
-
-      <FilterChip
-        label={
           filters.date ? (
             <>
               <span aria-hidden>📅</span> {filters.date}
@@ -108,7 +78,7 @@ export function VendorListingFilters({ cityName, categoryName }: Props) {
 
       <FilterChip
         label={`Sort: ${SORT_OPTIONS.find((s) => s.v === filters.sort)?.label}`}
-        active={filters.sort !== "popularity"}
+        active={filters.sort !== "default"}
         onOpen={() => setOpen(open === "sort" ? null : "sort")}
         isOpen={open === "sort"}
       >
