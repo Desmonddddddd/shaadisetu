@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FEATURES } from "@/lib/features";
 import { MuhuratFinder } from "@/components/muhurat/MuhuratFinder";
 
 export const metadata = {
@@ -30,22 +31,24 @@ export default function MuhuratPage() {
           </div>
           <h1 className="fade-up stagger-1 font-serif-display text-4xl md:text-6xl text-cream leading-[1.05]">
             Auspicious dates.{" "}
-            <span className="italic text-champagne">Picked from the Panchang.</span>
+            <span className="italic text-champagne">For planning ahead.</span>
           </h1>
           <p className="fade-up stagger-2 mt-5 text-cream/80 max-w-2xl mx-auto font-light text-sm md:text-base">
             Curated shubh muhurat dates for vivah, sagai, and griha pravesh
             across 2026 and 2027. Every date listed with its tithi, nakshatra,
             and paksha — so you know <em>why</em> it&apos;s auspicious, not just that it is.
           </p>
-          <div className="fade-up stagger-3 mt-7 flex items-center justify-center gap-3 text-[0.7rem] uppercase tracking-[0.22em]">
-            <Link href="/muhurat/match" className="text-cream/90 hover:text-champagne transition-colors">
-              Match Kundlis →
-            </Link>
-            <span className="text-cream/30">·</span>
-            <Link href="/muhurat/reading" className="text-cream/90 hover:text-champagne transition-colors">
-              Read your chart →
-            </Link>
-          </div>
+          {FEATURES.kundli && (
+            <div className="fade-up stagger-3 mt-7 flex items-center justify-center gap-3 text-[0.7rem] uppercase tracking-[0.22em]">
+              <Link href="/muhurat/match" className="text-cream/90 hover:text-champagne transition-colors">
+                Match Kundlis →
+              </Link>
+              <span className="text-cream/30">·</span>
+              <Link href="/muhurat/reading" className="text-cream/90 hover:text-champagne transition-colors">
+                Read your chart →
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 

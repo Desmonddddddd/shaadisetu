@@ -1,5 +1,6 @@
 "use client";
 
+import { FEATURES } from "@/lib/features";
 import { useMemo, useState } from "react";
 import {
   CEREMONY_LABELS,
@@ -181,12 +182,14 @@ function MuhuratCard({ muhurat, index }: { muhurat: Muhurat; index: number }) {
         </p>
       )}
 
-      <a
-        href={`/muhurat/match`}
-        className="mt-4 inline-block text-[0.62rem] uppercase tracking-[0.2em] text-bordeaux hover:text-ink transition-colors"
-      >
-        Match kundlis for this date →
-      </a>
+      {FEATURES.kundli && (
+        <a
+          href={`/muhurat/match`}
+          className="mt-4 inline-block text-[0.62rem] uppercase tracking-[0.2em] text-bordeaux hover:text-ink transition-colors"
+        >
+          Match kundlis for this date →
+        </a>
+      )}
     </article>
   );
 }

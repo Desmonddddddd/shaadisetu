@@ -6,6 +6,7 @@ import { RevealOnScroll } from "@/components/editorial/RevealOnScroll";
 import { FadeOnScroll } from "@/components/editorial/FadeOnScroll";
 import { CountUp } from "@/components/editorial/CountUp";
 import { LiveCounter } from "@/components/editorial/LiveCounter";
+import { FEATURES } from "@/lib/features";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export const metadata = {
 // Filter-chip labels are derived from the section eyebrows; we add Stories
 // and Voices manually so the chips advertise the merged sections too.
 const EXTRA_CHIPS = [
-  { slug: "stories", label: "Stories" },
+  ...(FEATURES.stories ? [{ slug: "stories", label: "Stories" }] : []),
   { slug: "voices", label: "Voices" },
 ];
 
@@ -148,7 +149,7 @@ export default async function WallPage() {
       ))}
 
       {/* STORIES — diaries woven in */}
-      <StoriesSection />
+      {FEATURES.stories && <StoriesSection />}
 
       {/* PRACTICAL SECTIONS — Must-haves */}
       {practicalSections.map((section, i) => (

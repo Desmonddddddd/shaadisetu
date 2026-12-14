@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
+import { FEATURES } from "@/lib/features";
 import { kundliMatchInputSchema } from "@/lib/validators";
 import { getGunaMilan } from "@/lib/prokerala";
 import {
@@ -12,6 +13,8 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
+  if (!FEATURES.kundli) return new NextResponse(null, { status: 404 });
+
   const limit = rateLimit(`${getClientIp(request)}:astro-match`, 10, 5 * 60 * 1000);
   if (!limit.allowed) {
     return NextResponse.json(

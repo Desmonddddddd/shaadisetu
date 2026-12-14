@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
+import { FEATURES } from "@/lib/features";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import {
@@ -28,6 +29,8 @@ interface RawTagRow {
 }
 
 export async function POST(request: Request) {
+  if (!FEATURES.discover) return new NextResponse(null, { status: 404 });
+
   const limit = rateLimit(`${getClientIp(request)}:discover`, 10, 5 * 60 * 1000);
   if (!limit.allowed) {
     return NextResponse.json(

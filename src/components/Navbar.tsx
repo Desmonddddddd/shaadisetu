@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
+import { FEATURES } from "@/lib/features";
 
 interface NavbarProps {
   userInitials?: string | null;
@@ -43,7 +44,7 @@ export default function Navbar({ userInitials }: NavbarProps = {}) {
               { label: "Planning", href: "/plan" },
               { label: "Functions", href: "/functions" },
               { label: "ShaadiWall", href: "/wall" },
-              { label: "Stories", href: "/stories" },
+              ...(FEATURES.stories ? [{ label: "Stories", href: "/stories" }] : []),
               { label: "Muhurat", href: "/muhurat" },
               { label: "Finance", href: "/finance" },
             ].map((link) => (

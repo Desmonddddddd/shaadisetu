@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { FEATURES } from "@/lib/features";
 
 interface Path {
   number: string;
@@ -45,11 +46,12 @@ const paths: Path[] = [
   },
   {
     number: "04",
-    eyebrow: "Kundli & Muhurat",
-    title: "Match the stars",
-    description:
-      "Vedic Guna Milan compatibility and curated auspicious dates from the Panchang — traditionally computed, explained in plain English.",
-    href: "/muhurat",
+    eyebrow: FEATURES.kundli ? "Kundli & Muhurat" : "Muhurat",
+    title: FEATURES.kundli ? "Match the stars" : "Pick a date",
+    description: FEATURES.kundli
+      ? "Kundli compatibility and auspicious wedding dates, explained in plain English."
+      : "Auspicious wedding dates with tithi, nakshatra and paksha. Indicative only, so confirm with your family jyotish.",
+    href: FEATURES.kundli ? "/muhurat" : "/muhurat/dates",
     cover:
       "https://images.unsplash.com/photo-1532009877282-3340270e0529?w=1600&q=80",
   },

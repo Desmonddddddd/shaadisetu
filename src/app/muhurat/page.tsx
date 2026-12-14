@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { FEATURES } from "@/lib/features";
 import { RevealOnScroll } from "@/components/editorial/RevealOnScroll";
 
 export const metadata = {
@@ -31,6 +33,9 @@ const features = [
 ];
 
 export default function MuhuratHubPage() {
+  // The hub only exists to offer kundli matching next to the dates.
+  if (!FEATURES.kundli) redirect("/muhurat/dates");
+
   return (
     <main className="bg-cream text-ink">
       {/* HERO */}

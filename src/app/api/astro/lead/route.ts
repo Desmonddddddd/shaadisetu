@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import { FEATURES } from "@/lib/features";
 import { astroLeadSchema } from "@/lib/validators";
 import { db } from "@/lib/db";
 import { getOptionalUserSession } from "@/lib/auth/session";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
+  if (!FEATURES.kundli) return new NextResponse(null, { status: 404 });
+
   const limit = rateLimit(`${getClientIp(request)}:astro-lead`, 5, 5 * 60 * 1000);
   if (!limit.allowed) {
     return NextResponse.json(

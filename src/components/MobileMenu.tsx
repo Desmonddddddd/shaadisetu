@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import CitySearch from "./CitySearch";
+import { FEATURES } from "@/lib/features";
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -46,13 +47,15 @@ export default function MobileMenu() {
             >
               Vendors
             </Link>
-            <Link
-              href="/discover"
-              onClick={() => setIsOpen(false)}
-              className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-cream-soft rounded-lg transition-colors"
-            >
-              Discover (AI match)
-            </Link>
+            {FEATURES.discover && (
+              <Link
+                href="/discover"
+                onClick={() => setIsOpen(false)}
+                className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-cream-soft rounded-lg transition-colors"
+              >
+                Discover (AI match)
+              </Link>
+            )}
             <Link
               href="/plan"
               onClick={() => setIsOpen(false)}
@@ -74,13 +77,15 @@ export default function MobileMenu() {
             >
               ShaadiWall
             </Link>
-            <Link
-              href="/stories"
-              onClick={() => setIsOpen(false)}
-              className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-cream-soft rounded-lg transition-colors"
-            >
-              Stories
-            </Link>
+            {FEATURES.stories && (
+              <Link
+                href="/stories"
+                onClick={() => setIsOpen(false)}
+                className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-cream-soft rounded-lg transition-colors"
+              >
+                Stories
+              </Link>
+            )}
             <Link
               href="/muhurat"
               onClick={() => setIsOpen(false)}
