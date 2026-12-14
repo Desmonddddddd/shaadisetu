@@ -7,7 +7,7 @@ import { enquirySchema } from "@/lib/validators";
 const EVENT_TYPES = ["haldi", "mehendi", "wedding", "reception", "engagement", "sangeet"] as const;
 
 export function VendorEnquiryRail({ vendor }: { vendor: Vendor }) {
-  const { status, error, submit, reset } = useEnquiry();
+  const { status, error, vendorNotified, submit, reset } = useEnquiry();
   const [form, setForm] = useState({
     name: "", phone: "", eventDate: "", eventType: "wedding", requirements: "",
   });
@@ -21,9 +21,14 @@ export function VendorEnquiryRail({ vendor }: { vendor: Vendor }) {
   if (status === "success") {
     return (
       <aside className="lg:sticky lg:top-20 bg-shaadi-cream border border-shaadi-light rounded-xl p-5">
-        <h2 className="font-semibold text-slate-900">We&apos;ve sent your enquiry 🎉</h2>
+        <h2 className="font-semibold text-slate-900">
+          {vendorNotified ? <>We&apos;ve sent your enquiry 🎉</> : "Your enquiry is saved"}
+        </h2>
         <p className="text-sm text-slate-700 mt-2">
-          {vendor.name} will reach out within 24 hours. We&apos;ve saved this enquiry to your browser too.
+          {vendorNotified
+            ? `We emailed it to ${vendor.name}.`
+            : `We could not notify ${vendor.name} by email, so they may not have seen it yet. Please don't count on a reply until you hear from them.`}
+          {" "}We&apos;ve saved this enquiry to your browser too.
         </p>
         <button onClick={reset} className="text-sm text-shaadi-deep underline mt-3">
           Send another enquiry

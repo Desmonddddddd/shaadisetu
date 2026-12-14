@@ -10,6 +10,20 @@ function client(): Resend | null {
   return cached;
 }
 
+/** Thrown when there is no API key or destination, so nothing was sent. */
+export class EmailNotConfiguredError extends Error {}
+
+// The send functions resolve only when Resend accepted the message. Resend
+// reports failures as `{ error }` instead of throwing, so check it here.
+async function deliver(
+  message: Parameters<Resend["emails"]["send"]>[0],
+): Promise<void> {
+  const c = client();
+  if (!c) throw new EmailNotConfiguredError("RESEND_API_KEY is not configured");
+  const { error } = await c.emails.send(message);
+  if (error) throw new Error(`Resend: ${error.message}`);
+}
+
 export interface EnquiryEmailInput {
   name: string;
   phone: string;
@@ -22,9 +36,7 @@ export async function sendNewEnquiryEmail(
   vendor: { email: string | null; name: string },
   enquiry: EnquiryEmailInput,
 ): Promise<void> {
-  if (!vendor.email) return;
-  const c = client();
-  if (!c) return; // dev/test no-op when RESEND_API_KEY is unset
+  if (!vendor.email) throw new EmailNotConfiguredError("Vendor has no email");
 
   const subject = `New enquiry from ${enquiry.name} on ShaadiSetu`;
   const html = `
@@ -39,7 +51,7 @@ export async function sendNewEnquiryEmail(
       <p>Log in to your dashboard to respond.</p>
     </div>
   `;
-  await c.emails.send({ from: FROM, to: vendor.email, subject, html });
+  await deliver({ from: FROM, to: vendor.email, subject, html });
 }
 
 export interface CuratedRequestEmailInput {
@@ -49,13 +61,15 @@ export interface CuratedRequestEmailInput {
   message: string;
 }
 
-const CURATED_INBOX = process.env.CURATED_INBOX ?? "hello@shaadisetu.com";
+// No default: we do not send people's details to an inbox nobody has confirmed.
+const CURATED_INBOX = process.env.CURATED_INBOX;
 
 export async function sendCuratedRequestEmail(
   input: CuratedRequestEmailInput,
 ): Promise<void> {
-  const c = client();
-  if (!c) return; // dev/test no-op when RESEND_API_KEY is unset
+  if (!CURATED_INBOX) {
+    throw new EmailNotConfiguredError("CURATED_INBOX is not configured");
+  }
 
   const subject = `Curated request from ${input.name}`;
   const escape = (s: string) =>
@@ -81,11 +95,24 @@ export async function sendCuratedRequestEmail(
       <p style="white-space: pre-wrap; border-left: 3px solid #be185d; padding-left: 12px; color: #333;">${escape(input.message)}</p>
     </div>
   `;
-  await c.emails.send({
+  await deliver({
     from: FROM,
     to: CURATED_INBOX,
     replyTo: input.email,
     subject,
     html,
+  });
+}
+
+/** Plain-text nudge to the operator. Ids only, no customer details. */
+export async function sendOperatorAlert(text: string): Promise<void> {
+  if (!CURATED_INBOX) {
+    throw new EmailNotConfiguredError("CURATED_INBOX is not configured");
+  }
+  await deliver({
+    from: FROM,
+    to: CURATED_INBOX,
+    subject: "ShaadiSetu: a lead was not delivered",
+    text,
   });
 }
