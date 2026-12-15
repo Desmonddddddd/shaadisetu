@@ -68,7 +68,7 @@ export default function MobileMenu() {
               onClick={() => setIsOpen(false)}
               className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-cream-soft rounded-lg transition-colors"
             >
-              Functions
+              Ceremony
             </Link>
             <Link
               href="/wall"

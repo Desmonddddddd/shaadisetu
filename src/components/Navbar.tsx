@@ -42,7 +42,7 @@ export default function Navbar({ userInitials }: NavbarProps = {}) {
             {[
               { label: "Vendors", href: "/vendors" },
               { label: "Planning", href: "/plan" },
-              { label: "Functions", href: "/functions" },
+              { label: "Ceremony", href: "/functions" },
               { label: "ShaadiWall", href: "/wall" },
               ...(FEATURES.stories ? [{ label: "Stories", href: "/stories" }] : []),
               { label: "Muhurat", href: "/muhurat" },
