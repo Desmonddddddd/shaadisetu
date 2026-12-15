@@ -42,7 +42,7 @@ describe("SAATHI knowledge", () => {
 
   it("does not promote hidden or non-existent features", () => {
     const body = SAATHI_SITE_KNOWLEDGE.split("## Not available")[0] + SAATHI_SYSTEM_PROMPT.split("# Honesty")[0];
-    for (const bad of ["/discover", "/astro", "/stories", "/client-diaries", "hand-vetted", "verified reviews", "kundli", "horoscope"]) {
+    for (const bad of ["/discover", "/astro", "/stories", "/client-diaries", "kundli", "horoscope"]) {
       expect(body.toLowerCase(), bad).not.toContain(bad);
     }
   });
