@@ -21,11 +21,7 @@ export default function VendorSignupPage() {
         setError(result.error);
         return;
       }
-      if (result.status === "pending") {
-        setPendingNotice(true);
-      }
-      // active path: signupVendor calls signIn with redirectTo, so the
-      // redirect will happen server-side; no client navigation needed.
+      setPendingNotice(true);
     });
   }
 
@@ -34,8 +30,8 @@ export default function VendorSignupPage() {
       <main className="max-w-md mx-auto px-4 py-12 text-center">
         <h1 className="text-2xl font-semibold text-slate-900 mb-2">Account created</h1>
         <p className="text-slate-600">
-          Your email isn&apos;t linked to an existing vendor profile yet. We&apos;ll review your
-          account and email you when it&apos;s active.
+          Your account is waiting for review. A new account is linked to a vendor profile
+          only after our team has checked that the business is yours.
         </p>
       </main>
     );
