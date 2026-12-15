@@ -15,7 +15,7 @@
     "db:generate": "./scripts/with-ca.sh prisma generate",
     "db:seed": "./scripts/with-ca.sh prisma db seed",
     "db:studio": "./scripts/with-ca.sh prisma studio",
-    "db:reset": "./scripts/with-ca.sh prisma migrate reset --force",
+    "db:reset": "tsx scripts/assert-local-db.ts && ./scripts/with-ca.sh prisma migrate reset --force",
     "test:int": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {

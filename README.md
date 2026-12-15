@@ -16,9 +16,9 @@ npm run test:int                  # integration tests (hit real DB; require loca
 npm run e2e                       # Playwright (run `npx playwright install chromium` first)
 ```
 
-`DATABASE_URL` must point at a local Postgres for development. Easiest options:
-- a free Neon dev branch (`postgres://...`)
-- a local Docker container (`postgres:16`) bound to `localhost:5432`
+`DATABASE_URL` should point at a local Postgres for development, for example a Docker container (`postgres:16`) bound to `localhost:5432`.
+
+`npm run db:seed` and `npm run db:reset` delete data, so they refuse to run unless the database host is `localhost`, `127.0.0.1`, `::1` or a unix socket.
 
 The macOS `scripts/with-ca.sh` wrapper exists because Prisma's CLI downloads engine binaries over TLS and the system keychain on Apple Silicon needs an explicit CA bundle. CI/Vercel use plain `prisma` directly and don't need it.
 
@@ -38,4 +38,4 @@ The macOS `scripts/with-ca.sh` wrapper exists because Prisma's CLI downloads eng
 1. Provision a Postgres database (Neon via Vercel Marketplace recommended) and copy its `DATABASE_URL`.
 2. In Vercel project settings, set `DATABASE_URL` for **Production** and **Preview** environments.
 3. Push to `main`. The `vercel-build` script runs `prisma generate && prisma migrate deploy && next build`.
-4. Seed production once: `DATABASE_URL=… npx prisma db seed` from your machine, or run `npx prisma migrate reset --force` against a fresh prod DB.
+4. Do not seed a deployed database: the seed data is sample data and the seed script refuses non-local hosts.
