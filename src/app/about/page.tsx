@@ -371,7 +371,7 @@ export default function AboutPage() {
           <div className="mt-16 relative">
             <span className="absolute left-[88px] top-2 bottom-2 w-px bg-champagne/40 hidden md:block" />
             {[
-              { year: "2026 · Q1", title: "Founded in Mumbai", copy: "Atishey Jain incorporates ShaadiSetu Atelier Pvt. Ltd. with a team of three." },
+              { year: "2026 · Q1", title: "Founded in Chandigarh", copy: "Atishey Jain incorporates ShaadiSetu Atelier Pvt. Ltd. with a team of three." },
               { year: "2026 · Q2", title: "First 100 vendors", copy: "Photography, decor, attire and venues across Mumbai, Delhi, and Bengaluru." },
               { year: "2026 · Q3", title: "Editorial launch", copy: "Public beta with the editorial visual identity, full-text search, and verified profiles." },
               { year: "Coming", title: "Pan-India by 2027", copy: "Twenty-five cities, two thousand vetted vendors, one platform." },
