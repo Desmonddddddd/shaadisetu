@@ -68,14 +68,8 @@ export default async function FinanceDetailPage({
             <div className="fade-up stagger-3 mt-10 flex flex-col sm:flex-row gap-3">
               <FinanceLeadButton
                 topic={enquiryTopic}
-                cta="Talk to a planner"
+                cta="Ask a question"
               />
-              <a
-                href="#partners"
-                className="inline-flex items-center justify-center px-6 py-3 border border-cream/30 text-cream text-[0.72rem] uppercase tracking-[0.22em] font-medium hover:border-champagne hover:text-champagne transition-colors"
-              >
-                Compare partners ↓
-              </a>
             </div>
           </div>
         </div>
@@ -128,133 +122,6 @@ export default async function FinanceDetailPage({
         </div>
       </section>
 
-      {/* PARTNERS */}
-      <section id="partners" className="py-16 md:py-24 bg-cream-soft border-b border-ink/10 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <RevealOnScroll>
-            <div className="md:flex md:items-end md:justify-between mb-10 md:mb-14">
-              <div className="md:max-w-xl">
-                <p className="text-[0.7rem] uppercase tracking-[0.28em] text-bordeaux mb-3">
-                  Featured partners
-                </p>
-                <h2 className="font-serif-display text-3xl md:text-5xl text-ink leading-tight">
-                  Side by side,{" "}
-                  <span className="italic text-bordeaux">no fine print.</span>
-                </h2>
-              </div>
-              <p className="mt-5 md:mt-0 md:max-w-sm text-sm text-ink-soft font-light leading-relaxed">
-                Sponsored placements are clearly marked. We don&rsquo;t hide
-                fees, and we don&rsquo;t rank by who paid most.
-              </p>
-            </div>
-          </RevealOnScroll>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {product.partners.map((partner, i) => (
-              <RevealOnScroll key={partner.id} delay={i * 80}>
-                <article className="relative h-full border border-ink/10 bg-cream p-7 flex flex-col group hover:border-bordeaux transition-colors">
-                  {partner.sponsored && (
-                    <span className="absolute top-4 right-4 text-[0.55rem] uppercase tracking-[0.22em] bg-champagne/90 text-ink px-2 py-1">
-                      Sponsored
-                    </span>
-                  )}
-                  <p className="text-[0.62rem] uppercase tracking-[0.24em] text-bordeaux">
-                    {partner.pitch}
-                  </p>
-                  <h3 className="font-serif-display text-2xl text-ink mt-2 leading-tight">
-                    {partner.name}
-                  </h3>
-                  <span className="block w-8 h-px bg-champagne mt-3 mb-5 transition-all duration-500 group-hover:w-16" />
-
-                  <div className="mb-5">
-                    <p className="font-serif-display text-3xl text-bordeaux">
-                      {partner.highlight}
-                    </p>
-                    <p className="text-[0.62rem] uppercase tracking-[0.18em] text-ink-soft mt-1">
-                      {partner.highlightLabel}
-                    </p>
-                  </div>
-
-                  <ul className="space-y-2.5 flex-1 mb-6">
-                    {partner.bullets.map((b) => (
-                      <li
-                        key={b}
-                        className="flex gap-3 text-sm text-ink/75 font-light leading-relaxed"
-                      >
-                        <span className="mt-2 block w-1 h-1 flex-shrink-0 bg-ink" />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href={partner.href}
-                    target="_blank"
-                    rel="noopener sponsored noreferrer"
-                    className="block text-center px-4 py-3 border border-ink/20 text-[0.7rem] uppercase tracking-[0.22em] font-medium text-ink hover:bg-ink hover:text-cream hover:border-ink transition-colors"
-                  >
-                    Visit {partner.name} →
-                  </a>
-                </article>
-              </RevealOnScroll>
-            ))}
-          </div>
-
-          {/* COMPARISON TABLE */}
-          <RevealOnScroll>
-            <div className="mt-14 md:mt-20 overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-ink/15">
-                    <th className="py-4 pr-4 text-[0.62rem] uppercase tracking-[0.24em] text-ink-soft">
-                      Partner
-                    </th>
-                    {product.compareColumns.map((c) => (
-                      <th
-                        key={c.key}
-                        className="py-4 px-4 text-[0.62rem] uppercase tracking-[0.24em] text-ink-soft"
-                      >
-                        {c.label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {product.partners.map((partner) => (
-                    <tr
-                      key={partner.id}
-                      className="border-b border-ink/8 hover:bg-cream transition-colors"
-                    >
-                      <td className="py-5 pr-4">
-                        <p className="font-serif-display text-lg text-ink leading-tight">
-                          {partner.name}
-                          {partner.sponsored && (
-                            <span className="ml-2 text-[0.55rem] uppercase tracking-[0.2em] bg-champagne/90 text-ink px-1.5 py-0.5 align-middle">
-                              Sponsored
-                            </span>
-                          )}
-                        </p>
-                        <p className="text-xs text-ink-soft mt-1 font-light">
-                          {partner.pitch}
-                        </p>
-                      </td>
-                      {product.compareColumns.map((c) => (
-                        <td
-                          key={c.key}
-                          className="py-5 px-4 text-sm text-ink/80 font-light"
-                        >
-                          {String(partner[c.key] ?? "—")}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
-
       {/* HOW IT WORKS */}
       <section className="py-16 md:py-24 border-b border-ink/10">
         <div className="max-w-6xl mx-auto px-6">
@@ -300,7 +167,7 @@ export default async function FinanceDetailPage({
                 Common questions
               </p>
               <h2 className="font-serif-display text-3xl md:text-4xl text-ink leading-tight">
-                Things people ask us.
+                Common questions.
               </h2>
             </div>
           </RevealOnScroll>
@@ -332,12 +199,12 @@ export default async function FinanceDetailPage({
             Still unsure?
           </p>
           <h2 className="font-serif-display text-3xl md:text-5xl leading-tight">
-            Talk to a planner.{" "}
+            Send us a question.{" "}
             <span className="italic text-champagne">No commitment.</span>
           </h2>
           <p className="mt-4 text-cream/70 max-w-xl mx-auto font-light">
-            We&rsquo;ll listen to what you&rsquo;re planning, your budget, and
-            timeline — then come back with options that actually fit.
+            Tell us what you are planning and what you would like to
+            understand.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <FinanceLeadButton

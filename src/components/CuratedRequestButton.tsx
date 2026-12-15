@@ -2,8 +2,6 @@
 
 import { useEffect, useState, useTransition } from "react";
 
-const TO_EMAIL = "hello@shaadisetu.com";
-
 type Status = "idle" | "submitting" | "sent" | "error";
 
 export default function CuratedRequestButton() {
@@ -96,7 +94,7 @@ export default function CuratedRequestButton() {
         <div
           role="dialog"
           aria-modal
-          aria-label="Send a curated request"
+          aria-label="Send a request"
           className="fixed inset-0 z-[60] bg-ink/85 backdrop-blur-sm flex items-center justify-center p-4 animate-[fadeUp_240ms_ease-out]"
           onClick={close}
         >
@@ -106,7 +104,7 @@ export default function CuratedRequestButton() {
           >
             <div className="bg-ink text-cream px-6 py-4 flex items-center justify-between">
               <p className="text-[0.62rem] uppercase tracking-[0.24em] text-champagne">
-                {status === "sent" ? "Request Received" : "Curated Request"}
+                {status === "sent" ? "Request Received" : "Your Request"}
               </p>
               <button
                 type="button"
@@ -138,9 +136,7 @@ export default function CuratedRequestButton() {
                   Request submitted.
                 </h3>
                 <p className="mt-3 text-sm text-ink-soft font-light leading-relaxed max-w-sm mx-auto">
-                  Thank you. We&rsquo;ve received your note and will reply
-                  within 48 hours from{" "}
-                  <span className="text-ink">{TO_EMAIL}</span>.
+                  Thank you. We&rsquo;ve received your note.
                 </p>
                 <button
                   type="button"
@@ -157,8 +153,7 @@ export default function CuratedRequestButton() {
                     Tell us what you have in mind.
                   </h3>
                   <p className="mt-2 text-sm text-ink-soft font-light leading-relaxed">
-                    Share a few details and we&rsquo;ll come back with a
-                    hand-picked shortlist within 48 hours.
+                    Share a few details about what you are looking for.
                   </p>
                 </div>
 
@@ -213,10 +208,7 @@ export default function CuratedRequestButton() {
                   </p>
                 )}
 
-                <div className="pt-3 flex items-center justify-between gap-3">
-                  <p className="text-[0.62rem] uppercase tracking-[0.18em] text-ink-soft">
-                    Goes to {TO_EMAIL}
-                  </p>
+                <div className="pt-3 flex items-center justify-end gap-3">
                   <button
                     type="submit"
                     disabled={status === "submitting" || isPending}

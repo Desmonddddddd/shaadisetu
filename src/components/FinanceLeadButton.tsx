@@ -2,8 +2,6 @@
 
 import { useEffect, useState, useTransition } from "react";
 
-const TO_EMAIL = "hello@shaadisetu.com";
-
 type Status = "idle" | "submitting" | "sent" | "error";
 
 interface Props {
@@ -149,8 +147,7 @@ export default function FinanceLeadButton({
                   Request submitted.
                 </h3>
                 <p className="mt-3 text-sm text-ink-soft font-light leading-relaxed max-w-sm mx-auto">
-                  Thanks. A planner will reach out within 48 hours from{" "}
-                  <span className="text-ink">{TO_EMAIL}</span>.
+                  Thanks. We&rsquo;ve received your note.
                 </p>
                 <button
                   type="button"
@@ -164,11 +161,10 @@ export default function FinanceLeadButton({
               <form onSubmit={onSubmit} className="p-7 md:p-8 space-y-4">
                 <div>
                   <h3 className="font-serif-display text-2xl text-ink leading-tight">
-                    Talk to a planner.
+                    Send us a question.
                   </h3>
                   <p className="mt-2 text-sm text-ink-soft font-light leading-relaxed">
-                    Drop your details. We&rsquo;ll come back with options
-                    matched to your event size and timeline — no obligation.
+                    Share your details and what you would like to know.
                   </p>
                 </div>
 

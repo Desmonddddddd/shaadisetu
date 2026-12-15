@@ -1,34 +1,13 @@
-// Finance partners — placeholder data for v1. Real partners and tracked
-// referral links plug in here later. The route never reads from process
-// state; flip these to env-driven later if/when we sign deals.
+// General guidance on wedding insurance and wedding loans. No partners are
+// listed: ShaadiSetu has no agreement with any insurer or lender.
 //
-// LEGAL: ShaadiSetu does not sell or distribute financial products. The
-// pages display partner information for guidance only. Show the
+// LEGAL: ShaadiSetu does not sell or distribute financial products. Show the
 // disclaimer below in every consumer-facing finance page.
 
 export const FINANCE_DISCLAIMER =
-  "ShaadiSetu does not sell or distribute financial products. Partner information is shown for guidance only — verify all rates, terms, and coverage with the partner directly before deciding.";
+  "ShaadiSetu does not sell or distribute financial products and has no insurer or lending partners. This is general guidance only. Check rates, terms and coverage with the provider before deciding.";
 
 export type FinanceProduct = "insurance" | "loan";
-
-export interface FinancePartner {
-  id: string;
-  name: string;
-  // Short tagline shown beneath the name in the partner card.
-  pitch: string;
-  // Headline number, e.g. "Up to ₹50L" or "10.49%".
-  highlight: string;
-  highlightLabel: string;
-  // Small bullets shown in the card body.
-  bullets: string[];
-  // External URL the partner card links to. Real placements will use UTM.
-  href: string;
-  sponsored: boolean;
-  // Additional comparison columns (premium, rate, tenure, etc.) keyed
-  // by the same string used in `compareColumns`. Unrelated to the typed
-  // fields above so they can vary per product.
-  [comparisonKey: string]: unknown;
-}
 
 export interface FinanceProductSpec {
   slug: FinanceProduct;
@@ -43,9 +22,6 @@ export interface FinanceProductSpec {
   whoItIsFor: string[];
   // 3-step "how it works" timeline.
   howItWorks: { title: string; body: string }[];
-  // Comparison row labels for the partner table.
-  compareColumns: { key: string; label: string }[];
-  partners: FinancePartner[];
   faqs: { q: string; a: string }[];
 }
 
@@ -61,7 +37,7 @@ export const FINANCE_PRODUCTS: FinanceProductSpec[] = [
     whatItIs: [
       "A short-term insurance contract — typically 7 to 30 days — that reimburses you for losses tied to your wedding events.",
       "Standard cover includes venue/equipment damage, vendor non-performance, public liability, and personal accident for the couple and immediate family.",
-      "Premiums in India usually run between 0.5% and 1.5% of the insured amount.",
+      "The premium depends on the sum insured, the venue and the dates, so ask for a written quote.",
     ],
     whoItIsFor: [
       "Couples spending ₹15L or more on the wedding — the financial loss from a cancellation is real.",
@@ -74,71 +50,12 @@ export const FINANCE_PRODUCTS: FinanceProductSpec[] = [
         body: "Total up vendor invoices, advance payments, and venue commitments. That is your sum insured.",
       },
       {
-        title: "Compare partner quotes",
+        title: "Compare quotes",
         body: "Coverage, premium, and exclusions vary widely. The cheapest premium often skips the most likely risks.",
       },
       {
-        title: "Buy 30+ days ahead",
-        body: "Most insurers require the policy be live 30 days before the first event. Last-minute purchases are often refused.",
-      },
-    ],
-    compareColumns: [
-      { key: "highlight", label: "Max cover" },
-      { key: "premium", label: "Premium starts at" },
-      { key: "claimWindow", label: "Claim window" },
-      { key: "rating", label: "Customer rating" },
-    ],
-    partners: [
-      {
-        id: "hdfc-ergo",
-        name: "HDFC ERGO",
-        pitch: "Wedding Insurance · Marriage Cover",
-        highlight: "₹50L",
-        highlightLabel: "Sum insured",
-        premium: "₹2,499",
-        claimWindow: "30 days",
-        rating: "4.4 / 5",
-        bullets: [
-          "Covers cancellation, postponement, public liability",
-          "Pan-India network claim offices",
-          "Optional rider for jewellery in transit",
-        ],
-        href: "https://www.hdfcergo.com",
-        sponsored: true,
-      },
-      {
-        id: "icici-lombard",
-        name: "ICICI Lombard",
-        pitch: "Wedding Insurance · Stand-alone",
-        highlight: "₹25L",
-        highlightLabel: "Sum insured",
-        premium: "₹1,899",
-        claimWindow: "60 days",
-        rating: "4.3 / 5",
-        bullets: [
-          "Burglary cover for cash & gifts on premises",
-          "Fast online claim filing",
-          "Personal accident rider for couple",
-        ],
-        href: "https://www.icicilombard.com",
-        sponsored: true,
-      },
-      {
-        id: "bajaj-allianz",
-        name: "Bajaj Allianz",
-        pitch: "Wedding Cover · Premium",
-        highlight: "₹1Cr",
-        highlightLabel: "Sum insured",
-        premium: "₹4,799",
-        claimWindow: "30 days",
-        rating: "4.2 / 5",
-        bullets: [
-          "Highest cover ceiling in market",
-          "International venue rider available",
-          "Vendor non-performance pay-out",
-        ],
-        href: "https://www.bajajallianz.com",
-        sponsored: false,
+        title: "Buy early",
+        body: "Some insurers need the policy to be live well before the first event, so do not leave it to the last week.",
       },
     ],
     faqs: [
@@ -148,11 +65,11 @@ export const FINANCE_PRODUCTS: FinanceProductSpec[] = [
       },
       {
         q: "Is COVID-style cancellation covered?",
-        a: "Pandemic and government-ordered cancellations are excluded by all major Indian insurers as of 2024. Read the policy wording line by line.",
+        a: "Pandemic and government-ordered cancellations are often excluded. Read the policy wording line by line.",
       },
       {
         q: "How fast does a claim settle?",
-        a: "30 to 90 days is normal. File within the claim window with itemised invoices and a written event-cancellation letter from the venue.",
+        a: "It varies by insurer. File within the claim window with itemised invoices and a written event-cancellation letter from the venue.",
       },
     ],
   },
@@ -166,8 +83,8 @@ export const FINANCE_PRODUCTS: FinanceProductSpec[] = [
     hero: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=2400&q=80",
     whatItIs: [
       "An unsecured personal loan typically marketed as a wedding loan. No collateral; approval is based on income and credit score.",
-      "Tenures usually run 12 to 60 months. Interest rates in India range from 10.5% to 24% per annum depending on profile.",
-      "Most lenders charge a 1–3% processing fee. Pre-payment penalties vary — read this clause carefully.",
+      "Tenure and interest rate vary by lender and by your credit profile.",
+      "Lenders usually charge a processing fee. Pre-payment penalties vary, so read this clause carefully.",
     ],
     whoItIsFor: [
       "Couples with stable income who prefer to spread a one-time wedding spend over 2–4 years.",
@@ -177,7 +94,7 @@ export const FINANCE_PRODUCTS: FinanceProductSpec[] = [
     howItWorks: [
       {
         title: "Check your CIBIL score",
-        body: "750+ unlocks the best rates. Below 700, expect rejection or rates above 18%.",
+        body: "A higher score generally gets you a lower rate. Check it before you apply.",
       },
       {
         title: "Compare APR, not headline rate",
@@ -188,82 +105,6 @@ export const FINANCE_PRODUCTS: FinanceProductSpec[] = [
         body: "Aim for a loan with zero pre-payment penalty after 12 months, so a windfall (gift, bonus) can clear it early.",
       },
     ],
-    compareColumns: [
-      { key: "highlight", label: "Up to" },
-      { key: "rate", label: "Starting rate" },
-      { key: "tenure", label: "Tenure" },
-      { key: "processing", label: "Processing fee" },
-    ],
-    partners: [
-      {
-        id: "hdfc-bank",
-        name: "HDFC Bank",
-        pitch: "Personal Loan for Wedding",
-        highlight: "₹40L",
-        highlightLabel: "Loan amount",
-        rate: "10.50%",
-        tenure: "12–60 mo",
-        processing: "Up to 2.5%",
-        bullets: [
-          "10-second in-principle approval for select customers",
-          "No collateral, doorstep documentation",
-          "Pre-approved offers for salaried at top firms",
-        ],
-        href: "https://www.hdfcbank.com",
-        sponsored: true,
-      },
-      {
-        id: "bajaj-finserv",
-        name: "Bajaj Finserv",
-        pitch: "Marriage Loan",
-        highlight: "₹40L",
-        highlightLabel: "Loan amount",
-        rate: "11.00%",
-        tenure: "12–96 mo",
-        processing: "Up to 4%",
-        bullets: [
-          "Flexi-loan: pay interest only, principal on demand",
-          "24-hour disbursal claim",
-          "Part-prepayment without penalty after 1 EMI",
-        ],
-        href: "https://www.bajajfinserv.in",
-        sponsored: true,
-      },
-      {
-        id: "tata-capital",
-        name: "Tata Capital",
-        pitch: "Wedding Personal Loan",
-        highlight: "₹35L",
-        highlightLabel: "Loan amount",
-        rate: "10.99%",
-        tenure: "12–72 mo",
-        processing: "Up to 2.75%",
-        bullets: [
-          "Foreclosure allowed after 6 EMIs",
-          "Online application, end-to-end paperless",
-          "Insurance bundle available",
-        ],
-        href: "https://www.tatacapital.com",
-        sponsored: false,
-      },
-      {
-        id: "axis-bank",
-        name: "Axis Bank",
-        pitch: "Personal Loan",
-        highlight: "₹40L",
-        highlightLabel: "Loan amount",
-        rate: "10.49%",
-        tenure: "12–84 mo",
-        processing: "Up to 2%",
-        bullets: [
-          "Lowest starting rate among top-3 banks",
-          "Top-up loan eligibility after 12 EMIs",
-          "Pre-payment after 12 months, no penalty",
-        ],
-        href: "https://www.axisbank.com",
-        sponsored: false,
-      },
-    ],
     faqs: [
       {
         q: "Should I take a loan for a wedding I cannot afford?",
@@ -271,7 +112,7 @@ export const FINANCE_PRODUCTS: FinanceProductSpec[] = [
       },
       {
         q: "Will it hurt my CIBIL score?",
-        a: "A new loan dings your score 5–15 points temporarily. Paid on time, the score recovers and improves within 6–9 months.",
+        a: "A new loan application can lower your score for a while. Paying on time helps it recover.",
       },
       {
         q: "Can both partners co-borrow?",

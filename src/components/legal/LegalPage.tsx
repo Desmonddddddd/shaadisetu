@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CompanyDetail } from "@/components/CompanyDetail";
 
 // Shared chrome for /privacy, /terms, /cookies, /refund. The body content
 // lives in each page so the prose can be edited without touching layout.
@@ -72,14 +73,6 @@ export default function LegalPage({
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/about"
-                  className="text-sm text-ink hover:text-bordeaux transition-colors editorial-link"
-                >
-                  Contact us
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -89,14 +82,7 @@ export default function LegalPage({
               Questions?
             </p>
             <p className="text-sm text-ink-soft font-light leading-relaxed">
-              Write to{" "}
-              <a
-                href="mailto:hello@shaadisetu.com"
-                className="text-bordeaux hover:text-ink transition-colors underline underline-offset-2"
-              >
-                hello@shaadisetu.com
-              </a>{" "}
-              and a real person will reply within 48 hours.
+              Write to <CompanyDetail field="email" />.
             </p>
           </div>
         </div>

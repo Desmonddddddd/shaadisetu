@@ -5,7 +5,7 @@ import { RevealOnScroll } from "@/components/editorial/RevealOnScroll";
 export const metadata = {
   title: "Finance — Wedding insurance & loans | ShaadiSetu",
   description:
-    "Plan with confidence. Compare wedding insurance and personal loan options from leading Indian partners — laid out in plain English, with no hard sell.",
+    "Wedding insurance and wedding loans explained in plain English: what they are, who they suit and what to check.",
 };
 
 export default function FinanceHubPage() {
@@ -34,10 +34,9 @@ export default function FinanceHubPage() {
             <span className="italic text-champagne">protect the spend.</span>
           </h1>
           <p className="fade-up stagger-2 mt-6 text-cream/80 max-w-2xl mx-auto leading-relaxed font-light text-base md:text-lg">
-            The average Indian wedding now costs ₹15-50 lakh. Whether you
-            insure it against the unexpected or fund it on terms you control,
-            the basics are not complicated — once someone explains them in
-            English.
+            Whether you insure the wedding against the unexpected or fund part
+            of it with a loan, the basics are not complicated once someone
+            explains them in plain English.
           </p>
         </div>
       </section>
@@ -86,15 +85,7 @@ export default function FinanceHubPage() {
                       ))}
                     </ul>
 
-                    <div className="mt-4 pt-5 border-t border-ink/10 flex items-center justify-between gap-3">
-                      <div>
-                        <p className="text-[0.62rem] uppercase tracking-[0.22em] text-ink-soft">
-                          Featured partners
-                        </p>
-                        <p className="text-sm text-ink mt-1 font-medium">
-                          {p.partners.length} options
-                        </p>
-                      </div>
+                    <div className="mt-4 pt-5 border-t border-ink/10 flex items-center justify-end gap-3">
                       <Link
                         href={`/finance/${p.slug}`}
                         className="px-5 py-3 bg-bordeaux text-cream text-[0.72rem] uppercase tracking-[0.22em] font-medium hover:bg-ink transition-colors"
