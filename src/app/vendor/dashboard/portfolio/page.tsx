@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { requireVendorSession } from "@/lib/auth/session";
+import { isUploadConfigured } from "@/lib/upload";
 import { PortfolioEditor } from "./PortfolioEditor";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +26,8 @@ export default async function VendorPortfolioPage() {
         Upload images of past work. The cover image appears on your listing card and profile hero.
       </p>
       <PortfolioEditor
+        vendorId={vendorId}
+        uploadsEnabled={isUploadConfigured()}
         initialItems={images}
         initialCover={vendor?.coverImage ?? null}
       />

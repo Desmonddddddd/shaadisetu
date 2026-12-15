@@ -1,45 +1,47 @@
-// Image upload abstraction. Stub implementation produces a deterministic
-// public placeholder URL so the rest of the app can be built end-to-end.
-// To switch to Cloudinary later, replace the body of `uploadImageFromDataUrl`
-// with an unsigned upload to Cloudinary using NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
-// and NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET.
+// Vendor photo uploads go straight from the browser to Vercel Blob, so they
+// never pass through a server action or function body limit. This module holds
+// the rules shared by the token route, the server action and the editor.
 
-const STUB_POOL = [
-  "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200",
-  "https://images.unsplash.com/photo-1525772764200-be829a350797?w=1200",
-  "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200",
-  "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200",
-  "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1200",
-  "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1200",
-  "https://images.unsplash.com/photo-1508979621092-c8c41bd57b96?w=1200",
-  "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1200",
-];
+export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+export const MAX_PORTFOLIO_IMAGES = 40;
 
-function hashString(s: string): number {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) {
-    h = (h * 31 + s.charCodeAt(i)) | 0;
+// Read-write tokens look like vercel_blob_rw_<storeId>_<secret>.
+function storeId(): string | null {
+  const parts = (process.env.BLOB_READ_WRITE_TOKEN ?? "").split("_");
+  return parts.length >= 5 && parts[3] ? parts[3].toLowerCase() : null;
+}
+
+/** Server only. */
+export function isUploadConfigured(): boolean {
+  return storeId() !== null;
+}
+
+export function portfolioPrefix(vendorId: string): string {
+  return `portfolio/${vendorId}/`;
+}
+
+export function portfolioPathname(vendorId: string, filename: string): string {
+  const safe = filename
+    .toLowerCase()
+    .replace(/[^a-z0-9.]+/g, "-")
+    .replace(/^[.-]+|-+$/g, "")
+    .slice(-60);
+  return portfolioPrefix(vendorId) + (safe || "photo");
+}
+
+/** Server only: is this a file in our own store, in this vendor's folder? */
+export function isOwnBlobUrl(url: string, vendorId: string): boolean {
+  const id = storeId();
+  if (!id) return false;
+  try {
+    const u = new URL(url);
+    return (
+      u.protocol === "https:" &&
+      u.hostname === `${id}.public.blob.vercel-storage.com` &&
+      u.pathname.startsWith(`/${portfolioPrefix(vendorId)}`)
+    );
+  } catch {
+    return false;
   }
-  return Math.abs(h);
-}
-
-export interface UploadedImage {
-  url: string;
-  publicId: string;
-}
-
-export async function uploadImageFromDataUrl(
-  dataUrl: string,
-  hint: string,
-): Promise<UploadedImage> {
-  const idx = hashString(hint + dataUrl.length) % STUB_POOL.length;
-  const publicId = `stub_${Date.now()}_${idx}`;
-  return { url: STUB_POOL[idx], publicId };
-}
-
-export function isCloudinaryConfigured(): boolean {
-  return !!(
-    process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME &&
-    process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
-  );
 }
