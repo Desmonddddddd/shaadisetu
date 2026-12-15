@@ -102,13 +102,6 @@ export default function MobileMenu() {
             </Link>
           </nav>
           <Link
-            href="/membership"
-            onClick={() => setIsOpen(false)}
-            className="block w-full py-2.5 text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-bordeaux text-center border border-champagne hover:bg-champagne/15 transition-colors"
-          >
-            Become Pro
-          </Link>
-          <Link
             href="/account/signup"
             onClick={() => setIsOpen(false)}
             className="block w-full py-2.5 text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-cream text-center bg-ink hover:bg-bordeaux transition-colors"

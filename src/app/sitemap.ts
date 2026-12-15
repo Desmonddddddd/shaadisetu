@@ -11,7 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
     "/about",
-    "/blog",
     "/categories",
     "/wall",
     "/finance",
@@ -23,7 +22,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/refund",
     "/compare",
     "/functions",
-    "/membership",
     "/plan",
     "/plan/budget",
     "/plan/checklist",
