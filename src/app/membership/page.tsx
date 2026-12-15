@@ -50,7 +50,7 @@ const plans: Plan[] = [
   },
   {
     name: "Pro",
-    price: "₹999",
+    price: "₹1,499",
     period: "/year",
     description: "For couples who want the best options",
     popular: true,
