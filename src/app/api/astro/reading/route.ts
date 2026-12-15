@@ -7,6 +7,13 @@ import {
   buildReadingPrompt,
 } from "@/lib/astro-narrative";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
+import {
+  AI_MAX_TOKENS,
+  AI_MODEL,
+  AI_TIMEOUT_MS,
+  streamToSse,
+  takeAiBudget,
+} from "@/lib/ai";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -52,6 +59,14 @@ export async function POST(request: Request) {
     );
   }
 
+  // Over the daily budget: the chart is still returned, only the story is not.
+  if (!takeAiBudget(request)) {
+    return NextResponse.json(
+      { ok: true, result, narrativeUnavailable: true },
+      { status: 200 },
+    );
+  }
+
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const system: Anthropic.TextBlockParam[] = [
     {
@@ -62,49 +77,21 @@ export async function POST(request: Request) {
   ];
   const userMessage = buildReadingPrompt(result, person, focus);
 
-  const stream = client.messages.stream({
-    model: "claude-opus-4-7",
-    max_tokens: 1024,
-    system,
-    messages: [{ role: "user", content: userMessage }],
-  });
-
-  const encoder = new TextEncoder();
-  const sse = new ReadableStream<Uint8Array>({
-    async start(controller) {
-      try {
-        const meta = JSON.stringify({ type: "result", result });
-        controller.enqueue(encoder.encode(`data: ${meta}\n\n`));
-        for await (const event of stream) {
-          if (
-            event.type === "content_block_delta" &&
-            event.delta.type === "text_delta" &&
-            event.delta.text
-          ) {
-            const payload = JSON.stringify({ type: "text", text: event.delta.text });
-            controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
-          }
-        }
-        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "done" })}\n\n`));
-        controller.close();
-      } catch (e) {
-        console.error("[astro.reading] stream error", e);
-        const payload = JSON.stringify({
-          type: "error",
-          message: "Could not generate the reading. Try again in a moment.",
-        });
-        controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
-        controller.close();
-      }
+  const stream = client.messages.stream(
+    {
+      model: AI_MODEL,
+      max_tokens: AI_MAX_TOKENS,
+      system,
+      messages: [{ role: "user", content: userMessage }],
     },
-  });
+    { signal: request.signal, timeout: AI_TIMEOUT_MS },
+  );
 
-  return new Response(sse, {
-    headers: {
-      "Content-Type": "text/event-stream; charset=utf-8",
-      "Cache-Control": "no-cache, no-transform",
-      Connection: "keep-alive",
-      "X-Accel-Buffering": "no",
-    },
+  return streamToSse({
+    stream,
+    endpoint: "astro.reading",
+    request,
+    errorMessage: "Could not generate the reading. Try again in a moment.",
+    first: { type: "result", result },
   });
 }
