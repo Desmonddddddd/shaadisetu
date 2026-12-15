@@ -1,5 +1,6 @@
-// ShaadiWall — curated visual editorial. Static for v1; later we can pull
-// items from a CMS or from `Vendor.featuredShots`. Keep image counts per
+// ShaadiWall — static inspiration ideas illustrated with stock photos. No
+// vendor is credited: none of these images comes from a vendor.
+// Keep image counts per
 // section between 5 and 9 so the masonry stays balanced.
 
 export type WallStyle = "big-fat" | "minimalist" | "photography" | "must-haves";
@@ -9,8 +10,6 @@ export interface WallShot {
   title: string;
   caption: string;
   image: string;
-  // Vendor credit, when sourced from a partner. Omit for editorial picks.
-  vendor?: { name: string; href: string };
   // Used by the masonry: tall items span 2 rows.
   span?: "tall" | "wide";
 }
@@ -37,31 +36,29 @@ export const WALL_SECTIONS: WallSection[] = [
       {
         id: "bf-1",
         title: "Marigold ceiling",
-        caption: "12,000 stems, suspended over a 200-cover mandap.",
+        caption: "Strings of marigold suspended over the mandap.",
         image:
           "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1200&q=80",
-        vendor: { name: "Studio Lotus Decor", href: "/vendors" },
         span: "tall",
       },
       {
         id: "bf-2",
         title: "Heritage haveli",
-        caption: "An 18th-century courtyard in Udaipur, lit by 800 diyas.",
+        caption: "A courtyard venue lit with rows of diyas.",
         image:
           "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=80",
       },
       {
         id: "bf-3",
         title: "Bridal entry",
-        caption: "Phoolon ki chaadar, four cousins, no mehendi shortcuts.",
+        caption: "Phoolon ki chaadar, carried by the cousins.",
         image:
           "https://images.unsplash.com/photo-1530023367847-a683933f4172?w=1200&q=80",
-        vendor: { name: "House of Tara", href: "/vendors" },
       },
       {
         id: "bf-4",
         title: "Sangeet stage",
-        caption: "Brass-and-velvet stage, choreographer's own playlist.",
+        caption: "A brass-and-velvet stage for the sangeet.",
         image:
           "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=80",
         span: "wide",
@@ -69,17 +66,16 @@ export const WALL_SECTIONS: WallSection[] = [
       {
         id: "bf-5",
         title: "Crystal centerpieces",
-        caption: "Tablescape with 200 votives — a wedding-planner cliché done right.",
+        caption: "A tablescape of votives and crystal.",
         image:
           "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80",
       },
       {
         id: "bf-6",
         title: "Pheras at dusk",
-        caption: "Last light, fire, and a quiet pandit ji who didn't rush.",
+        caption: "Time the pheras for the last light of the day.",
         image:
           "https://images.unsplash.com/photo-1604881991720-f91add269bed?w=1200&q=80",
-        vendor: { name: "Stories By Joseph", href: "/vendors" },
         span: "tall",
       },
     ],
@@ -114,13 +110,12 @@ export const WALL_SECTIONS: WallSection[] = [
         caption: "Groom in cream linen — a quiet refusal to perform tradition.",
         image:
           "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80",
-        vendor: { name: "Karnik Tailors", href: "/vendors" },
         span: "tall",
       },
       {
         id: "mn-4",
         title: "Roof-top vows",
-        caption: "Six guests, a string quartet, twelve minutes flat.",
+        caption: "A handful of guests, live strings, a short ceremony.",
         image:
           "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=80",
       },
@@ -134,45 +129,42 @@ export const WALL_SECTIONS: WallSection[] = [
       {
         id: "mn-6",
         title: "Bridal hair, undone",
-        caption: "Loose waves, a single jasmine string. Five minutes of styling.",
+        caption: "Loose waves and a single jasmine string.",
         image:
           "https://images.unsplash.com/photo-1604881991720-f91add269bed?w=1200&q=80",
-        vendor: { name: "Florence Studio", href: "/vendors" },
       },
     ],
   },
   {
     slug: "photography",
     eyebrow: "03 · Photography",
-    title: "Photographs we keep coming back to",
+    title: "Photographs worth planning for",
     blurb:
-      "Your wedding lasts a week. The pictures last forever. A few frames our editors have not stopped looking at.",
+      "Your wedding lasts a week. The pictures last far longer. Moments worth asking your photographer for.",
     cover:
       "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1600&q=80",
     shots: [
       {
         id: "ph-1",
         title: "First look",
-        caption: "Behind a curtain, before the family knew.",
+        caption: "A quiet moment before the family arrives.",
         image:
           "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=80",
-        vendor: { name: "Stories By Joseph", href: "/vendors" },
         span: "tall",
       },
       {
         id: "ph-2",
         title: "Mother, untying the dupatta",
-        caption: "A frame the couple paid extra for. Worth every rupee.",
+        caption: "Ask for the small moments while getting ready.",
         image:
           "https://images.unsplash.com/photo-1530023367847-a683933f4172?w=1200&q=80",
       },
       {
         id: "ph-3",
         title: "Baraat, mid-bhangra",
-        caption: "Shutter at 1/2000s. Dust, dholki, dadi laughing.",
+        caption: "Dust, dholki and dadi laughing.",
         image:
           "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=80",
-        vendor: { name: "Memorabilia by Gautam", href: "/vendors" },
       },
       {
         id: "ph-4",
@@ -184,10 +176,9 @@ export const WALL_SECTIONS: WallSection[] = [
       {
         id: "ph-5",
         title: "Vidaai",
-        caption: "Both fathers crying. The photographer kept shooting.",
+        caption: "Tell your photographer to keep shooting through it.",
         image:
           "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80",
-        vendor: { name: "House of Tara", href: "/vendors" },
         span: "wide",
       },
       {
@@ -204,7 +195,7 @@ export const WALL_SECTIONS: WallSection[] = [
     eyebrow: "04 · Must-haves",
     title: "Things every wedding actually needs",
     blurb:
-      "We get asked this monthly. Forget the Pinterest boards — these are the boring, expensive, non-negotiable things planners keep forgetting.",
+      "Forget the Pinterest boards. These are the boring, non-negotiable things that are easy to forget.",
     cover:
       "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1600&q=80",
     shots: [
