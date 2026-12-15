@@ -2,6 +2,18 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import {
+  AI_MAX_TOKENS,
+  AI_MODEL,
+  AI_TIMEOUT_MS,
+  streamToSse,
+  takeAiBudget,
+} from "@/lib/ai";
+import {
+  SAATHI_MAX_ASSISTANT_CHARS,
+  SAATHI_MAX_USER_CHARS,
+  trimSaathiHistory,
+} from "@/lib/saathi-history";
+import {
   SAATHI_SYSTEM_PROMPT,
   SAATHI_SITE_KNOWLEDGE,
 } from "@/data/saathi-knowledge";
@@ -15,14 +27,20 @@ export const runtime = "nodejs";
 // Allow long-running streams; default 60s would cut off mid-answer.
 export const maxDuration = 60;
 
+// Replies are capped at 4,000 characters by max_tokens; anything longer was
+// not written by us, so it is cut rather than paid for as input.
 const messageSchema = z.object({
   role: z.enum(["user", "assistant"]),
-  content: z.string().min(1).max(4000),
+  content: z.string().min(1).max(SAATHI_MAX_ASSISTANT_CHARS * 2),
 });
 
-const requestSchema = z.object({
-  messages: z.array(messageSchema).min(1).max(40),
-});
+const requestSchema = z
+  .object({ messages: z.array(messageSchema).min(1).max(40) })
+  .refine((d) => d.messages.at(-1)?.role === "user", "Last message must be from the user")
+  .refine(
+    (d) => d.messages.every((m) => m.role !== "user" || m.content.length <= SAATHI_MAX_USER_CHARS),
+    "Message too long",
+  );
 
 export async function POST(request: Request) {
   // 20 messages per 5 minutes per IP — generous for a real conversation,
@@ -68,11 +86,17 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!takeAiBudget(request)) {
+    return new Response(
+      JSON.stringify({ error: "SAATHI has reached its limit for today. Please try again tomorrow." }),
+      { status: 429, headers: { "Content-Type": "application/json" } },
+    );
+  }
+
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-  // System prompt as two blocks so we can mark the (large) site knowledge
-  // block cacheable. The tail (persona) is small enough that the marginal
-  // cost is negligible.
+  // System prompt as one cacheable block. Thinking is left off: chat answers
+  // do not need it, and it used up max_tokens before any text was written.
   const system: Anthropic.TextBlockParam[] = [
     {
       type: "text",
@@ -81,49 +105,20 @@ export async function POST(request: Request) {
     },
   ];
 
-  const stream = client.messages.stream({
-    model: "claude-opus-4-7",
-    max_tokens: 1024,
-    system,
-    thinking: { type: "adaptive" },
-    messages: parsed.data.messages,
-  });
-
-  const encoder = new TextEncoder();
-  const sse = new ReadableStream<Uint8Array>({
-    async start(controller) {
-      try {
-        for await (const event of stream) {
-          if (
-            event.type === "content_block_delta" &&
-            event.delta.type === "text_delta" &&
-            event.delta.text
-          ) {
-            const payload = JSON.stringify({ type: "text", text: event.delta.text });
-            controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
-          }
-        }
-        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "done" })}\n\n`));
-        controller.close();
-      } catch (e) {
-        console.error("[saathi] stream error", e);
-        const payload = JSON.stringify({
-          type: "error",
-          message:
-            "SAATHI lost the thread. Mind asking that again in a moment?",
-        });
-        controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
-        controller.close();
-      }
+  const stream = client.messages.stream(
+    {
+      model: AI_MODEL,
+      max_tokens: AI_MAX_TOKENS,
+      system,
+      messages: trimSaathiHistory(parsed.data.messages),
     },
-  });
+    { signal: request.signal, timeout: AI_TIMEOUT_MS },
+  );
 
-  return new Response(sse, {
-    headers: {
-      "Content-Type": "text/event-stream; charset=utf-8",
-      "Cache-Control": "no-cache, no-transform",
-      Connection: "keep-alive",
-      "X-Accel-Buffering": "no",
-    },
+  return streamToSse({
+    stream,
+    endpoint: "saathi",
+    request,
+    errorMessage: "SAATHI lost the thread. Mind asking that again in a moment?",
   });
 }
