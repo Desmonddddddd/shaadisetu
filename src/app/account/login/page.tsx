@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
+import { safeNextPath } from "@/lib/safeNextPath";
 
 export default function AccountLoginPage() {
   return (
@@ -16,7 +17,7 @@ export default function AccountLoginPage() {
 function LoginInner() {
   const params = useSearchParams();
   const router = useRouter();
-  const next = params.get("next") ?? "/account/saved";
+  const next = safeNextPath(params.get("next"), "/account/saved");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);

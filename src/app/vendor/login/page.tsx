@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
+import { safeNextPath } from "@/lib/safeNextPath";
 
 export default function VendorLoginPage() {
   return (
@@ -16,7 +17,7 @@ export default function VendorLoginPage() {
 function LoginInner() {
   const params = useSearchParams();
   const router = useRouter();
-  const next = params.get("next") ?? "/vendor/dashboard";
+  const next = safeNextPath(params.get("next"), "/vendor/dashboard");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
