@@ -22,6 +22,18 @@ npm run e2e                       # Playwright (run `npx playwright install chro
 
 The macOS `scripts/with-ca.sh` wrapper exists because Prisma's CLI downloads engine binaries over TLS and the system keychain on Apple Silicon needs an explicit CA bundle. CI/Vercel use plain `prisma` directly and don't need it.
 
+## Vendor approval
+
+Vendor signup creates a `pending` account that can see and edit nothing. After checking outside the app that the applicant owns the business:
+
+```bash
+npm run vendor:accounts -- list
+npm run vendor:accounts -- approve <account-email> <vendor-id>
+npm run vendor:accounts -- revoke <account-email>
+```
+
+Against a non-local database, `approve` and `revoke` also need `--confirm-host=<database host>`.
+
 ## Architecture
 
 - **Slice A — Vendor Browsing v1** *(shipped)*

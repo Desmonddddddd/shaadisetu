@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "db:migrate": "./scripts/with-ca.sh prisma migrate dev",
+    "vendor:accounts": "tsx scripts/vendor-accounts.ts",
     "db:generate": "./scripts/with-ca.sh prisma generate",
     "db:seed": "./scripts/with-ca.sh prisma db seed",
     "db:studio": "./scripts/with-ca.sh prisma studio",
