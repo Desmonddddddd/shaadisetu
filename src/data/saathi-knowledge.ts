@@ -19,8 +19,11 @@ export const MEMBERSHIP_PRICES = { free: "Free", pro: "₹1,499", elite: "₹2,9
 
 const states = new Set(cities.map((c) => c.state)).size;
 
+// Kundli and astrology are being hidden on the site, so SAATHI does not list them.
+const HIDDEN_SUBCATEGORY = /kundli|astrolog|horoscope/i;
+
 const categoryLines = categories
-  .map((c) => `- ${c.name} — /categories/${c.id} — ${c.subcategories.map((s) => s.name).join(", ")}`)
+  .map((c) => `- ${c.name} — /categories/${c.id} — ${c.subcategories.filter((s) => !HIDDEN_SUBCATEGORY.test(s.name)).map((s) => s.name).join(", ")}`)
   .join("\n");
 
 const functionLines = weddingFunctions
