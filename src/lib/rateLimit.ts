@@ -10,6 +10,7 @@ interface Window {
   // Earliest timestamp we still trust. Used for cheap garbage collection
   // across calls.
   trimmed: number;
+  windowMs: number;
 }
 
 const buckets = new Map<string, Window>();
@@ -19,9 +20,9 @@ let lastSweep = 0;
 function sweep(now: number) {
   if (now - lastSweep < SWEEP_INTERVAL_MS) return;
   lastSweep = now;
-  const cutoff = now - 60 * 60 * 1000; // drop anything inactive for 1h
   for (const [key, win] of buckets) {
-    if (win.trimmed < cutoff) buckets.delete(key);
+    // Only drop a bucket once its whole window has passed without activity.
+    if (win.trimmed < now - win.windowMs) buckets.delete(key);
   }
 }
 
@@ -45,10 +46,11 @@ export function rateLimit(
   sweep(now);
 
   const cutoff = now - windowMs;
-  const win = buckets.get(key) ?? { hits: [], trimmed: now };
+  const win = buckets.get(key) ?? { hits: [], trimmed: now, windowMs };
   // Drop hits older than the window
   win.hits = win.hits.filter((t) => t > cutoff);
   win.trimmed = now;
+  win.windowMs = windowMs;
 
   if (win.hits.length >= limit) {
     buckets.set(key, win);
