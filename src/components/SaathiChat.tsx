@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { useBackdropTone } from "@/hooks/useBackdropTone";
+import { SAATHI_MAX_USER_CHARS, trimSaathiHistory } from "@/lib/saathi-history";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -108,7 +109,11 @@ function loadInitialMessages(): ChatMessage[] {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [WELCOME_MESSAGE];
     const parsed = JSON.parse(raw) as ChatMessage[];
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    // Older chats may hold empty turns from failed replies, which the server rejects.
+    const usable = Array.isArray(parsed)
+      ? parsed.filter((m) => m && typeof m.content === "string" && m.content.trim() !== "")
+      : [];
+    if (usable.length > 0) return usable;
   } catch {
     // ignore corrupted storage
   }
@@ -169,8 +174,8 @@ export default function SaathiChat() {
     abortRef.current = controller;
 
     try {
-      // Send only the last 20 turns so we don't grow context unbounded.
-      const trimmed = next.slice(-20);
+      // Same limits the server enforces: last 10 turns, starting with the user.
+      const trimmed = trimSaathiHistory(next.filter((m) => m.content.trim() !== ""));
       const res = await fetch("/api/saathi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -199,26 +204,29 @@ export default function SaathiChat() {
           if (!line.startsWith("data:")) continue;
           const payload = line.slice(5).trim();
           if (!payload) continue;
+          let data:
+            | { type: "text"; text: string }
+            | { type: "done" }
+            | { type: "error"; message: string };
           try {
-            const data = JSON.parse(payload) as
-              | { type: "text"; text: string }
-              | { type: "done" }
-              | { type: "error"; message: string };
-            if (data.type === "text") {
-              assembled += data.text;
-              setStreamingText(assembled);
-            } else if (data.type === "error") {
-              throw new Error(data.message);
-            }
+            data = JSON.parse(payload);
           } catch {
-            // ignore malformed event
+            continue; // ignore malformed event
+          }
+          if (data.type === "text") {
+            assembled += data.text;
+            setStreamingText(assembled);
+          } else if (data.type === "error") {
+            throw new Error(data.message);
           }
         }
       }
 
+      if (!assembled.trim()) throw new Error("SAATHI sent no reply. Please try again.");
       setMessages((m) => [...m, { role: "assistant", content: assembled }]);
       setStreamingText("");
     } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return; // reset or unmount
       const msg = e instanceof Error ? e.message : "Something went wrong.";
       setError(msg);
       setStreamingText("");
@@ -346,6 +354,7 @@ export default function SaathiChat() {
                 onKeyDown={onKeyDown}
                 placeholder="Ask about budgets, vendors, dates, anything…"
                 rows={1}
+                maxLength={SAATHI_MAX_USER_CHARS}
                 disabled={streaming}
                 className="flex-1 resize-none bg-cream-soft border border-ink/10 px-3 py-2 text-sm text-ink placeholder:text-ink-soft/60 focus:outline-none focus:border-bordeaux transition-colors disabled:opacity-60 max-h-32"
               />
