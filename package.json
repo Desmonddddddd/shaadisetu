@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "leads:report": "./scripts/with-ca.sh tsx scripts/lead-report.ts",
     "db:migrate": "./scripts/with-ca.sh prisma migrate dev",
     "db:generate": "./scripts/with-ca.sh prisma generate",
     "db:seed": "./scripts/with-ca.sh prisma db seed",
