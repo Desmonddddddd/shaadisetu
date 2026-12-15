@@ -18,6 +18,14 @@ export async function getEnquiryForVendor(
   return db.enquiry.findFirst({ where: { id: enquiryId, vendorId } });
 }
 
+/** Safe to call while rendering: a plain write, with no cache revalidation. */
+export async function markEnquiryRead(enquiryId: string, vendorId: string): Promise<void> {
+  await db.enquiry.updateMany({
+    where: { id: enquiryId, vendorId, readAt: null },
+    data: { readAt: new Date() },
+  });
+}
+
 export async function getUnreadCountForVendor(vendorId: string): Promise<number> {
   return db.enquiry.count({ where: { vendorId, readAt: null } });
 }

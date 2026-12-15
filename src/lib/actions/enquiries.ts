@@ -17,12 +17,3 @@ export async function markEnquiryStatus(enquiryId: string, status: string): Prom
   revalidatePath("/vendor/dashboard/enquiries");
   revalidatePath(`/vendor/dashboard/enquiries/${enquiryId}`);
 }
-
-export async function markEnquiryRead(enquiryId: string): Promise<void> {
-  const { vendorId } = await requireVendorSession();
-  await db.enquiry.updateMany({
-    where: { id: enquiryId, vendorId, readAt: null },
-    data: { readAt: new Date() },
-  });
-  revalidatePath("/vendor/dashboard/enquiries");
-}
