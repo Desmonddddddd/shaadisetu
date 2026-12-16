@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/finance",
     "/finance/insurance",
     "/finance/loan",
+    "/membership",
     "/privacy",
     "/terms",
     "/cookies",

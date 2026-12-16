@@ -61,6 +61,13 @@ export default function Navbar({ userInitials }: NavbarProps = {}) {
           {/* Desktop right */}
           <div className="hidden md:flex items-center gap-4 ml-auto pl-8">
             <Link
+              href="/membership"
+              className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-bordeaux hover:text-ink transition-colors"
+            >
+              Pro
+            </Link>
+            <span className="block w-px h-5 bg-ink/15" />
+            <Link
               href={userInitials ? "/account" : "/welcome"}
               aria-label={userInitials ? "Your account" : "Sign in or join"}
               className="w-9 h-9 flex items-center justify-center bg-ink text-cream hover:bg-bordeaux transition-colors"

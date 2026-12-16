@@ -3,7 +3,6 @@
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { signIn } from "@/lib/auth/auth";
 import { rateLimit } from "@/lib/rateLimit";
 
 const signupSchema = z
@@ -22,7 +21,7 @@ const signupSchema = z
   });
 
 export type SignupResult =
-  | { ok: true; status: "active" | "pending" }
+  | { ok: true; status: "pending" }
   | { ok: false; error: string };
 
 export async function signupVendor(input: {
@@ -43,27 +42,17 @@ export async function signupVendor(input: {
   });
   if (existing) return { ok: false, error: "Account already exists. Please log in." };
 
-  const matchingVendor = await db.vendor.findUnique({
-    where: { email: parsed.data.email },
-  });
   const passwordHash = await bcrypt.hash(parsed.data.password, 10);
 
+  // Signup never links a listing: the email is unverified, so a match with
+  // Vendor.email proves nothing. Approval is manual (scripts/vendor-accounts.ts).
   await db.vendorAccount.create({
     data: {
       email: parsed.data.email,
       passwordHash,
-      vendorId: matchingVendor?.id ?? null,
-      status: matchingVendor ? "active" : "pending",
+      vendorId: null,
+      status: "pending",
     },
   });
-
-  if (matchingVendor) {
-    await signIn("credentials", {
-      email: parsed.data.email,
-      password: parsed.data.password,
-      redirectTo: "/vendor/dashboard",
-    });
-    return { ok: true, status: "active" };
-  }
   return { ok: true, status: "pending" };
 }

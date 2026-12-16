@@ -2,6 +2,7 @@ import Link from "next/link";
 import { RevealOnScroll } from "@/components/editorial/RevealOnScroll";
 import { SectionDivider } from "@/components/editorial/SectionDivider";
 import { FadeOnScroll } from "@/components/editorial/FadeOnScroll";
+import { ConciergeTeaser } from "@/components/concierge/ConciergeTeaser";
 
 export const metadata = {
   title: "Planning Tools — ShaadiSetu",
@@ -40,6 +41,9 @@ export default function PlanHubPage() {
           </p>
         </div>
       </section>
+
+      {/* PLAN WITH ME — 3-minute planner questionnaire */}
+      <ConciergeTeaser />
 
       {/* TOOLS */}
       <section className="py-20 md:py-28">
