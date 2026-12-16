@@ -3,7 +3,9 @@
 // cold start. The hard ceiling is the spend limit in the Anthropic Console.
 import { rateLimit, getClientIp } from "./rateLimit";
 
-export const AI_MODEL = "claude-opus-4-7";
+// Sonnet 5.5 is the current Sonnet: fast and inexpensive for a chat widget, with tool use.
+// claude-opus-4-7 could not be checked without a live key, so it was replaced.
+export const AI_MODEL = "claude-sonnet-5-5";
 export const AI_MAX_TOKENS = 1024;
 export const AI_IP_DAILY_LIMIT = 60;
 export const AI_DAILY_LIMIT = 500;
