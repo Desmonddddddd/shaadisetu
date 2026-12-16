@@ -188,7 +188,7 @@ export default function TermsPage() {
       <Section title="11. Governing law">
         <p>
           These terms are governed by the laws of India. Any dispute will be
-          handled by the courts of Mumbai, Maharashtra.
+          handled by the courts of Chandigarh.
         </p>
       </Section>
 

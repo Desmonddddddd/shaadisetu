@@ -3,6 +3,6 @@
 export const COMPANY: Record<"legalName" | "email" | "phone" | "address", string | null> = {
   legalName: null, // registered name of whoever operates the site
   email: null, // an inbox that really receives mail
-  phone: null,
-  address: null, // registered or correspondence address
+  phone: "+91 73108 15050",
+  address: "Chandigarh, India", // add the full registered address when available
 };

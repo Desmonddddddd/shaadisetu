@@ -66,6 +66,7 @@ export default function Footer() {
             <div className="mt-8 space-y-3 text-sm font-light text-cream/70">
               <p><CompanyDetail field="email" /></p>
               <p><CompanyDetail field="phone" /></p>
+              <p><CompanyDetail field="address" /></p>
             </div>
           </div>
 

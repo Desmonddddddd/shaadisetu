@@ -17,5 +17,8 @@ export function CompanyDetail({ field }: { field: keyof typeof COMPANY }) {
       </a>
     );
   }
+  if (field === "phone") {
+    return <a href={`tel:${value.replace(/\s/g, "")}`}>{value}</a>;
+  }
   return <span>{value}</span>;
 }
