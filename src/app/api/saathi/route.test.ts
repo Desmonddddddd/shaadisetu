@@ -41,7 +41,6 @@ const fakeStream = (events: object[]) => ({
 });
 const failingStream = (err: unknown) => ({
   abort: vi.fn(),
-  // eslint-disable-next-line require-yield
   async *[Symbol.asyncIterator]() {
     throw err;
   },
