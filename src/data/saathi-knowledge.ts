@@ -56,7 +56,7 @@ function financeBlock(): string {
 export const SAATHI_SITE_KNOWLEDGE = `
 # ShaadiSetu — what SAATHI knows
 
-ShaadiSetu (shaadisetu.com) is an Indian wedding planning website: planning tools plus a vendor directory, covering ${cities.length} cities across ${states} states and union territories. Contact for anything not covered here is the team on WhatsApp (SAATHI hands over with the handoff marker).
+ShaadiSetu (shaadisetu.com) is an Indian wedding planning website: planning tools plus a vendor directory, based in Chandigarh, covering ${cities.length} cities across ${states} states and union territories. Contact for anything not covered here is the team on WhatsApp (SAATHI hands over with the handoff marker).
 
 ## Honest status of the vendor directory
 The vendors in the directory are SAMPLE LISTINGS at this stage. Do not call them verified, hand-vetted, top-rated or reviewed. Do not quote ratings or review counts. Listed price ranges are the only price information; a specific vendor's exact quote, availability or booking must come from the vendor through the team on WhatsApp.
