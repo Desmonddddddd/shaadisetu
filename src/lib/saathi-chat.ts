@@ -72,11 +72,13 @@ export class MarkerFilter {
       this.handoff = true;
       this.pending = this.pending.split(WHATSAPP_MARKER).join("");
     }
-    const cut = this.pending.lastIndexOf("[");
-    if (cut !== -1 && WHATSAPP_MARKER.startsWith(this.pending.slice(cut))) {
-      const out = this.pending.slice(0, cut);
-      this.pending = this.pending.slice(cut);
-      return out;
+    // Hold back the longest tail that could still become the marker.
+    for (let len = Math.min(this.pending.length, WHATSAPP_MARKER.length - 1); len > 0; len--) {
+      if (WHATSAPP_MARKER.startsWith(this.pending.slice(-len))) {
+        const out = this.pending.slice(0, -len);
+        this.pending = this.pending.slice(-len);
+        return out;
+      }
     }
     const out = this.pending;
     this.pending = "";

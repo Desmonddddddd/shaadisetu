@@ -1,13 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
-import {
-  AI_MAX_TOKENS,
-  AI_MODEL,
-  AI_TIMEOUT_MS,
-  streamToSse,
-  takeAiBudget,
-} from "@/lib/ai";
+import { takeAiBudget } from "@/lib/ai";
+import { runSaathiChat } from "@/lib/saathi-chat";
 import {
   SAATHI_MAX_ASSISTANT_CHARS,
   SAATHI_MAX_USER_CHARS,
@@ -49,7 +44,8 @@ export async function POST(request: Request) {
   if (!limit.allowed) {
     return new Response(
       JSON.stringify({
-        error: "You're going a bit fast. Give it a minute and try again.",
+        error: "You're going a bit fast. Give it a minute and try again, or ask the team on WhatsApp.",
+        handoff: true,
       }),
       {
         status: 429,
@@ -62,8 +58,17 @@ export async function POST(request: Request) {
   }
 
   if (!process.env.ANTHROPIC_API_KEY) {
+    console.error(
+      JSON.stringify({
+        event: "saathi_no_api_key",
+        hint: "ANTHROPIC_API_KEY is not set in this environment. Add it in Vercel and redeploy.",
+      }),
+    );
     return new Response(
-      JSON.stringify({ error: "SAATHI is not configured yet." }),
+      JSON.stringify({
+        error: "SAATHI can't answer right now. The ShaadiSetu team will be happy to help you directly on WhatsApp.",
+        handoff: true,
+      }),
       { status: 503, headers: { "Content-Type": "application/json" } },
     );
   }
@@ -87,8 +92,12 @@ export async function POST(request: Request) {
   }
 
   if (!takeAiBudget(request)) {
+    console.warn(JSON.stringify({ event: "saathi_daily_cap", hint: "AI daily cap reached (src/lib/ai.ts)." }));
     return new Response(
-      JSON.stringify({ error: "SAATHI has reached its limit for today. Please try again tomorrow." }),
+      JSON.stringify({
+        error: "SAATHI has reached its limit for today. The ShaadiSetu team can still help you on WhatsApp.",
+        handoff: true,
+      }),
       { status: 429, headers: { "Content-Type": "application/json" } },
     );
   }
@@ -105,20 +114,10 @@ export async function POST(request: Request) {
     },
   ];
 
-  const stream = client.messages.stream(
-    {
-      model: AI_MODEL,
-      max_tokens: AI_MAX_TOKENS,
-      system,
-      messages: trimSaathiHistory(parsed.data.messages),
-    },
-    { signal: request.signal, timeout: AI_TIMEOUT_MS },
-  );
-
-  return streamToSse({
-    stream,
-    endpoint: "saathi",
+  return runSaathiChat({
+    client,
+    system,
+    messages: trimSaathiHistory(parsed.data.messages),
     request,
-    errorMessage: "SAATHI lost the thread. Mind asking that again in a moment?",
   });
 }
