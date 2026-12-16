@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { VendorEnquiryRail } from "./VendorEnquiryRail";
 import type { Vendor } from "@/types/vendor";
 
-const vendor = { id: "v1", name: "Studio" } as Vendor;
+const vendor = { id: "ven_studio01", name: "Studio" } as Vendor;
 
 function send(vendorNotified: boolean) {
   vi.stubGlobal(

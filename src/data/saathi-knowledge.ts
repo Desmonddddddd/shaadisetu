@@ -39,17 +39,8 @@ const wallSections = WALL_SECTIONS.map((s) => s.title).join("; ");
 
 function financeBlock(): string {
   return FINANCE_PRODUCTS.map((p) => {
-    const rows = p.partners
-      .map((partner) => {
-        const cols = p.compareColumns
-          .filter((c) => c.key !== "rating" && partner[c.key] !== undefined)
-          .map((c) => `${c.label}: ${String(partner[c.key])}`)
-          .join(", ");
-        return `  - ${partner.name} (${cols})`;
-      })
-      .join("\n");
     const faqs = p.faqs.map((f) => `  - ${f.q} ${f.a}`).join("\n");
-    return `### ${p.eyebrow} — /finance/${p.slug}\n${p.blurb}\n${p.whatItIs.join(" ")}\nPartners shown on the page (indicative figures, verify with the partner):\n${rows}\nCommon questions:\n${faqs}`;
+    return `### ${p.eyebrow} — /finance/${p.slug}\n${p.blurb}\n${p.whatItIs.join(" ")}\nNo partner or product is endorsed on the page and no application is taken on the site; for quotes or applications send people to the team on WhatsApp.\nCommon questions:\n${faqs}`;
   }).join("\n\n");
 }
 

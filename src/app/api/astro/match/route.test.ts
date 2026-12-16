@@ -17,6 +17,7 @@ vi.mock("@/lib/ai", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/ai")>()),
   takeAiBudget,
 }));
+vi.mock("@/lib/features", () => ({ FEATURES: { kundli: true, discover: true, stories: true } }));
 vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
 
 import { POST } from "./route";

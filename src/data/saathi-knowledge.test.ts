@@ -56,7 +56,8 @@ describe("SAATHI knowledge", () => {
 
   it("is generated from the data files", () => {
     expect(SAATHI_SITE_KNOWLEDGE).toContain("Venues & Locations");
-    expect(SAATHI_SITE_KNOWLEDGE).toContain("HDFC ERGO");
+    expect(SAATHI_SITE_KNOWLEDGE).toContain("/finance/insurance");
+    expect(SAATHI_SITE_KNOWLEDGE).not.toContain("HDFC ERGO");
     expect(SAATHI_SITE_KNOWLEDGE).toContain("/functions/event/mehendi");
   });
 
