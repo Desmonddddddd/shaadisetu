@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { requireVendorSession } from "@/lib/auth/session";
-import { getEnquiryForVendor } from "@/lib/queries/enquiries";
-import { markEnquiryRead, markEnquiryStatus } from "@/lib/actions/enquiries";
+import { getEnquiryForVendor, markEnquiryRead } from "@/lib/queries/enquiries";
+import { markEnquiryStatus } from "@/lib/actions/enquiries";
 
 export default async function EnquiryDetail({
   params,
@@ -12,7 +12,7 @@ export default async function EnquiryDetail({
   const { vendorId } = await requireVendorSession();
   const enquiry = await getEnquiryForVendor(id, vendorId);
   if (!enquiry) notFound();
-  if (!enquiry.readAt) await markEnquiryRead(id);
+  if (!enquiry.readAt) await markEnquiryRead(id, vendorId);
 
   return (
     <div className="space-y-4">

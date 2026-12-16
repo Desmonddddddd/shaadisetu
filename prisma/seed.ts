@@ -4,6 +4,7 @@ config({ path: path.resolve(process.cwd(), ".env.local") });
 config({ path: path.resolve(process.cwd(), ".env") });
 
 import { PrismaClient } from "../src/generated/prisma";
+import { assertLocalDatabase } from "../src/lib/dbGuard";
 import { cities } from "../src/data/cities";
 import { categories } from "../src/data/categories";
 import { sampleVendors } from "./seed-data/vendors";
@@ -32,6 +33,7 @@ function buildCitySlugs(): Map<string, string> {
 }
 
 async function wipe() {
+  assertLocalDatabase(process.env.DATABASE_URL, "seed the database");
   // Order matters: children first.
   await prisma.enquiry.deleteMany();
   await prisma.bookedDate.deleteMany();

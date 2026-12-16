@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { escapeHtml } from "./escapeHtml";
 
 const FROM = process.env.RESEND_FROM ?? "ShaadiSetu <onboarding@resend.dev>";
 
@@ -29,12 +30,12 @@ export async function sendNewEnquiryEmail(
   const subject = `New enquiry from ${enquiry.name} on ShaadiSetu`;
   const html = `
     <div style="font-family: -apple-system, sans-serif; max-width: 560px;">
-      <h2 style="color: #be185d;">You have a new enquiry, ${vendor.name}!</h2>
-      <p><strong>${enquiry.name}</strong> (${enquiry.phone}) is interested in your services.</p>
+      <h2 style="color: #be185d;">You have a new enquiry, ${escapeHtml(vendor.name)}!</h2>
+      <p><strong>${escapeHtml(enquiry.name)}</strong> (${escapeHtml(enquiry.phone)}) is interested in your services.</p>
       <ul style="line-height: 1.6;">
-        <li>Event date: ${enquiry.eventDate}</li>
-        <li>Event type: ${enquiry.eventType}</li>
-        <li>Requirements: ${enquiry.requirements}</li>
+        <li>Event date: ${escapeHtml(enquiry.eventDate)}</li>
+        <li>Event type: ${escapeHtml(enquiry.eventType)}</li>
+        <li>Requirements: ${escapeHtml(enquiry.requirements)}</li>
       </ul>
       <p>Log in to your dashboard to respond.</p>
     </div>

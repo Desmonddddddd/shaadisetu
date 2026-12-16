@@ -9,6 +9,13 @@ import {
   parseTopPicks,
 } from "@/lib/discover";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
+import {
+  AI_MAX_TOKENS,
+  AI_MODEL,
+  AI_TIMEOUT_MS,
+  logAiUsage,
+  takeAiBudget,
+} from "@/lib/ai";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -94,6 +101,13 @@ export async function POST(request: Request) {
     categoryName: v.category?.name,
   }));
 
+  if (!takeAiBudget(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Discovery has reached its limit for today. Try again tomorrow." },
+      { status: 429 },
+    );
+  }
+
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const system: Anthropic.TextBlockParam[] = [
     {
@@ -106,16 +120,21 @@ export async function POST(request: Request) {
 
   let assistantText = "";
   try {
-    const response = await client.messages.create({
-      model: "claude-opus-4-7",
-      max_tokens: 1024,
-      system,
-      messages: [{ role: "user", content: userMessage }],
-    });
+    const response = await client.messages.create(
+      {
+        model: AI_MODEL,
+        max_tokens: AI_MAX_TOKENS,
+        system,
+        messages: [{ role: "user", content: userMessage }],
+      },
+      { signal: request.signal, timeout: AI_TIMEOUT_MS },
+    );
+    logAiUsage("discover", "ok", response.stop_reason, response.usage);
     const block = response.content[0];
     if (block && block.type === "text") assistantText = block.text;
   } catch (e) {
     console.error("[discover] anthropic error", e);
+    logAiUsage("discover", request.signal.aborted ? "aborted" : "error", null, {});
     return NextResponse.json(
       { ok: false, error: "Discovery is busy. Try again." },
       { status: 503 },
