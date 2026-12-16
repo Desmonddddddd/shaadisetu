@@ -40,7 +40,7 @@ export default async function PlanWithMePage() {
             A planner&apos;s ear. <span className="italic text-champagne">For three minutes.</span>
           </h1>
           <p className="fade-up stagger-2 mt-5 text-cream/80 max-w-2xl mx-auto leading-relaxed font-light text-sm md:text-base">
-            Six honest questions, one curated plan. Vendor names, rupee
+            Six questions, one plan. Vendor names, rupee
             allocations, ceremony-by-ceremony picks. Saved to your browser only.
           </p>
         </div>
@@ -59,10 +59,9 @@ export default async function PlanWithMePage() {
           <p className="eyebrow">A note about privacy</p>
           <SectionDivider className="mt-4" />
           <p className="mt-4 text-sm text-ink-soft font-light leading-relaxed">
-            We don&apos;t collect your answers. Nothing leaves your browser
-            except the request to fetch matching vendors — and even that doesn&apos;t
-            include your guest count or budget on our servers. The plan you see
-            is yours to keep.
+            Your answers, including guest count and budget, are sent to our
+            server to match listings. We do not store them there. The plan is
+            saved in your browser only.
           </p>
         </div>
       </section>

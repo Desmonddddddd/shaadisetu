@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Vendors — ShaadiSetu",
   description:
-    "Browse hand-vetted Indian wedding vendors by city, category, or search. Photographers, venues, decor, attire, and more.",
+    "Browse Indian wedding vendors by city, category, or search. Photographers, venues, decor, attire, and more.",
 };
 
 interface SearchParams {
@@ -73,7 +73,7 @@ export default async function VendorsPage({
             Find your <span className="italic text-champagne">people.</span>
           </h1>
           <p className="fade-up stagger-2 mt-4 text-cream/80 max-w-xl mx-auto leading-relaxed font-light text-sm md:text-base">
-            A hand-vetted directory of India&apos;s finest wedding artisans.
+            Wedding vendors by city and category.
           </p>
           {FEATURES.discover && (
             <p className="fade-up stagger-3 mt-5 text-[0.7rem] uppercase tracking-[0.22em]">

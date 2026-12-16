@@ -47,9 +47,9 @@ export default function WelcomePage() {
               title="Plan your wedding"
               tagline="Save vendors. Track enquiries. Build your shortlist."
               points={[
-                "Browse 18 categories of curated vendors",
-                "Save favourites and message them directly",
-                "Track every enquiry and reply in one inbox",
+                "Browse 18 categories of vendors",
+                "Save favourites and send enquiries",
+                "Keep a list of the enquiries you send",
                 "Use the Concierge to plan end-to-end",
               ]}
               primaryHref="/account/signup"
@@ -63,12 +63,12 @@ export default function WelcomePage() {
             <PanelCard
               eyebrow="02 · For Vendors"
               title="Grow your business"
-              tagline="A profile that earns its keep. Real enquiries, no clutter."
+              tagline="A profile page for your business."
               points={[
                 "Editorial profile with portfolio + packages",
-                "Verified enquiries from serious couples",
-                "Featured placement in your category",
-                "Dashboard with reply tracking + saved leads",
+                "Enquiries from couples",
+                "Listed in your category",
+                "A dashboard to manage your profile",
               ]}
               primaryHref="/vendor/signup"
               primaryLabel="List your business"

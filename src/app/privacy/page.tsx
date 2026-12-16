@@ -1,9 +1,9 @@
 import LegalPage, { Section, Bullets, Highlight } from "@/components/legal/LegalPage";
+import { CompanyDetail } from "@/components/CompanyDetail";
 
 export const metadata = {
   title: "Privacy Policy — ShaadiSetu",
-  description:
-    "How ShaadiSetu collects, uses, and protects your data. Plain English, no fine print.",
+  description: "What ShaadiSetu collects, what it is used for and who receives it.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -11,197 +11,79 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       eyebrow="Privacy"
       title="Your data,"
-      italicWord="handled with care."
-      intro="We collect the smallest amount of data we can get away with, hold it
-        securely, and never sell it. Here's the full picture in plain English."
-      updatedOn="29 April 2026"
+      italicWord="in plain words."
+      intro="This page lists what the site collects and where it goes. It describes the site as it works today."
+      updatedOn="December 2026"
     >
       <Highlight>
         <strong className="font-medium text-ink">Short version:</strong> We
-        collect what you give us (name, email, phone when you write in or sign
-        up) plus basic analytics about how the site is used. We use it to reply
-        to you and to make ShaadiSetu better. We do not sell your data, ever.
+        keep what you give us (account details, enquiries, saved vendors, and
+        anything you put into your wedding site) so the features work. We do
+        not sell your data.
       </Highlight>
 
-      <Section title="Who we are">
+      <Section title="Who runs the site">
         <p>
-          ShaadiSetu is operated by ShaadiSetu Media Pvt. Ltd., based in India.
-          When this policy says &ldquo;we&rdquo;, &ldquo;us&rdquo;, or
-          &ldquo;ShaadiSetu&rdquo;, that&rsquo;s who we mean. When it says
-          &ldquo;you&rdquo;, that&rsquo;s any visitor or registered user of
-          the site at shaadisetu.com.
-        </p>
-        <p>
-          For privacy questions, write to{" "}
-          <a
-            href="mailto:hello@shaadisetu.com"
-            className="text-bordeaux underline underline-offset-2 hover:text-ink"
-          >
-            hello@shaadisetu.com
-          </a>
-          .
+          ShaadiSetu is run by <CompanyDetail field="legalName" />, based in
+          Chandigarh, India. For privacy questions, contact{" "}
+          <CompanyDetail field="email" /> or <CompanyDetail field="phone" />.
         </p>
       </Section>
 
       <Section title="What we collect">
-        <p>Three buckets:</p>
         <Bullets
           items={[
-            <>
-              <strong className="font-medium text-ink">
-                Information you give us.
-              </strong>{" "}
-              When you fill out the curated-request form, the
-              &ldquo;Talk to a planner&rdquo; finance enquiry, or the SAATHI
-              chatbot, we receive what you typed: name, email, optional phone,
-              and the message itself. Account sign-up adds a hashed password.
-            </>,
-            <>
-              <strong className="font-medium text-ink">
-                Information we collect automatically.
-              </strong>{" "}
-              Server logs (IP address, user agent, page URL, timestamp) and
-              privacy-friendly analytics that count page views without
-              identifying you personally. We do not use ad-tracking pixels.
-            </>,
-            <>
-              <strong className="font-medium text-ink">
-                Information from third parties.
-              </strong>{" "}
-              If you sign in with a social provider (where supported), we
-              receive your name and email from them — nothing else.
-            </>,
+            "Account details: your email address, name and a hashed password.",
+            "Enquiries and requests: the name, phone, email, event date and message you type into an enquiry, curated request or finance question form.",
+            "Saved vendors and your wedding microsite details, if you use those features.",
+            "Chat messages you send to SAATHI, the chatbot.",
+            "Your Plan With Me answers. They are sent to our server to match listings and are not stored there.",
+            "Technical data that any web server sees, such as IP address and browser type. The IP address is also used to limit repeated requests.",
+          ]}
+        />
+        <p>
+          We do not run advertising trackers. We have not set up our own
+          analytics or a newsletter.
+        </p>
+      </Section>
+
+      <Section title="Who receives it">
+        <Bullets
+          items={[
+            "Vercel hosts the site and its servers.",
+            "Our email delivery provider sends enquiry notifications to our inbox.",
+            "Anthropic receives your SAATHI chat messages in order to generate replies.",
+            "A vendor receives the details in an enquiry you send to that vendor. Sample listings are demo profiles, so nobody receives those enquiries.",
+            "Authorities, if the law requires it.",
           ]}
         />
       </Section>
 
-      <Section title="What we do with it">
-        <Bullets
-          items={[
-            "Reply to enquiries you sent us — vendor questions, finance enquiries, curated requests, support.",
-            "Run your account, save your shortlists, and remember which vendors you've contacted.",
-            "Improve the site by understanding which pages get used and which don't.",
-            "Detect and prevent abuse — spam, scraping, fraud.",
-            "Send the monthly newsletter, only if you signed up for it. One click unsubscribes.",
-          ]}
-        />
+      <Section title="Stored in your browser">
         <p>
-          We do not use your data to train AI models, and we do not sell it.
+          Your compare tray, enquiry list, checklist, budget plan and Plan With
+          Me result are saved in your browser only. Clearing your browser data
+          removes them.
         </p>
       </Section>
 
-      <Section title="Who we share it with">
+      <Section title="Your choices">
         <p>
-          We use a small number of vetted third parties to run the site. They
-          process data on our behalf and only for the purposes listed:
-        </p>
-        <Bullets
-          items={[
-            <>
-              <strong className="font-medium text-ink">Resend</strong> —
-              transactional email (your enquiries are delivered to our inbox
-              via Resend; their privacy policy is at{" "}
-              <a
-                href="https://resend.com/legal/privacy-policy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-bordeaux underline underline-offset-2 hover:text-ink"
-              >
-                resend.com/legal/privacy-policy
-              </a>
-              ).
-            </>,
-            <>
-              <strong className="font-medium text-ink">Vercel</strong> —
-              hosting and infrastructure analytics. No personally identifying
-              cookies are set by their analytics product.
-            </>,
-            <>
-              <strong className="font-medium text-ink">Anthropic</strong> —
-              SAATHI, our chatbot, runs on Claude. Your chat messages are sent
-              to Anthropic to generate replies. They do not train on this data
-              under our API agreement.
-            </>,
-            <>
-              <strong className="font-medium text-ink">Cloudinary</strong> —
-              image storage and delivery for vendor portfolios.
-            </>,
-            <>
-              <strong className="font-medium text-ink">Vendors</strong> —
-              when you submit an enquiry to a specific vendor, we share the
-              relevant fields (name, contact, message) with that vendor so
-              they can reply.
-            </>,
-          ]}
-        />
-        <p>
-          Beyond the partners above, we share data only when required by Indian
-          law (court order, valid government request) or to protect the safety
-          of our users.
+          You can ask to see, correct or delete the data we hold about you by
+          writing to <CompanyDetail field="email" />. We delete on request;
+          there is no automatic deletion schedule yet.
         </p>
       </Section>
 
-      <Section title="How long we keep it">
-        <Bullets
-          items={[
-            "Account data — for as long as your account is active. Delete your account and we delete the personal fields within 30 days (we keep anonymised aggregates).",
-            "Enquiries — kept for 24 months so vendors and our team can respond and follow up. Older entries are archived.",
-            "Server logs — 30 days.",
-            "Newsletter list — until you unsubscribe.",
-          ]}
-        />
-      </Section>
-
-      <Section title="Your rights">
-        <p>Under Indian data-protection law, you can ask us to:</p>
-        <Bullets
-          items={[
-            "See a copy of the data we hold about you.",
-            "Correct anything that's wrong.",
-            "Delete your account and the personal data tied to it.",
-            "Withdraw consent for marketing emails (you can also just hit unsubscribe).",
-            "Export your data in a portable format.",
-          ]}
-        />
+      <Section title="Security and children">
         <p>
-          Email{" "}
-          <a
-            href="mailto:hello@shaadisetu.com"
-            className="text-bordeaux underline underline-offset-2 hover:text-ink"
-          >
-            hello@shaadisetu.com
-          </a>{" "}
-          with the subject &ldquo;Privacy request&rdquo; and we&rsquo;ll
-          respond within 30 days.
+          Passwords are hashed and traffic uses HTTPS. No system is perfectly
+          secure. The site is for people aged 18 or over.
         </p>
       </Section>
 
-      <Section title="Security">
-        <p>
-          We use TLS for all data in transit, hash passwords with bcrypt, and
-          run on managed infrastructure with regular security patches. No
-          system is bulletproof — if we detect a breach that affects your data,
-          we&rsquo;ll notify you and the relevant authority within the
-          timelines required by law.
-        </p>
-      </Section>
-
-      <Section title="Children">
-        <p>
-          ShaadiSetu is not intended for users under 18. We do not knowingly
-          collect data from minors. If you believe a minor has signed up, write
-          to us and we&rsquo;ll delete the account.
-        </p>
-      </Section>
-
-      <Section title="Changes to this policy">
-        <p>
-          We&rsquo;ll update this page when we change how we handle data. The
-          &ldquo;last updated&rdquo; date at the top will reflect the latest
-          revision. For significant changes (new third-party processors, new
-          categories of data), we&rsquo;ll also flag it in the next newsletter
-          and on the site.
-        </p>
+      <Section title="Changes">
+        <p>When we change how we handle data, we will update this page and its date.</p>
       </Section>
     </LegalPage>
   );

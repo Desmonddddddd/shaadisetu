@@ -19,7 +19,7 @@ const paths: Path[] = [
     eyebrow: "By Category",
     title: "Browse all categories",
     description:
-      "Eighteen categories of hand-vetted vendors. Filter by city, search by name, save the ones you love.",
+      "Eighteen categories of wedding vendors. Filter by city, search by name, save the ones you like.",
     href: "/categories",
     cover:
       "https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80",
@@ -27,9 +27,9 @@ const paths: Path[] = [
   {
     number: "02",
     eyebrow: "Plan With Me",
-    title: "Three minutes with a planner",
+    title: "Three minutes, six questions",
     description:
-      "Six honest questions. A curated plan in return — vendor names, rupee allocations, ceremony-by-ceremony picks.",
+      "Six questions. A plan in return — rupee allocations and listings to look at, ceremony by ceremony.",
     href: "/plan-with-me",
     cover:
       "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=80",
@@ -37,7 +37,7 @@ const paths: Path[] = [
   {
     number: "03",
     eyebrow: "By Event & Budget",
-    title: "Curated by ceremony",
+    title: "Browse by ceremony",
     description:
       "Pick a budget bracket or a specific function — haldi, mehendi, sangeet — and see the right vendors for it.",
     href: "/functions",

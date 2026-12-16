@@ -36,7 +36,7 @@ export default function FunctionsHubPage() {
             Pick a budget. <span className="italic text-champagne">Or pick an event.</span>
           </h1>
           <p className="fade-up stagger-2 mt-5 text-cream/80 max-w-xl mx-auto leading-relaxed font-light">
-            Two curated paths into the directory. The first matches vendors to
+            Two ways into the directory. The first matches vendors to
             your wallet. The second matches them to the moment.
           </p>
         </div>
@@ -91,7 +91,7 @@ export default function FunctionsHubPage() {
                         {tier.description}
                       </p>
                       <p className="mt-2 text-[0.7rem] uppercase tracking-[0.22em] text-bordeaux editorial-link self-start">
-                        See curated vendors →
+                        See vendors →
                       </p>
                     </div>
                   </article>

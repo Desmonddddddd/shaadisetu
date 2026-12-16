@@ -72,7 +72,7 @@ export default async function EventDetailPage({ params }: PageProps) {
             {event.longDescription}
           </p>
           <p className="fade-up stagger-3 mt-6 text-[0.7rem] uppercase tracking-[0.22em] text-champagne/90">
-            {totalVendors} vendors curated · {buckets.length} categories
+            {totalVendors} vendors · {buckets.length} categories
           </p>
         </div>
       </section>
@@ -129,7 +129,7 @@ export default async function EventDetailPage({ params }: PageProps) {
                       {categoryName(b.categoryId)}
                     </p>
                     <h3 className="font-serif-display text-3xl md:text-4xl text-ink mt-3 leading-tight">
-                      Top {categoryName(b.categoryId).toLowerCase()} for {event.name.toLowerCase()}.
+                      {categoryName(b.categoryId)} for {event.name.toLowerCase()}.
                     </h3>
                     <SectionDivider className="mt-5" />
                   </div>

@@ -5,7 +5,7 @@ import { CategoriesGallery } from "./CategoriesGallery";
 export const metadata = {
   title: "All Categories — ShaadiSetu",
   description:
-    "Eighteen hand-curated wedding vendor categories — venues, decor, catering, photography, attire, beauty, and more. Find the right pros for every part of your wedding.",
+    "Eighteen wedding vendor categories — venues, decor, catering, photography, attire, beauty, and more. Find the right pros for every part of your wedding.",
 };
 
 export default function CategoriesPage() {
@@ -52,7 +52,7 @@ export default function CategoriesPage() {
           </h1>
           <p className="fade-up stagger-2 mt-5 text-cream/80 max-w-2xl mx-auto leading-relaxed font-light text-sm md:text-base">
             Eighteen master categories of wedding vendors. Search by name, scan
-            by visual, click through to a curated list of pros in your city.
+            by visual, click through to the vendors in your city.
           </p>
         </div>
       </section>

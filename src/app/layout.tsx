@@ -29,7 +29,7 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: "ShaadiSetu — Your Perfect Wedding, One Click Away",
-  description: "Discover the best wedding vendors, venues, and services across India",
+  description: "Browse wedding vendors, venues, and services across India, and plan your budget and checklist",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

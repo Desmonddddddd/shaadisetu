@@ -72,7 +72,7 @@ export default async function BudgetTierPage({ params }: PageProps) {
             {tier.description}
           </p>
           <p className="fade-up stagger-3 mt-6 text-[0.7rem] uppercase tracking-[0.22em] text-champagne/90">
-            {totalVendors} vendors curated · {buckets.length} categories
+            {totalVendors} vendors · {buckets.length} categories
           </p>
         </div>
       </section>
@@ -80,7 +80,7 @@ export default async function BudgetTierPage({ params }: PageProps) {
       {/* ALLOCATION NOTE */}
       <section className="bg-cream-soft border-b border-ink/10 py-10">
         <div className="max-w-5xl mx-auto px-6 text-center">
-          <p className="eyebrow">How we curated</p>
+          <p className="eyebrow">How we matched</p>
           <p className="mt-3 text-ink-soft text-sm leading-relaxed max-w-2xl mx-auto">
             We split <span className="font-medium text-ink">{formatINRCompact(tier.allocationTotal)}</span> across the
             standard 13-category wedding budget split, then matched each

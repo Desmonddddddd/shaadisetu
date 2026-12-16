@@ -16,8 +16,8 @@ const steps: Step[] = [
   },
   {
     number: "II",
-    title: "Browse curated vendors",
-    short: "Hand-vetted listings. No pay-to-rank. Real reviews from real couples.",
+    title: "Browse vendors",
+    short: "Filter by city and category. Sample listings are marked.",
   },
   {
     number: "III",
@@ -31,8 +31,8 @@ const steps: Step[] = [
   },
   {
     number: "V",
-    title: "Book with confidence",
-    short: "Negotiate, sign, settle. Then leave a review for the next couple.",
+    title: "Book directly",
+    short: "Agree terms and sign a contract with the vendor directly.",
   },
 ];
 
@@ -62,8 +62,7 @@ export default function ShaadiSetuWay() {
           </h2>
           <div className="gold-rule w-32 mx-auto mt-6" />
           <p className="mt-6 text-ink-soft text-sm md:text-base font-light max-w-md mx-auto leading-relaxed">
-            Five steps from idea to wedding day. Quietly engineered to remove
-            the parts you&apos;d rather not handle.
+            Five steps from idea to wedding day. 
           </p>
         </div>
 

@@ -64,7 +64,7 @@ export const BUDGET_TIERS: BudgetTier[] = [
     totalLabel: "Above ₹1 Crore",
     tagline: "Heritage venues. Couture wardrobes. No ceiling.",
     description:
-      "Destination weddings, palace bookings, designer lehengas, international guest logistics. Every category goes to the top vendors on the platform.",
+      "Destination weddings, palace bookings, designer lehengas, international guest logistics. Every category is matched to the highest price bands.",
     cover: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1600&q=80",
     emoji: "💎",
     allocationTotal: 1.5 * CRORE,

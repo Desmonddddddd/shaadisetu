@@ -1,4 +1,5 @@
 import LegalPage, { Section, Bullets, Highlight } from "@/components/legal/LegalPage";
+import { CompanyDetail } from "@/components/CompanyDetail";
 
 export const metadata = {
   title: "Terms of Service — ShaadiSetu",
@@ -14,7 +15,7 @@ export default function TermsPage() {
       italicWord="kept human."
       intro="When you use ShaadiSetu, you agree to these terms. We've kept them
         as short and readable as we can without leaving anything important out."
-      updatedOn="29 April 2026"
+      updatedOn="December 2026"
     >
       <Highlight>
         <strong className="font-medium text-ink">Short version:</strong> Use
@@ -32,7 +33,7 @@ export default function TermsPage() {
         </p>
         <p>
           We use &ldquo;ShaadiSetu&rdquo;, &ldquo;we&rdquo;, and &ldquo;us&rdquo;
-          to mean ShaadiSetu Media Pvt. Ltd., the company that runs the site.
+          to mean <CompanyDetail field="legalName" />, which runs the site.
           &ldquo;You&rdquo; means the person reading this.
         </p>
       </Section>
@@ -46,9 +47,9 @@ export default function TermsPage() {
         <p>We are not:</p>
         <Bullets
           items={[
-            "The vendor. Each vendor is an independent business. We screen them, but we don't deliver their service or hold their bookings.",
+            "The vendor. Each vendor is an independent business. We do not check or guarantee them, and we do not deliver their service or hold their bookings. Listings marked Sample listing are demo profiles, not real businesses.",
             "An insurance broker, lender, or financial advisor. The /finance section is plain-English guidance only.",
-            "A guarantor of pricing, availability, or quality. We curate honestly, but the contract is between you and the vendor.",
+            "A guarantor of pricing, availability, or quality. The contract is between you and the vendor.",
           ]}
         />
       </Section>
@@ -63,7 +64,7 @@ export default function TermsPage() {
             "You must be 18 or older.",
             "Give accurate information and keep it up to date.",
             "Keep your password to yourself. You're responsible for activity on your account.",
-            "Tell us if you suspect unauthorised access (hello@shaadisetu.com).",
+            <>Tell us if you suspect unauthorised access (<CompanyDetail field="email" />).</>,
           ]}
         />
         <p>
@@ -79,17 +80,8 @@ export default function TermsPage() {
           deposits, refunds, and delivery are between the two of you.
         </p>
         <p>
-          We do our best to verify vendors and remove ones that misbehave, but
-          we can&rsquo;t guarantee any particular vendor&rsquo;s conduct. If
-          something goes wrong, write to{" "}
-          <a
-            href="mailto:hello@shaadisetu.com"
-            className="text-bordeaux underline underline-offset-2 hover:text-ink"
-          >
-            hello@shaadisetu.com
-          </a>{" "}
-          and we&rsquo;ll do what we reasonably can — including reviewing the
-          vendor&rsquo;s standing on the platform.
+          We cannot verify or guarantee any particular vendor&rsquo;s conduct. If
+          something goes wrong, write to <CompanyDetail field="email" /> and we&rsquo;ll do what we reasonably can.
         </p>
       </Section>
 
@@ -99,23 +91,18 @@ export default function TermsPage() {
           sell, distribute, or broker financial products. We are not licensed
           to do so under the Insurance Act, 1938 or applicable RBI guidelines.
           The /finance pages exist purely to explain wedding insurance and
-          wedding loans in plain English, with sponsored placements clearly
-          marked.
+          wedding loans in plain English, and no insurer or lender has paid to appear.
         </Highlight>
         <p>
           Before you sign anything with an insurer or lender:
         </p>
         <Bullets
           items={[
-            "Verify rates, fees, terms, and exclusions directly with the partner.",
+            "Verify rates, fees, terms, and exclusions directly with the provider.",
             "Read the policy or loan agreement in full.",
             "Consult an IRDAI-registered advisor if you want product advice.",
           ]}
         />
-        <p>
-          Sponsored partners pay for placement, not for ranking. We do not
-          receive a commission tied to whether you actually buy the product.
-        </p>
       </Section>
 
       <Section title="6. SAATHI (the chatbot)">
@@ -165,8 +152,7 @@ export default function TermsPage() {
           commercial purposes without permission.
         </p>
         <p>
-          Vendor photography belongs to the respective vendor. We display it
-          under permission granted at sign-up.
+          Vendor photography belongs to the respective vendor. Vendors confirm they have the right to use what they upload.
         </p>
       </Section>
 
@@ -175,8 +161,7 @@ export default function TermsPage() {
           We work hard to keep the site accurate and online, but we provide it
           &ldquo;as is&rdquo; without warranty. To the fullest extent allowed
           by law, ShaadiSetu&rsquo;s total liability for any claim relating to
-          the site is limited to ₹10,000 or the fees you paid us in the prior
-          12 months, whichever is greater.
+          the site is limited to ₹10,000.
         </p>
         <p>
           We are not liable for: vendor non-performance, third-party financial
@@ -196,7 +181,7 @@ export default function TermsPage() {
         <p>
           We may update these terms from time to time. The &ldquo;last
           updated&rdquo; date will change. For substantive changes,
-          we&rsquo;ll flag it on the homepage and in the newsletter. Continued
+          we&rsquo;ll flag it on the site. Continued
           use after a change means you accept the new terms.
         </p>
       </Section>
