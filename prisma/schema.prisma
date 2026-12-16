@@ -180,6 +180,10 @@ model Enquiry {
   requirements String
   status       String       @default("new")
   readAt       DateTime?
+  // Did the vendor notification go out? See src/lib/leads.ts for the values.
+  notifyStatus String       @default("pending")
+  notifyError  String?
+  notifiedAt   DateTime?
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 
@@ -266,4 +270,19 @@ model AstroLead {
 
   @@index([email])
   @@index([source, createdAt])
+}
+
+model CuratedRequest {
+  id           String    @id @default(cuid())
+  name         String
+  email        String
+  phone        String?
+  message      String
+  notifyStatus String    @default("pending")
+  notifyError  String?
+  notifiedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([notifyStatus, createdAt])
 }

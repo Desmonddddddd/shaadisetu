@@ -1,20 +1,33 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import { upload } from "@vercel/blob/client";
 import {
   addPortfolioImage,
   deletePortfolioImage,
   setCoverImage,
 } from "@/lib/actions/portfolio";
+import {
+  ALLOWED_IMAGE_TYPES,
+  MAX_IMAGE_BYTES,
+  portfolioPathname,
+} from "@/lib/upload";
 
 type Item = { id: string; url: string; caption: string; eventType: string };
 
 interface Props {
+  vendorId: string;
+  uploadsEnabled: boolean;
   initialItems: Item[];
   initialCover: string | null;
 }
 
-export function PortfolioEditor({ initialItems, initialCover }: Props) {
+export function PortfolioEditor({
+  vendorId,
+  uploadsEnabled,
+  initialItems,
+  initialCover,
+}: Props) {
   const [items, setItems] = useState<Item[]>(initialItems);
   const [cover, setCover] = useState<string | null>(initialCover);
   const [error, setError] = useState<string | null>(null);
@@ -24,23 +37,30 @@ export function PortfolioEditor({ initialItems, initialCover }: Props) {
 
   async function handleFile(file: File) {
     setError(null);
-    if (!file.type.startsWith("image/")) {
-      setError("Please choose an image file");
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      setError("Please choose a JPG, PNG or WebP image");
       return;
     }
-    if (file.size > 8 * 1024 * 1024) {
+    if (file.size > MAX_IMAGE_BYTES) {
       setError("Max 8MB per image");
       return;
     }
     setUploading(true);
     try {
-      const dataUrl = await fileToDataUrl(file);
-      const res = await addPortfolioImage({ dataUrl, filename: file.name });
+      const blob = await upload(portfolioPathname(vendorId, file.name), file, {
+        access: "public",
+        handleUploadUrl: "/api/vendor/portfolio/upload",
+        contentType: file.type,
+      });
+      const res = await addPortfolioImage({ url: blob.url });
       if (!res.ok) {
         setError(res.error);
         return;
       }
       setItems((prev) => [{ id: res.id, url: res.url, caption: "", eventType: "" }, ...prev]);
+    } catch (e) {
+      console.error("[portfolio] upload failed", e);
+      setError("Upload failed. Check your connection, sign in again if needed, and retry.");
     } finally {
       setUploading(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -98,7 +118,8 @@ export function PortfolioEditor({ initialItems, initialCover }: Props) {
         <input
           ref={fileRef}
           type="file"
-          accept="image/*"
+          accept={ALLOWED_IMAGE_TYPES.join(",")}
+          disabled={!uploadsEnabled || isUploading}
           onChange={(e) => {
             const f = e.target.files?.[0];
             if (f) void handleFile(f);
@@ -108,15 +129,21 @@ export function PortfolioEditor({ initialItems, initialCover }: Props) {
         />
         <label
           htmlFor="portfolio-upload"
-          className={`inline-block px-4 py-2 rounded-lg font-medium text-sm cursor-pointer ${
-            isUploading
-              ? "bg-gray-200 text-gray-500"
-              : "bg-shaadi-deep text-white hover:opacity-90"
+          aria-disabled={!uploadsEnabled || isUploading}
+          className={`inline-block px-4 py-2 rounded-lg font-medium text-sm ${
+            !uploadsEnabled || isUploading
+              ? "bg-gray-200 text-gray-500 cursor-not-allowed"
+              : "bg-shaadi-deep text-white cursor-pointer hover:opacity-90"
           }`}
         >
           {isUploading ? "Uploading..." : "Upload image"}
         </label>
         <p className="text-xs text-slate-500 mt-2">JPG / PNG / WebP, up to 8MB</p>
+        {!uploadsEnabled && (
+          <p className="text-sm text-amber-700 mt-2">
+            Photo uploads are not switched on yet. Your existing photos are unaffected.
+          </p>
+        )}
         {error && <p className="text-sm text-red-700 mt-2">{error}</p>}
       </div>
 
@@ -160,13 +187,4 @@ export function PortfolioEditor({ initialItems, initialCover }: Props) {
       )}
     </div>
   );
-}
-
-function fileToDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onerror = () => reject(r.error);
-    r.onload = () => resolve(r.result as string);
-    r.readAsDataURL(file);
-  });
 }

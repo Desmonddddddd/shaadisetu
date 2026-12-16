@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import { enquirySchema } from "@/lib/validators";
 import { createEnquiry } from "@/lib/queries/enquiries";
 import { Prisma } from "@/generated/prisma";
-import { db } from "@/lib/db";
-import { sendNewEnquiryEmail } from "@/lib/email";
+import { notifyVendorOfEnquiry } from "@/lib/leads";
 import { getOptionalUserSession } from "@/lib/auth/session";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 
@@ -37,16 +36,10 @@ export async function POST(request: Request) {
       ...parsed.data,
       userId: userSess?.userId ?? null,
     });
-    db.vendor
-      .findUnique({
-        where: { id: parsed.data.vendorId },
-        select: { email: true, name: true },
-      })
-      .then((vendor) => {
-        if (vendor) return sendNewEnquiryEmail(vendor, parsed.data);
-      })
-      .catch((e) => console.error("[enquiries.email]", e));
-    return NextResponse.json({ ok: true, id }, { status: 201 });
+    // Awaited, not fire-and-forget: a serverless instance can freeze after the
+    // response, and the caller needs to know whether the vendor was told.
+    const vendorNotified = await notifyVendorOfEnquiry(id, parsed.data.vendorId, parsed.data);
+    return NextResponse.json({ ok: true, id, vendorNotified }, { status: 201 });
   } catch (e) {
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2003") {
       return NextResponse.json(

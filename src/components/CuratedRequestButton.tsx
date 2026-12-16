@@ -12,6 +12,8 @@ export default function CuratedRequestButton() {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  // false when the server stored the request but could not email it.
+  const [delivered, setDelivered] = useState(true);
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -60,6 +62,7 @@ export default function CuratedRequestButton() {
         });
         const data = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
+          delivered?: boolean;
           error?: string;
         };
         if (!res.ok || !data.ok) {
@@ -67,6 +70,7 @@ export default function CuratedRequestButton() {
           setErrorMsg(data.error ?? "Something went wrong. Try again.");
           return;
         }
+        setDelivered(data.delivered !== false);
         setStatus("sent");
       } catch {
         setStatus("error");
@@ -104,7 +108,7 @@ export default function CuratedRequestButton() {
           >
             <div className="bg-ink text-cream px-6 py-4 flex items-center justify-between">
               <p className="text-[0.62rem] uppercase tracking-[0.24em] text-champagne">
-                {status === "sent" ? "Request Received" : "Your Request"}
+                {status === "sent" ? (delivered ? "Request Received" : "Request Saved") : "Your Request"}
               </p>
               <button
                 type="button"
@@ -133,10 +137,19 @@ export default function CuratedRequestButton() {
                   </svg>
                 </div>
                 <h3 className="font-serif-display text-2xl text-ink leading-tight">
-                  Request submitted.
+                  {delivered ? "Request submitted." : "Saved, but not yet sent."}
                 </h3>
                 <p className="mt-3 text-sm text-ink-soft font-light leading-relaxed max-w-sm mx-auto">
-                  Thank you. We&rsquo;ve received your note.
+                  {delivered ? (
+                    <>Thank you. We&rsquo;ve received your note.</>
+                  ) : (
+                    <>
+                      We have kept your request, but our email alert did not go
+                      through, so we can&rsquo;t promise a reply time. If you
+                      don&rsquo;t hear from us, message us on WhatsApp at{" "}
+                      <span className="text-ink">+91 73108 15050</span>.
+                    </>
+                  )}
                 </p>
                 <button
                   type="button"

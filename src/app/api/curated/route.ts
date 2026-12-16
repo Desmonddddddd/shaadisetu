@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { curatedRequestSchema } from "@/lib/validators";
-import { sendCuratedRequestEmail } from "@/lib/email";
+import { submitCuratedRequest } from "@/lib/leads";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
@@ -32,19 +32,18 @@ export async function POST(request: Request) {
     );
   }
 
-  try {
-    await sendCuratedRequestEmail({
-      name: parsed.data.name,
-      email: parsed.data.email,
-      phone: parsed.data.phone || undefined,
-      message: parsed.data.message,
-    });
-    return NextResponse.json({ ok: true }, { status: 201 });
-  } catch (e) {
-    console.error("[curated] send failed", e);
+  const { saved, delivered } = await submitCuratedRequest({
+    name: parsed.data.name,
+    email: parsed.data.email,
+    phone: parsed.data.phone || undefined,
+    message: parsed.data.message,
+  });
+  if (!saved && !delivered) {
     return NextResponse.json(
       { ok: false, error: "Could not send request. Try again later." },
-      { status: 500 },
+      { status: 502 },
     );
   }
+  // 202: we hold the request, but nobody has been emailed yet.
+  return NextResponse.json({ ok: true, delivered }, { status: delivered ? 201 : 202 });
 }

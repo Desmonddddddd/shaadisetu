@@ -7,7 +7,7 @@ import { makeVendor } from "@/test/fixtures";
 beforeEach(() => {
   localStorage.clear();
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(
-    new Response(JSON.stringify({ ok: true, id: "abc" }), { status: 200 })
+    new Response(JSON.stringify({ ok: true, id: "abc", vendorNotified: true }), { status: 200 })
   ));
 });
 

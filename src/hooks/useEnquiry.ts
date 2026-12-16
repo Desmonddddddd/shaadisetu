@@ -31,6 +31,7 @@ function writeHistory(records: EnquiryRecord[]) {
 export function useEnquiry() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
+  const [vendorNotified, setVendorNotified] = useState(false);
 
   const submit = useCallback(async (input: EnquiryInput) => {
     setStatus("submitting");
@@ -42,7 +43,8 @@ export function useEnquiry() {
         body: JSON.stringify(input),
       });
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
-      const data = (await res.json()) as { id: string };
+      const data = (await res.json()) as { id: string; vendorNotified?: boolean };
+      setVendorNotified(data.vendorNotified === true);
       const record: EnquiryRecord = { ...input, id: data.id, submittedAt: new Date().toISOString() };
       writeHistory([...readHistory(), record]);
       setStatus("success");
@@ -54,5 +56,5 @@ export function useEnquiry() {
 
   const reset = useCallback(() => { setStatus("idle"); setError(null); }, []);
 
-  return { status, error, submit, reset, history: readHistory };
+  return { status, error, vendorNotified, submit, reset, history: readHistory };
 }
