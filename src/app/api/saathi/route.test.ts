@@ -70,13 +70,13 @@ async function events(res: Response) {
 const joined = (evs: { type: string; text?: string }[]) =>
   evs.filter((e) => e.type === "text").map((e) => e.text).join("");
 
-let errorLog: ReturnType<typeof vi.spyOn>;
+let errorLog: { mock: { calls: unknown[][] }; mockClear(): void };
 beforeEach(() => {
   vi.clearAllMocks();
   takeAiBudget.mockReturnValue(true);
   stream.mockReturnValue(fakeStream(textReply("Hello")));
   runSaathiTool.mockResolvedValue({ content: '{"vendors":[]}' });
-  errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
+  errorLog = vi.spyOn(console, "error").mockImplementation(() => {}) as unknown as typeof errorLog;
   vi.spyOn(console, "log").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
 });
@@ -203,7 +203,7 @@ describe("POST /api/saathi", () => {
   });
 
   it("falls back to WhatsApp on a refusal", async () => {
-    stream.mockReturnValue(fakeStream(textReply("x").slice(0, 3).concat([{ type: "message_delta", delta: { stop_reason: "refusal" }, usage: {} }])));
+    stream.mockReturnValue(fakeStream([...textReply("x").slice(0, 3), { type: "message_delta", delta: { stop_reason: "refusal" }, usage: {} }]));
     const evs = await events(await call([turn(0)]));
     expect(evs.find((e) => e.type === "error")?.handoff).toBe(true);
   });
