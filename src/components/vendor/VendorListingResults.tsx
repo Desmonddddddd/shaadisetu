@@ -18,6 +18,15 @@ export function VendorListingResults({
   const filtered = useMemo(() => applyFilters(vendors, filters), [vendors, filters]);
 
   if (filtered.length === 0) {
+    if (vendors.length === 0) {
+      return (
+        <div className="py-16 text-center">
+          <p className="text-slate-600">
+            No vendors are listed here yet. Try another city or category.
+          </p>
+        </div>
+      );
+    }
     return (
       <div className="py-16 text-center">
         <p className="text-slate-600 mb-4">No vendors match your filters.</p>

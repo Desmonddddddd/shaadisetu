@@ -3,87 +3,8 @@
 import { use, useState, useMemo } from "react";
 import Link from "next/link";
 import { getCategoryById, categories } from "@/data/categories";
-import type { Filter, Subcategory } from "@/data/categories";
+import type { Subcategory } from "@/data/categories";
 import { notFound } from "next/navigation";
-
-// Filter component
-function FilterSection({ filters }: { filters: Filter[] }) {
-  const [activeFilters, setActiveFilters] = useState<Record<string, string>>({});
-
-  if (filters.length === 0) return null;
-
-  return (
-    <div className="bg-white rounded-xl border border-gray-100 p-5">
-      <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
-        <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-        </svg>
-        Filters
-      </h3>
-      <div className="space-y-4">
-        {filters.map((filter) => (
-          <div key={filter.id}>
-            <label className="block text-xs font-medium text-slate-600 mb-1.5">
-              {filter.label}
-            </label>
-            {filter.type === "select" && filter.options && (
-              <select
-                value={activeFilters[filter.id] || ""}
-                onChange={(e) =>
-                  setActiveFilters((prev) => ({ ...prev, [filter.id]: e.target.value }))
-                }
-                className="w-full px-3 py-2 text-sm text-slate-700 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shaadi-rose appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209l6%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[length:12px] bg-[right_12px_center] bg-no-repeat pr-8"
-              >
-                <option value="">All</option>
-                {filter.options.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            )}
-            {filter.type === "range" && (
-              <div className="flex items-center gap-2">
-                <input
-                  type="number"
-                  placeholder={`Min ${filter.min ?? ""}`}
-                  className="flex-1 px-3 py-2 text-sm text-slate-700 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shaadi-rose"
-                  min={filter.min}
-                  max={filter.max}
-                />
-                <span className="text-slate-400 text-xs">to</span>
-                <input
-                  type="number"
-                  placeholder={`Max ${filter.max ?? ""}`}
-                  className="flex-1 px-3 py-2 text-sm text-slate-700 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shaadi-rose"
-                  min={filter.min}
-                  max={filter.max}
-                />
-              </div>
-            )}
-            {filter.type === "toggle" && (
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  className="w-4 h-4 text-shaadi-rose rounded border-gray-300 focus:ring-shaadi-rose"
-                />
-                <span className="text-sm text-slate-600">{filter.label}</span>
-              </label>
-            )}
-          </div>
-        ))}
-      </div>
-      {Object.keys(activeFilters).some((k) => activeFilters[k]) && (
-        <button
-          onClick={() => setActiveFilters({})}
-          className="mt-4 text-xs text-shaadi-red hover:underline"
-        >
-          Clear all filters
-        </button>
-      )}
-    </div>
-  );
-}
 
 // Subcategory card
 function SubcategoryCard({ sub, categoryId, isPremium }: { sub: Subcategory; categoryId: string; isPremium: boolean }) {
@@ -113,9 +34,6 @@ function SubcategoryCard({ sub, categoryId, isPremium }: { sub: Subcategory; cat
               {sub.group}
             </span>
           )}
-          <p className="mt-2 text-xs text-slate-400">
-            No vendors yet — Coming soon
-          </p>
         </div>
         <div
           className={`w-9 h-9 flex items-center justify-center rounded-full transition-colors ${
@@ -230,8 +148,6 @@ export default function CategoryDetailPage({
               </p>
               <div className="mt-3 flex items-center gap-4 text-sm text-white/60">
                 <span>{category.subcategories.length} subcategories</span>
-                <span className="w-1 h-1 bg-white/40 rounded-full" />
-                <span>{category.filters.length} filters available</span>
               </div>
             </div>
           </div>
@@ -251,7 +167,7 @@ export default function CategoryDetailPage({
             <div>
               <h3 className="text-sm font-bold text-amber-900">Premium Service</h3>
               <p className="mt-1 text-sm text-amber-700 leading-relaxed">
-                Emergency vendors available on short notice. Premium pricing applies for urgent bookings. All vendors in this category are verified for quick response and reliability.
+                Emergency vendors available on short notice. Premium pricing applies for urgent bookings.
               </p>
             </div>
           </div>
@@ -260,7 +176,6 @@ export default function CategoryDetailPage({
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar — Filters */}
           <aside className="lg:w-64 flex-shrink-0 order-2 lg:order-1">
-            <FilterSection filters={category.filters} />
 
             {/* Related categories */}
             <div className="mt-6 bg-white rounded-xl border border-gray-100 p-5">
@@ -362,7 +277,7 @@ export default function CategoryDetailPage({
                   isPremium ? "text-amber-700" : "text-slate-500"
                 }`}
               >
-                Join ShaadiSetu and reach thousands of couples looking for your services.
+                Join ShaadiSetu and be listed for couples looking for your services.
               </p>
               <Link
                 href="/vendor/signup"
