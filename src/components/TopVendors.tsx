@@ -1,15 +1,6 @@
 import { db } from "@/lib/db";
-import type { Vendor } from "@/types/vendor";
+import { toPublicVendor } from "@/lib/queries/publicVendor";
 import { TopVendorsClient } from "./TopVendorsClient";
-
-function decodeTags(tagsJson: string): string[] {
-  try {
-    const parsed = JSON.parse(tagsJson);
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
-  } catch {
-    return [];
-  }
-}
 
 export default async function TopVendors() {
   const rows = await db.vendor.findMany({
@@ -22,7 +13,7 @@ export default async function TopVendors() {
     },
   });
   const vendors = rows.map((r) => ({
-    vendor: { ...r, tags: decodeTags(r.tags) } as Vendor,
+    vendor: toPublicVendor(r),
     categoryName: r.category.name,
   }));
   if (vendors.length === 0) return null;

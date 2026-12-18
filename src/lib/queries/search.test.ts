@@ -18,6 +18,23 @@ describe("searchVendors", () => {
   });
 });
 
+describe("searchVendors privacy", () => {
+  it("does not select or return email or moderation state", async () => {
+    queryRawUnsafe.mockResolvedValue([
+      {
+        id: "v1", name: "N", description: "d", cityId: "c", categoryId: "k",
+        priceRange: "₹1 Lakh", yearsExperience: 1, tags: "[]", coverImage: null,
+        createdAt: new Date(0), updatedAt: new Date(0), cityName: "Patiala", rank: 1,
+        email: "secret@vendor.example",
+      },
+    ]);
+    const out = await searchVendors({});
+    const [sql] = queryRawUnsafe.mock.calls[0];
+    expect(sql).not.toMatch(/v\."email"/);
+    expect(JSON.stringify(out)).not.toContain("secret@vendor.example");
+  });
+});
+
 describe("countVendors", () => {
   it("counts live vendors matching the same filters, ignoring the limit", async () => {
     queryRawUnsafe.mockResolvedValue([{ count: BigInt(90) }]);

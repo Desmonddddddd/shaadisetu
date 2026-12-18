@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import type { Vendor } from "@/types/vendor";
+import { toPublicVendor } from "@/lib/queries/publicVendor";
 import { BUDGET_CATEGORIES } from "@/data/budgetCategories";
 import { parsePriceBand, estimatedTotalForVendor } from "@/lib/pricing";
 import type { BudgetTier } from "@/data/budgetTiers";
@@ -11,57 +12,25 @@ interface RawVendorRow {
   description: string;
   cityId: string;
   categoryId: string;
-  rating: number;
-  reviewCount: number;
   priceRange: string;
   yearsExperience: number;
-  verified: boolean;
   tags: string;
-  email: string | null;
-  moderationState: string;
   coverImage: string | null;
   createdAt: Date;
   updatedAt: Date;
   cityName: string;
 }
 
-function decodeTags(tagsJson: string): string[] {
-  try {
-    const parsed = JSON.parse(tagsJson);
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
 function rowToVendor(r: RawVendorRow): Vendor {
-  return {
-    id: r.id,
-    name: r.name,
-    description: r.description,
-    cityId: r.cityId,
-    categoryId: r.categoryId,
-    rating: r.rating,
-    reviewCount: r.reviewCount,
-    priceRange: r.priceRange,
-    yearsExperience: r.yearsExperience,
-    verified: r.verified,
-    tags: decodeTags(r.tags),
-    email: r.email,
-    moderationState: r.moderationState,
-    coverImage: r.coverImage,
-    createdAt: r.createdAt,
-    updatedAt: r.updatedAt,
-    city: { name: r.cityName },
-  };
+  return toPublicVendor({ ...r, city: { name: r.cityName } });
 }
 
 async function fetchLiveVendors(): Promise<Vendor[]> {
   const rows = await db.$queryRawUnsafe<RawVendorRow[]>(`
     SELECT
       v."id", v."name", v."description", v."cityId", v."categoryId",
-      v."rating", v."reviewCount", v."priceRange", v."yearsExperience",
-      v."verified", v."tags", v."email", v."moderationState", v."coverImage",
+      v."priceRange", v."yearsExperience",
+      v."tags", v."coverImage",
       v."createdAt", v."updatedAt",
       c."name" AS "cityName"
     FROM "Vendor" v

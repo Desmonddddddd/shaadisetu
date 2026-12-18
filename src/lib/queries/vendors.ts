@@ -1,21 +1,9 @@
 import { db } from "@/lib/db";
 import type { Vendor, VendorWithProfile, Package } from "@/types/vendor";
-
-function decodeTags(tagsJson: string): string[] {
-  try {
-    const parsed = JSON.parse(tagsJson);
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
-  } catch {
-    return [];
-  }
-}
+import { decodeTags, toPublicVendor } from "@/lib/queries/publicVendor";
 
 function decodeFeatures(featuresJson: string): string[] {
   return decodeTags(featuresJson);
-}
-
-function rowToVendor<T extends { tags: string }>(row: T): Omit<T, "tags"> & { tags: string[] } {
-  return { ...row, tags: decodeTags(row.tags) };
 }
 
 function rowToPackage<T extends { features: string }>(
@@ -33,12 +21,13 @@ export async function getVendorsForListing(params: {
     orderBy: { name: "asc" },
     include: { city: { select: { name: true } } },
   });
-  return rows.map(rowToVendor);
+  return rows.map(toPublicVendor);
 }
 
 export async function getVendorProfile(id: string): Promise<VendorWithProfile | null> {
-  const row = await db.vendor.findUnique({
-    where: { id },
+  // Hidden or pending vendors have no public profile.
+  const row = await db.vendor.findFirst({
+    where: { id, moderationState: "live" },
     include: {
       city: { select: { name: true } },
       packages: { orderBy: { price: "asc" } },
@@ -50,7 +39,7 @@ export async function getVendorProfile(id: string): Promise<VendorWithProfile | 
   });
   if (!row) return null;
   return {
-    ...rowToVendor(row),
+    ...toPublicVendor(row),
     packages: row.packages.map(rowToPackage) as Package[],
     portfolio: row.portfolio,
     reviews: row.reviews,
@@ -62,20 +51,20 @@ export async function getVendorProfile(id: string): Promise<VendorWithProfile | 
 export async function getVendorsByIds(ids: string[]): Promise<Vendor[]> {
   if (ids.length === 0) return [];
   const rows = await db.vendor.findMany({
-    where: { id: { in: ids } },
+    where: { id: { in: ids }, moderationState: "live" },
     include: { city: { select: { name: true } } },
   });
   const byId = new Map(rows.map((r) => [r.id, r]));
   return ids
     .map((id) => byId.get(id))
     .filter((v): v is NonNullable<typeof v> => Boolean(v))
-    .map(rowToVendor);
+    .map(toPublicVendor);
 }
 
 export async function getVendorProfilesByIds(ids: string[]): Promise<VendorWithProfile[]> {
   if (ids.length === 0) return [];
   const rows = await db.vendor.findMany({
-    where: { id: { in: ids } },
+    where: { id: { in: ids }, moderationState: "live" },
     include: {
       city: { select: { name: true } },
       packages: { orderBy: { price: "asc" } },
@@ -90,7 +79,7 @@ export async function getVendorProfilesByIds(ids: string[]): Promise<VendorWithP
     .map((id) => byId.get(id))
     .filter((r): r is NonNullable<typeof r> => Boolean(r))
     .map((row) => ({
-      ...rowToVendor(row),
+      ...toPublicVendor(row),
       packages: row.packages.map(rowToPackage) as Package[],
       portfolio: row.portfolio,
       reviews: row.reviews,
@@ -102,6 +91,7 @@ export async function getVendorProfilesByIds(ids: string[]): Promise<VendorWithP
 export async function getCategoryVendorCounts(): Promise<Record<string, number>> {
   const grouped = await db.vendor.groupBy({
     by: ["categoryId"],
+    where: { moderationState: "live" },
     _count: { _all: true },
   });
   const out: Record<string, number> = {};

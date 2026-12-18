@@ -40,7 +40,21 @@ export interface CreateEnquiryInput {
   userId?: string | null;
 }
 
+/** Thrown when an enquiry names a vendor that does not exist or is not live. */
+export class VendorUnavailableError extends Error {
+  constructor() {
+    super("Vendor not found");
+    this.name = "VendorUnavailableError";
+  }
+}
+
 export async function createEnquiry(input: CreateEnquiryInput): Promise<{ id: string }> {
+  // Hidden or pending vendors take no enquiries.
+  const vendor = await db.vendor.findFirst({
+    where: { id: input.vendorId, moderationState: "live" },
+    select: { id: true },
+  });
+  if (!vendor) throw new VendorUnavailableError();
   const row = await db.enquiry.create({
     data: {
       vendorId: input.vendorId,

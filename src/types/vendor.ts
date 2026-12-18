@@ -15,7 +15,16 @@ import type {
  * JSON-encoded strings (SQLite limitation); UI consumers always see
  * decoded arrays. The query layer decodes; the seed layer encodes.
  */
-export type Vendor = Omit<PrismaVendor, "tags"> & {
+/**
+ * The PUBLIC vendor shape: the only vendor type that may reach a browser.
+ * It leaves out `email` (a private contact), `moderationState`, and the
+ * stored `rating`, `reviewCount` and `verified` values (no review or
+ * verification system stands behind them). Build it with `toPublicVendor`.
+ */
+export type Vendor = Omit<
+  PrismaVendor,
+  "tags" | "email" | "moderationState" | "rating" | "reviewCount" | "verified"
+> & {
   tags: string[];
   city: { name: string };
 };

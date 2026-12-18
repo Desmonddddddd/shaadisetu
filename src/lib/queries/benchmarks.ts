@@ -9,6 +9,7 @@ export interface CategoryBenchmark {
 
 export async function getVendorBenchmarks(): Promise<CategoryBenchmark[]> {
   const rows = await db.vendor.findMany({
+    where: { moderationState: "live" },
     select: { categoryId: true, priceRange: true },
   });
 

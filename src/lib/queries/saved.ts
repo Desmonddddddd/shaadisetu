@@ -2,11 +2,17 @@ import { db } from "@/lib/db";
 
 export async function getSavedVendors(userId: string) {
   const rows = await db.savedVendor.findMany({
-    where: { userId },
+    where: { userId, vendor: { moderationState: "live" } },
     orderBy: { createdAt: "desc" },
     include: {
       vendor: {
-        include: { city: true, category: true },
+        select: {
+          id: true,
+          name: true,
+          priceRange: true,
+          city: { select: { name: true } },
+          category: { select: { name: true } },
+        },
       },
     },
   });

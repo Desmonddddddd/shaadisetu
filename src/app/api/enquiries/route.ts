@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { enquirySchema } from "@/lib/validators";
-import { createEnquiry } from "@/lib/queries/enquiries";
+import { createEnquiry, VendorUnavailableError } from "@/lib/queries/enquiries";
 import { Prisma } from "@/generated/prisma";
 import { notifyVendorOfEnquiry } from "@/lib/leads";
 import { getOptionalUserSession } from "@/lib/auth/session";
@@ -41,6 +41,9 @@ export async function POST(request: Request) {
     const vendorNotified = await notifyVendorOfEnquiry(id, parsed.data.vendorId, parsed.data);
     return NextResponse.json({ ok: true, id, vendorNotified }, { status: 201 });
   } catch (e) {
+    if (e instanceof VendorUnavailableError) {
+      return NextResponse.json({ ok: false, error: "Vendor not found" }, { status: 400 });
+    }
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2003") {
       return NextResponse.json(
         { ok: false, error: "Vendor not found" },

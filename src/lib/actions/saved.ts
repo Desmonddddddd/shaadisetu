@@ -41,8 +41,8 @@ export async function toggleSaveVendor(
     return { saved: false };
   }
   // Validate the vendor exists before insert — clean error instead of FK fail.
-  const vendor = await db.vendor.findUnique({
-    where: { id: vendorId },
+  const vendor = await db.vendor.findFirst({
+    where: { id: vendorId, moderationState: "live" },
     select: { id: true },
   });
   if (!vendor) throw new Error("VENDOR_NOT_FOUND");
