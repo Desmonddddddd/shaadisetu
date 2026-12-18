@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Vendor } from "@/types/vendor";
 import { SampleListingTag } from "@/components/vendor/SampleListingTag";
 import { useCompare } from "@/context/CompareContext";
+import { resolveCover } from "@/lib/vendorImages";
 
 interface Props {
   vendors: Vendor[];
@@ -37,6 +38,7 @@ export function VendorEditorialGrid({ vendors }: Props) {
 
 function VendorEditorialCard({ vendor, index }: { vendor: Vendor; index: number }) {
   const { has, add, remove } = useCompare();
+  const cover = resolveCover(vendor, 640);
   const inCompare = has(vendor.id);
   const stagger = `stagger-${Math.min((index % 8) + 1, 8)}`;
 
@@ -48,13 +50,15 @@ function VendorEditorialCard({ vendor, index }: { vendor: Vendor; index: number 
         href={`/vendors/v/${vendor.id}`}
         className="block relative overflow-hidden aspect-[4/3]"
       >
-        {vendor.coverImage ? (
+        {cover ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             loading="lazy"
             decoding="async"
-            src={vendor.coverImage}
-            alt={vendor.name}
+            width={640}
+            height={480}
+            src={cover.url}
+            alt={cover.alt}
             className="w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
           />
         ) : (

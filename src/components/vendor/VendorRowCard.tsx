@@ -4,6 +4,7 @@ import type { Vendor } from "@/types/vendor";
 import { useCompare } from "@/context/CompareContext";
 import { SampleListingTag } from "@/components/vendor/SampleListingTag";
 import { SaveButton } from "@/components/account/SaveButton";
+import { resolveCover } from "@/lib/vendorImages";
 
 interface Props {
   vendor: Vendor;
@@ -14,15 +15,20 @@ interface Props {
 export function VendorRowCard({ vendor, isAuthed = false, initialSaved = false }: Props) {
   const { has, add, remove } = useCompare();
   const inCompare = has(vendor.id);
+  const cover = resolveCover(vendor, 240);
 
   return (
     <article className="editorial-card grid grid-cols-[110px_1fr_auto] gap-5 p-5">
       <Link href={`/vendors/v/${vendor.id}`} className="block">
-        {vendor.coverImage ? (
+        {cover ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={vendor.coverImage}
-            alt={vendor.name}
+            src={cover.url}
+            alt={cover.alt}
+            width={110}
+            height={110}
+            loading="lazy"
+            decoding="async"
             className="w-[110px] h-[110px] object-cover"
           />
         ) : (

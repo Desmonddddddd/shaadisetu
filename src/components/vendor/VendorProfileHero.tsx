@@ -1,6 +1,7 @@
 import type { Vendor } from "@/types/vendor";
 import { isSampleListing } from "@/lib/sample-listing";
 import { SaveButton } from "@/components/account/SaveButton";
+import { resolveCover } from "@/lib/vendorImages";
 
 interface Props {
   vendor: Vendor;
@@ -14,13 +15,14 @@ export function VendorProfileHero({
   initialSaved = false,
 }: Props) {
   const sample = isSampleListing(vendor);
+  const cover = resolveCover(vendor, 1600);
   return (
     <header
       className="relative overflow-hidden text-cream p-12 md:p-16 min-h-[340px] flex items-end"
       style={
-        vendor.coverImage
+        cover
           ? {
-              backgroundImage: `linear-gradient(rgba(26,26,26,0.55), rgba(26,26,26,0.85)), url("${vendor.coverImage}")`,
+              backgroundImage: `linear-gradient(rgba(26,26,26,0.55), rgba(26,26,26,0.85)), url("${cover.url}")`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }
