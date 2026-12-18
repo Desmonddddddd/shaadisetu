@@ -56,6 +56,16 @@ export default async function HeroSection() {
               method="get"
               className="bg-white rounded-2xl shadow-2xl p-2.5 flex flex-col sm:flex-row gap-2"
             >
+              {/* Keyword: pressing Enter here submits the form */}
+              <input
+                type="search"
+                name="q"
+                aria-label="Search vendors"
+                placeholder="Search vendors, e.g. photographer"
+                autoComplete="off"
+                className="flex-1 min-w-0 px-4 py-3 text-sm text-slate-700 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-shaadi-rose/50"
+              />
+
               {/* City */}
               <select
                 name="city"
