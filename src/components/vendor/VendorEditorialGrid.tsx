@@ -10,19 +10,29 @@ interface Props {
   vendors: Vendor[];
   isAuthed?: boolean;
   savedVendorIds?: string[];
+  /** True when search or filters are active, so the empty state can offer a reset. */
+  filtered?: boolean;
 }
 
-export function VendorEditorialGrid({ vendors }: Props) {
+export function VendorEditorialGrid({ vendors, filtered = false }: Props) {
   if (vendors.length === 0) {
     return (
       <div className="py-20 text-center fade-in">
         <p className="font-serif-display text-3xl text-ink mb-3">
-          No vendors yet.
+          {filtered ? "No vendors match." : "No vendors yet."}
         </p>
         <span className="block w-12 h-px bg-champagne mx-auto" />
         <p className="text-sm text-ink-soft mt-4 font-light">
           Loosen a filter, or try a different search term.
         </p>
+        {filtered && (
+          <Link
+            href="/vendors"
+            className="mt-6 inline-block text-[0.7rem] uppercase tracking-[0.22em] text-bordeaux hover:text-ink transition-colors"
+          >
+            Clear all filters
+          </Link>
+        )}
       </div>
     );
   }

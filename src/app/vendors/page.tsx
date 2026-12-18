@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { db } from "@/lib/db";
 import { FEATURES } from "@/lib/features";
-import { searchVendors } from "@/lib/queries/search";
+import { searchVendors, countVendors } from "@/lib/queries/search";
+import { PAGE_SIZE, parsePage, limitForPage, hasMore, pageHref } from "@/lib/listingPage";
+import { ShowMore } from "@/components/vendor/ShowMore";
 import { getOptionalUserSession } from "@/lib/auth/session";
 import { getSavedVendors } from "@/lib/queries/saved";
 import { RevealOnScroll } from "@/components/editorial/RevealOnScroll";
@@ -21,6 +23,7 @@ interface SearchParams {
   q?: string;
   city?: string;
   category?: string;
+  page?: string;
 }
 
 export default async function VendorsPage({
@@ -33,13 +36,16 @@ export default async function VendorsPage({
   const cityId = (sp.city ?? "").trim();
   const categoryId = (sp.category ?? "").trim();
 
-  const [vendors, cities, categories, userSess] = await Promise.all([
-    searchVendors({
-      q: q || undefined,
-      cityId: cityId || undefined,
-      categoryId: categoryId || undefined,
-      limit: 60,
-    }),
+  const page = parsePage(sp.page);
+  const filters = {
+    q: q || undefined,
+    cityId: cityId || undefined,
+    categoryId: categoryId || undefined,
+  };
+
+  const [vendors, total, cities, categories, userSess] = await Promise.all([
+    searchVendors({ ...filters, limit: limitForPage(page) }),
+    countVendors(filters),
     db.city.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
     db.category.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
     getOptionalUserSession(),
@@ -98,7 +104,7 @@ export default async function VendorsPage({
               initialQuery={q}
               initialCity={cityId}
               initialCategory={categoryId}
-              totalCount={vendors.length}
+              totalCount={total}
             />
           </Suspense>
         </div>
@@ -111,13 +117,24 @@ export default async function VendorsPage({
             vendors={vendors}
             isAuthed={!!userSess}
             savedVendorIds={savedVendorIds}
+            filtered={!!(q || cityId || categoryId)}
           />
+
+          {hasMore(total, vendors.length) && (
+            <ShowMore
+              href={pageHref("/vendors", { q, city: cityId, category: categoryId }, page + 1)}
+              shown={vendors.length}
+              total={total}
+            />
+          )}
 
           {vendors.length > 0 && (
             <div className="mt-20 text-center">
               <SectionDivider />
               <p className="mt-6 text-[0.7rem] uppercase tracking-[0.22em] text-ink-soft">
-                Showing the {vendors.length} most relevant results.
+                {hasMore(total, vendors.length)
+                  ? `Page ${Math.ceil(vendors.length / PAGE_SIZE)} of ${Math.ceil(total / PAGE_SIZE)}.`
+                  : `That is all ${total} ${total === 1 ? "vendor" : "vendors"} for these filters.`}
                 <br />
                 Refine your filters above to narrow the field.
               </p>

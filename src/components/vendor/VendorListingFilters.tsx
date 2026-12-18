@@ -5,6 +5,8 @@ import { useVendorFilters, type SortKey } from "@/hooks/useVendorFilters";
 interface Props {
   cityName: string;
   categoryName: string;
+  /** Price labels present in this listing; adds a Budget filter when given. */
+  budgetOptions?: string[];
 }
 
 const SORT_OPTIONS: { v: SortKey; label: string }[] = [
@@ -21,7 +23,7 @@ function todayLocalISO(): string {
   return `${y}-${m}-${dd}`;
 }
 
-export function VendorListingFilters({ cityName, categoryName }: Props) {
+export function VendorListingFilters({ cityName, categoryName, budgetOptions = [] }: Props) {
   const { filters, setFilter, clear } = useVendorFilters();
   const [open, setOpen] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -71,10 +73,40 @@ export function VendorListingFilters({ cityName, categoryName }: Props) {
         <input
           type="date"
           min={todayLocalISO()}
+          value={filters.date ?? ""}
           onChange={(e) => { setFilter("date", e.target.value); setOpen(null); }}
           className="block w-full px-3 py-2 text-sm"
         />
+        {filters.date && (
+          <button
+            role="menuitem"
+            onClick={() => { setFilter("date", undefined); setOpen(null); }}
+            className="block w-full text-left px-3 py-1.5 hover:bg-shaadi-light text-sm border-t border-gray-100"
+          >
+            Clear date
+          </button>
+        )}
       </FilterChip>
+
+      {budgetOptions.length > 1 && (
+        <FilterChip
+          label={filters.budget ? `Budget: ${filters.budget}` : "Budget"}
+          active={!!filters.budget}
+          onOpen={() => setOpen(open === "budget" ? null : "budget")}
+          isOpen={open === "budget"}
+        >
+          {[{ v: "", label: "Any budget" }, ...budgetOptions.map((b) => ({ v: b, label: b }))].map((b) => (
+            <button
+              key={b.v || "any"}
+              role="menuitem"
+              onClick={() => { setFilter("budget", b.v || undefined); setOpen(null); }}
+              className="block w-full text-left px-3 py-1.5 hover:bg-shaadi-light text-sm"
+            >
+              {b.label}
+            </button>
+          ))}
+        </FilterChip>
+      )}
 
       <FilterChip
         label={`Sort: ${SORT_OPTIONS.find((s) => s.v === filters.sort)?.label}`}

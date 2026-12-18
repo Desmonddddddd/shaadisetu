@@ -8,14 +8,21 @@ export function VendorListingResults({
   vendors,
   isAuthed = false,
   savedVendorIds = [],
+  unavailableIds = [],
 }: {
   vendors: Vendor[];
   isAuthed?: boolean;
   savedVendorIds?: string[];
+  /** Vendors booked on the selected date; hidden while a date filter is set. */
+  unavailableIds?: string[];
 }) {
   const savedSet = useMemo(() => new Set(savedVendorIds), [savedVendorIds]);
   const { filters, clear } = useVendorFilters();
-  const filtered = useMemo(() => applyFilters(vendors, filters), [vendors, filters]);
+  const unavailableSet = useMemo(() => new Set(unavailableIds), [unavailableIds]);
+  const filtered = useMemo(
+    () => applyFilters(vendors, filters, unavailableSet),
+    [vendors, filters, unavailableSet],
+  );
 
   if (filtered.length === 0) {
     if (vendors.length === 0) {
@@ -39,6 +46,11 @@ export function VendorListingResults({
 
   return (
     <div className="grid grid-cols-1 gap-3">
+      {filtered.length !== vendors.length && (
+        <p className="text-sm text-slate-600">
+          Showing {filtered.length} of {vendors.length} vendors
+        </p>
+      )}
       {filtered.map((v) => (
         <VendorRowCard
           key={v.id}

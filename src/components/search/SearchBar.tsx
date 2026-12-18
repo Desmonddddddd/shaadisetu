@@ -13,7 +13,9 @@ export function SearchBar({ initialQuery }: { initialQuery: string }) {
     const next = new URLSearchParams(params.toString());
     if (q.trim()) next.set("q", q.trim());
     else next.delete("q");
-    router.push(`/search?${next.toString()}`);
+    next.delete("page");
+    const qs = next.toString();
+    router.push(qs ? `/search?${qs}` : "/search");
   }
 
   return (

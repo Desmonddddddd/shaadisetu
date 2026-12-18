@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition, useMemo } from "react";
+import { useEffect, useRef, useState, useTransition, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { SearchSelect } from "@/components/editorial/SearchSelect";
 
@@ -37,16 +37,47 @@ export function VendorsControls({
   const [category, setCategory] = useState(initialCategory);
   const [isPending, startTransition] = useTransition();
 
-  // Push state to URL whenever any control changes; debounce only the text input.
+  // What the URL currently says, as far as this component knows. Used to tell
+  // an echo of our own navigation apart from an external change (Back button,
+  // a header link) that the controls must follow.
+  const urlState = useRef({ q: initialQuery.trim(), city: initialCity, category: initialCategory });
+
+  // Follow the URL when it changes underneath us.
+  useEffect(() => {
+    const cur = urlState.current;
+    if (
+      cur.q === initialQuery.trim() &&
+      cur.city === initialCity &&
+      cur.category === initialCategory
+    ) {
+      return;
+    }
+    urlState.current = { q: initialQuery.trim(), city: initialCity, category: initialCategory };
+    setQ(initialQuery);
+    setCity(initialCity);
+    setCategory(initialCategory);
+  }, [initialQuery, initialCity, initialCategory]);
+
+  // Push control changes to the URL. Typing is debounced and replaces the
+  // history entry; picking a city or category adds one so Back steps through.
   useEffect(() => {
     const t = setTimeout(() => {
+      const cur = urlState.current;
+      const nextState = { q: q.trim(), city, category };
+      if (cur.q === nextState.q && cur.city === nextState.city && cur.category === nextState.category) {
+        return;
+      }
       const next = new URLSearchParams(sp.toString());
       setOrDelete(next, "q", q);
       setOrDelete(next, "city", city);
       setOrDelete(next, "category", category);
+      next.delete("page"); // a new filter starts again from the first page
       const url = next.toString() ? `/vendors?${next.toString()}` : "/vendors";
+      const onlyTyping = cur.city === city && cur.category === category;
+      urlState.current = nextState;
       startTransition(() => {
-        router.replace(url, { scroll: false });
+        if (onlyTyping) router.replace(url, { scroll: false });
+        else router.push(url, { scroll: false });
       });
     }, 220);
     return () => clearTimeout(t);

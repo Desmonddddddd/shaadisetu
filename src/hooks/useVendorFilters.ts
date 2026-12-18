@@ -22,19 +22,38 @@ const filterSchema = z.object({
   sort: z.enum(["default", "price-asc", "price-desc"]).catch("default"),
 });
 
-function parseLow(range: string): number {
-  const m = range.match(/₹\s*([\d.]+)\s*(K|Lakh|L)?/i);
+const UNIT: Record<string, number> = { k: 1000, l: 100_000, lakh: 100_000 };
+
+/**
+ * Lowest amount in a price label such as "₹2-5 Lakh" (2 lakh), "₹50K-2 Lakh"
+ * (50 thousand) or "₹500-5K" (500). A lower bound with no unit takes the unit
+ * of the upper bound when that keeps it below the upper bound.
+ */
+export function parseLow(range: string): number {
+  if (/^\s*under/i.test(range)) return 0;
+  const m = range.match(/₹\s*([\d.]+)\s*(K|Lakh|L)?(?:\s*[-–]\s*([\d.]+)\s*(K|Lakh|L)?)?/i);
   if (!m) return 0;
-  const n = parseFloat(m[1]);
-  const u = (m[2] || "").toLowerCase();
-  if (u.startsWith("l")) return n * 100_000;
-  if (u === "k") return n * 1000;
-  return n;
+  const low = parseFloat(m[1]);
+  const lowUnit = UNIT[(m[2] || "").toLowerCase()];
+  if (lowUnit) return low * lowUnit;
+  const highUnit = UNIT[(m[4] || "").toLowerCase()];
+  if (highUnit && m[3] !== undefined && low * highUnit <= parseFloat(m[3]) * highUnit) {
+    return low * highUnit;
+  }
+  return low;
 }
 
-export function applyFilters(vendors: Vendor[], f: FilterState): Vendor[] {
+export function applyFilters(
+  vendors: Vendor[],
+  f: FilterState,
+  unavailableIds?: ReadonlySet<string>,
+): Vendor[] {
   let out = vendors.slice();
   if (f.budget) out = out.filter((v) => v.priceRange === f.budget);
+  // Vendors already booked on the chosen date are not available for it.
+  if (f.date && unavailableIds && unavailableIds.size > 0) {
+    out = out.filter((v) => !unavailableIds.has(v.id));
+  }
 
   if (f.sort === "price-asc") out.sort((a, b) => parseLow(a.priceRange) - parseLow(b.priceRange));
   if (f.sort === "price-desc") out.sort((a, b) => parseLow(b.priceRange) - parseLow(a.priceRange));
