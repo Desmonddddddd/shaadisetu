@@ -34,6 +34,12 @@ npm run vendor:accounts -- revoke <account-email>
 
 Against a non-local database, `approve` and `revoke` also need `--confirm-host=<database host>`.
 
+### Approving from the browser (/admin/vendors)
+
+The owner can approve without a terminal. Set `ADMIN_EMAILS` (comma-separated, case-insensitive) to the owner's email, sign in at `/account/login` with a normal **user** account (not a vendor account) using that email, then open `/admin/vendors`. Vendor sessions are never admin. If `ADMIN_EMAILS` is unset, or the signed-in user is not on it, `/admin` returns 404. The page is not linked from any public navigation.
+
+Per pending application: approve and link to an existing listing (id or exact name; refused if already linked, refused for sample listings `v1`..`v90` unless the sample checkbox is ticked), approve and create a new listing (not verified, `moderationState = pending`), or reject with an optional reason. Active accounts have a Revoke button. Every action re-checks admin, validates with zod, runs in a transaction and writes an `AdminAuditLog` row. If `RESEND_API_KEY` is set, a best-effort approval email is sent; otherwise nothing is sent. The CLI above still works.
+
 ## Architecture
 
 - **Slice A — Vendor Browsing v1** *(shipped)*

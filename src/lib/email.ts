@@ -117,3 +117,14 @@ export async function sendOperatorAlert(text: string): Promise<void> {
     text,
   });
 }
+
+/** Best-effort "you're approved" note to a vendor. Throws when not configured. */
+export async function sendVendorApprovedEmail(to: string, businessName: string): Promise<void> {
+  const html = `
+    <div style="font-family: -apple-system, sans-serif; max-width: 560px;">
+      <h2 style="color: #be185d;">Your ShaadiSetu account is approved</h2>
+      <p>${escapeHtml(businessName)} is now linked to your vendor account. Log in to manage your listing.</p>
+    </div>
+  `;
+  await deliver({ from: FROM, to, subject: "Your ShaadiSetu vendor account is approved", html });
+}

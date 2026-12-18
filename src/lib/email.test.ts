@@ -56,3 +56,15 @@ describe("email send functions resolve only when Resend accepted the message", (
     expect(send).toHaveBeenCalledTimes(2);
   });
 });
+
+describe("sendVendorApprovedEmail", () => {
+  it("escapes the business name and rejects when Resend is not configured", async () => {
+    const m = await import("./email");
+    await m.sendVendorApprovedEmail("v@x.in", "<b>Evil</b>");
+    expect(send.mock.calls[0][0].html).toContain("&lt;b&gt;Evil&lt;/b&gt;");
+    vi.stubEnv("RESEND_API_KEY", "");
+    vi.resetModules();
+    const m2 = await import("./email");
+    await expect(m2.sendVendorApprovedEmail("v@x.in", "X")).rejects.toThrow(/not configured/i);
+  });
+});
