@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { db } from "@/lib/db";
+import { getCitiesWithVendors } from "@/lib/queries/cities";
 import { searchVendors, countVendors, getDistinctPriceRanges } from "@/lib/queries/search";
 import { parsePage, limitForPage, hasMore, pageHref } from "@/lib/listingPage";
 import { ShowMore } from "@/components/vendor/ShowMore";
@@ -34,7 +35,7 @@ export default async function SearchPage({
   const [vendors, total, cities, categories, priceRanges] = await Promise.all([
     searchVendors({ ...filters, limit: limitForPage(page) }),
     countVendors(filters),
-    db.city.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true, state: true } }),
+    getCitiesWithVendors(),
     db.category.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
     getDistinctPriceRanges(),
   ]);

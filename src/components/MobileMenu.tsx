@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import CitySearch from "./CitySearch";
 import { FEATURES } from "@/lib/features";
 
 export default function MobileMenu() {
@@ -28,10 +27,6 @@ export default function MobileMenu() {
 
       {isOpen && (
         <div className="absolute top-full left-0 right-0 bg-cream border-t border-ink/10 shadow-lg z-40 p-4 space-y-4">
-          <div>
-            <p className="text-xs font-semibold text-gray-500 uppercase mb-2">Select City</p>
-            <CitySearch />
-          </div>
           <nav className="flex flex-col gap-2">
             <Link
               href="/about"

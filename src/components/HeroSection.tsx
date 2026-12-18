@@ -1,8 +1,9 @@
 import { db } from "@/lib/db";
+import { getCitiesWithVendors } from "@/lib/queries/cities";
 
 export default async function HeroSection() {
   const [cities, categories] = await Promise.all([
-    db.city.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true, state: true } }),
+    getCitiesWithVendors(),
     db.category.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
   ]);
 

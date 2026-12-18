@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { Vendor } from "@/types/vendor";
+import { EmptyVendorsNotice } from "@/components/vendor/EmptyVendorsNotice";
 import { SampleListingTag } from "@/components/vendor/SampleListingTag";
 import { useCompare } from "@/context/CompareContext";
 import { resolveCover } from "@/lib/vendorImages";
@@ -18,13 +19,7 @@ export function VendorEditorialGrid({ vendors, filtered = false }: Props) {
   if (vendors.length === 0) {
     return (
       <div className="py-20 text-center fade-in">
-        <p className="font-serif-display text-3xl text-ink mb-3">
-          {filtered ? "No vendors match." : "No vendors yet."}
-        </p>
-        <span className="block w-12 h-px bg-champagne mx-auto" />
-        <p className="text-sm text-ink-soft mt-4 font-light">
-          Loosen a filter, or try a different search term.
-        </p>
+        <EmptyVendorsNotice className="" />
         {filtered && (
           <Link
             href="/vendors"

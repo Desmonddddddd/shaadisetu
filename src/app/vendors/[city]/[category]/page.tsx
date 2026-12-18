@@ -52,7 +52,9 @@ export default async function VendorListing({
         <h1 className="text-2xl font-semibold text-slate-900">
           {categoryRow.name} in {cityRow.name}
         </h1>
-        <p className="text-sm text-slate-600">{vendors.length} vendors</p>
+        <p className="text-sm text-slate-600">
+          {vendors.length === 0 ? "No vendors listed yet" : `${vendors.length} ${vendors.length === 1 ? "vendor" : "vendors"}`}
+        </p>
       </header>
 
       <VendorListingFilters
@@ -65,6 +67,8 @@ export default async function VendorListing({
         isAuthed={!!userSess}
         savedVendorIds={savedVendorIds}
         unavailableIds={unavailableIds}
+        cityName={cityRow.name}
+        categoryName={categoryRow.name}
       />
     </main>
   );

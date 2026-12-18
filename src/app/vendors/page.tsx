@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { db } from "@/lib/db";
+import { getCitiesWithVendors } from "@/lib/queries/cities";
 import { FEATURES } from "@/lib/features";
 import { searchVendors, countVendors } from "@/lib/queries/search";
 import { PAGE_SIZE, parsePage, limitForPage, hasMore, pageHref } from "@/lib/listingPage";
@@ -46,7 +47,7 @@ export default async function VendorsPage({
   const [vendors, total, cities, categories, userSess] = await Promise.all([
     searchVendors({ ...filters, limit: limitForPage(page) }),
     countVendors(filters),
-    db.city.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
+    getCitiesWithVendors(),
     db.category.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
     getOptionalUserSession(),
   ]);
