@@ -3,9 +3,9 @@ import { FEATURES } from "@/lib/features";
 import { MuhuratFinder } from "@/components/muhurat/MuhuratFinder";
 
 export const metadata = {
-  title: "Muhurat — Auspicious Wedding Dates 2026-2027 | ShaadiSetu",
+  title: "Muhurat — Indicative Wedding Dates | ShaadiSetu",
   description:
-    "Find shubh muhurat dates for vivah, sagai, and griha pravesh across 2026-2027. Tithi, nakshatra, and paksha for each date — explained in plain English.",
+    "Upcoming indicative dates for vivah, sagai, and griha pravesh with tithi, nakshatra, and paksha. Please confirm every date with your pandit or a current panchang.",
 };
 
 export default function MuhuratPage() {
@@ -34,9 +34,9 @@ export default function MuhuratPage() {
             <span className="italic text-champagne">For planning ahead.</span>
           </h1>
           <p className="fade-up stagger-2 mt-5 text-cream/80 max-w-2xl mx-auto font-light text-sm md:text-base">
-            Curated shubh muhurat dates for vivah, sagai, and griha pravesh
-            across 2026 and 2027. Every date listed with its tithi, nakshatra,
-            and paksha — so you know <em>why</em> it&apos;s auspicious, not just that it is.
+            Upcoming dates for vivah, sagai, and griha pravesh, each with its
+            tithi, nakshatra, and paksha. These are indicative only: please
+            confirm with your pandit or a current panchang before you book.
           </p>
           {FEATURES.kundli && (
             <div className="fade-up stagger-3 mt-7 flex items-center justify-center gap-3 text-[0.7rem] uppercase tracking-[0.22em]">
@@ -63,9 +63,10 @@ export default function MuhuratPage() {
       <section className="pb-16 md:pb-24">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <p className="text-[0.7rem] uppercase tracking-[0.18em] text-ink-soft leading-relaxed">
-            Dates curated from standard Hindu Panchang almanacs. For your specific
-            chart, region, and family tradition, consult a registered jyotish before
-            fixing the muhurat.
+            This list was entered by hand and is not taken from a live panchang.
+            Dates in Kharmas or Adhik Maas are generally avoided for weddings.
+            For your chart, region, and family tradition, confirm with your
+            pandit or a current panchang before fixing the muhurat.
           </p>
         </div>
       </section>

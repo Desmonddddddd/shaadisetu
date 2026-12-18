@@ -4,9 +4,9 @@ import { FEATURES } from "@/lib/features";
 import { RevealOnScroll } from "@/components/editorial/RevealOnScroll";
 
 export const metadata = {
-  title: "Muhurat — Kundli matching & auspicious dates | ShaadiSetu",
+  title: "Muhurat — Kundli matching & indicative dates | ShaadiSetu",
   description:
-    "Vedic kundli matching and curated auspicious wedding dates. Computed traditionally, explained in plain English.",
+    "Vedic kundli matching and indicative wedding dates. Please confirm dates with your pandit or a current panchang.",
 };
 
 const features = [
@@ -24,9 +24,9 @@ const features = [
     href: "/muhurat/dates",
     eyebrow: "Shubh Vivah",
     title: "Auspicious Dates.",
-    italic: "Picked from the Panchang.",
+    italic: "Indicative, confirm with your pandit.",
     blurb:
-      "Curated shubh muhurat dates for vivah, sagai, and griha pravesh across 2026 and 2027. Every date listed with its tithi, nakshatra, and paksha.",
+      "Upcoming indicative dates for vivah, sagai, and griha pravesh, each with its tithi, nakshatra, and paksha. Confirm with your pandit or a current panchang.",
     cover:
       "https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=1600&q=80",
   },
@@ -62,8 +62,8 @@ export default function MuhuratHubPage() {
           </h1>
           <p className="fade-up stagger-2 mt-6 text-cream/80 max-w-2xl mx-auto leading-relaxed font-light text-base md:text-lg">
             Two traditional Vedic services, modernised. Match compatibility
-            between two birth charts, or browse curated auspicious dates from
-            the Panchang. Honest interpretation, no fearmongering.
+            between two birth charts, or browse indicative auspicious dates
+            (confirm with your pandit). Honest interpretation, no fearmongering.
           </p>
         </div>
       </section>

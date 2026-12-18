@@ -1,6 +1,7 @@
-// Curated muhurat (auspicious date) data for 2026-2027.
-// Sourced from standard Hindu Panchang almanacs. This is a manual curation —
-// for production accuracy, consult a registered jyotish before fixing dates.
+// Indicative muhurat (auspicious date) list for 2026-2027, entered by hand.
+// It has NOT been checked against a current panchang, and some dates may fall
+// in Kharmas or Adhik Maas. The site shows only dates that have not passed and
+// labels them indicative. Do not describe this list as taken from the Panchang.
 
 export type Ceremony = "vivah" | "sagai" | "griha-pravesh" | "mundan";
 export type Grade = "best" | "good" | "ok";
@@ -108,4 +109,17 @@ export function findMuhurats(opts: {
     if (opts.grade && m.grade !== opts.grade) return false;
     return true;
   }).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export const MUHURAT_DISCLAIMER =
+  "Indicative, please confirm with your pandit or a current panchang.";
+
+/** Today's date in India as YYYY-MM-DD (the muhurat list is for Indian weddings). */
+export function todayInIndia(now: Date = new Date()): string {
+  return now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+}
+
+/** Dates that have not passed (today counts), soonest first. */
+export function upcomingMuhurats(today: string = todayInIndia()): Muhurat[] {
+  return MUHURAT_DATES.filter((m) => m.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 }

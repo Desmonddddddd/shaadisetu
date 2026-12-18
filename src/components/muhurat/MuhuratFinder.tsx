@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 import {
   CEREMONY_LABELS,
   GRADE_LABELS,
-  MUHURAT_DATES,
+  MUHURAT_DISCLAIMER,
+  upcomingMuhurats,
   type Ceremony,
   type Grade,
   type Muhurat,
@@ -17,18 +18,20 @@ const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-const YEARS_AVAILABLE = Array.from(
-  new Set(MUHURAT_DATES.map((m) => new Date(m.date).getFullYear())),
-).sort();
-
 export function MuhuratFinder() {
-  const [year, setYear] = useState<number>(YEARS_AVAILABLE[0] ?? 2026);
+  // Only dates that have not passed are shown.
+  const upcoming = useMemo(() => upcomingMuhurats(), []);
+  const YEARS_AVAILABLE = useMemo(
+    () => Array.from(new Set(upcoming.map((m) => new Date(m.date).getFullYear()))).sort(),
+    [upcoming],
+  );
+  const [year, setYear] = useState<number>(YEARS_AVAILABLE[0] ?? new Date().getFullYear());
   const [monthIdx, setMonthIdx] = useState<number>(0); // 0 = all
   const [ceremony, setCeremony] = useState<Ceremony | "all">("all");
   const [grade, setGrade] = useState<Grade | "all">("all");
 
   const filtered = useMemo(() => {
-    return MUHURAT_DATES.filter((m) => {
+    return upcoming.filter((m) => {
       const d = new Date(m.date);
       if (d.getFullYear() !== year) return false;
       if (monthIdx !== 0 && d.getMonth() + 1 !== monthIdx) return false;
@@ -36,7 +39,7 @@ export function MuhuratFinder() {
       if (grade !== "all" && m.grade !== grade) return false;
       return true;
     }).sort((a, b) => a.date.localeCompare(b.date));
-  }, [year, monthIdx, ceremony, grade]);
+  }, [upcoming, year, monthIdx, ceremony, grade]);
 
   return (
     <div className="space-y-8">
@@ -97,16 +100,20 @@ export function MuhuratFinder() {
         <p className="mt-4 text-[0.62rem] uppercase tracking-[0.22em] text-ink-soft">
           {filtered.length} {filtered.length === 1 ? "date" : "dates"} found
         </p>
+        <p className="mt-2 text-xs text-ink-soft">
+          {MUHURAT_DISCLAIMER} Dates in Kharmas or Adhik Maas are generally
+          avoided for weddings, so check a date against both before you book.
+        </p>
       </div>
 
       {/* RESULTS */}
       {filtered.length === 0 ? (
         <div className="py-16 text-center">
           <p className="font-serif-display text-2xl text-ink mb-3">
-            No dates match those filters.
+            No upcoming dates match those filters.
           </p>
           <p className="text-sm text-ink-soft font-light">
-            Try widening the month range or grade.
+            Try widening the month range or grade, or ask your pandit for dates.
           </p>
         </div>
       ) : (
@@ -175,6 +182,10 @@ function MuhuratCard({ muhurat, index }: { muhurat: Muhurat; index: number }) {
           <dd className="text-ink capitalize">{muhurat.paksha}</dd>
         </div>
       </dl>
+
+      <p className="mt-3 text-[0.6rem] uppercase tracking-[0.16em] text-ink-soft/80">
+        Indicative, confirm with your pandit
+      </p>
 
       {muhurat.note && (
         <p className="mt-3 text-xs text-ink-soft/80 italic font-light leading-relaxed border-t border-ink/8 pt-3">
