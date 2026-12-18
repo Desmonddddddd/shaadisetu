@@ -8,7 +8,7 @@ import { FadeOnScroll } from "@/components/editorial/FadeOnScroll";
 export const metadata = {
   title: "By Event & Budget — ShaadiSetu",
   description:
-    "Plan a wedding by total budget, or browse vendors by ceremony — haldi, mehendi, sangeet, pheras, reception. Curated lists, editorial layout.",
+    "Plan a wedding by total budget, or browse vendors by ceremony — haldi, mehendi, sangeet, pheras, reception. Early access.",
 };
 
 export default function FunctionsHubPage() {

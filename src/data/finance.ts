@@ -32,7 +32,7 @@ export const FINANCE_PRODUCTS: FinanceProductSpec[] = [
     title: "Insure the day so you can",
     italicWord: "actually enjoy it.",
     blurb:
-      "From a vendor no-show to a venue fire, wedding insurance covers the things you cannot replan in 24 hours. Premiums start at a fraction of a single decor invoice.",
+      "From a vendor no-show to a venue fire, wedding insurance covers the things you cannot replan in 24 hours.",
     hero: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=2400&q=80",
     whatItIs: [
       "A short-term insurance contract — typically 7 to 30 days — that reimburses you for losses tied to your wedding events.",

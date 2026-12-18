@@ -43,9 +43,8 @@ export function ConciergeTeaser() {
         </h2>
 
         <p className="scroll-reveal mt-6 text-cream/85 max-w-2xl mx-auto leading-relaxed font-light text-base md:text-lg" data-delay={200}>
-          Six honest questions. A real plan in return — vendor names, rupee
-          allocations, ceremony-by-ceremony picks. Built the way a senior
-          planner would brief you over coffee.
+          Six questions. A starting plan in return — rupee allocations and
+          vendor listings to look at, ceremony by ceremony.
         </p>
 
         {/* Sample Q teaser */}

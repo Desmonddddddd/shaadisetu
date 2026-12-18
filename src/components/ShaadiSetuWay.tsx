@@ -27,7 +27,7 @@ const steps: Step[] = [
   {
     number: "IV",
     title: "Send the enquiry",
-    short: "One form, one inbox. Vendors reply directly to you.",
+    short: "One form. The vendor can contact you directly with the details you give.",
   },
   {
     number: "V",
