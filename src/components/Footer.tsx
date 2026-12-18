@@ -113,7 +113,7 @@ export default function Footer() {
                     <circle cx="12" cy="10" r="3" />
                   </svg>
                 }
-                label="Chandigarh, India"
+                label="Chandigarh · Patiala · Saharanpur · Amritsar"
               />
             </div>
 
