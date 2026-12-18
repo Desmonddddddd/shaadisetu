@@ -118,3 +118,23 @@ describe("vendorFitsTier", () => {
     expect(vendorFitsTier(band, 500_000)).toBe(false);
   });
 });
+
+describe("seed package prices", () => {
+  it("never reads a 'Lakh' range as its bare lower number", async () => {
+    const { packagesByVendor } = await import("../../prisma/seed-data/packages");
+    const { sampleVendors } = await import("../../prisma/seed-data/vendors");
+    for (const v of sampleVendors) {
+      const band = parsePriceBand(v.priceRange);
+      if (!band) continue;
+      expect(packagesByVendor[v.id][0].price).toBe(Math.round(band.min));
+    }
+  });
+});
+
+describe("open-ended and crore prices", () => {
+  it("reads '₹5 Lakh+' and Cr ranges", () => {
+    expect(parsePriceBand("₹5 Lakh+")).toMatchObject({ min: 500000, max: 500000 });
+    expect(parsePriceBand("₹50 Lakh-1 Cr")).toMatchObject({ min: 5000000, max: 10000000 });
+    expect(parsePriceBand("₹1-2 Cr")).toMatchObject({ min: 10000000, max: 20000000 });
+  });
+});

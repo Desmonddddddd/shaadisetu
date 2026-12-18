@@ -12,7 +12,7 @@ const LAKH = 100_000;
 const CRORE = 10_000_000;
 
 function parseToken(raw: string): number | null {
-  const t = raw.trim().toLowerCase().replace(/[₹,\s]/g, "");
+  const t = raw.trim().toLowerCase().replace(/[₹,\s+]/g, "");
   if (!t) return null;
 
   // Match number + optional suffix

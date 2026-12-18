@@ -1,4 +1,5 @@
 import { sampleVendors, Vendor } from "./vendors";
+import { parsePriceBand } from "../../src/lib/pricing";
 
 export interface Package {
   tier: "basic" | "standard" | "premium";
@@ -8,15 +9,11 @@ export interface Package {
   popular?: boolean;
 }
 
-// Parse the lowest INR amount mentioned in vendor.priceRange (e.g. "₹75K-2 Lakh" -> 75000)
+// Lowest INR amount in vendor.priceRange. Uses the same parser as the app, so a
+// shared trailing unit ("₹5-15 Lakh") applies to the lower bound too (5 lakh, not 5).
 function parseLow(range: string): number {
-  const m = range.match(/₹\s*([\d.]+)\s*(K|Lakh|L)?/i);
-  if (!m) return 25_000;
-  const n = parseFloat(m[1]);
-  const unit = (m[2] || "").toLowerCase();
-  if (unit.startsWith("l")) return Math.round(n * 100_000);
-  if (unit === "k") return Math.round(n * 1000);
-  return Math.round(n);
+  const band = parsePriceBand(range);
+  return band ? Math.round(band.min) : 25_000;
 }
 
 const FEATURES: Record<string, string[]> = {

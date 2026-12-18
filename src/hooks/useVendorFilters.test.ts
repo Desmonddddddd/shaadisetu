@@ -33,5 +33,8 @@ describe("parseLow", () => {
     expect(parseLow("₹1000-2000/plate")).toBe(1000);
     expect(parseLow("₹5 Lakh+")).toBe(500000);
     expect(parseLow("Under ₹1 Lakh")).toBe(0);
+    expect(parseLow("₹5-15 Lakh")).toBe(500000);
+    expect(parseLow("₹1-2 Cr")).toBe(10000000);
+    expect(parseLow("₹50 Lakh-1 Cr")).toBe(5000000);
   });
 });

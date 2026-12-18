@@ -22,7 +22,13 @@ const filterSchema = z.object({
   sort: z.enum(["default", "price-asc", "price-desc"]).catch("default"),
 });
 
-const UNIT: Record<string, number> = { k: 1000, l: 100_000, lakh: 100_000 };
+const UNIT: Record<string, number> = {
+  k: 1000,
+  l: 100_000,
+  lakh: 100_000,
+  cr: 10_000_000,
+  crore: 10_000_000,
+};
 
 /**
  * Lowest amount in a price label such as "₹2-5 Lakh" (2 lakh), "₹50K-2 Lakh"
@@ -31,7 +37,7 @@ const UNIT: Record<string, number> = { k: 1000, l: 100_000, lakh: 100_000 };
  */
 export function parseLow(range: string): number {
   if (/^\s*under/i.test(range)) return 0;
-  const m = range.match(/₹\s*([\d.]+)\s*(K|Lakh|L)?(?:\s*[-–]\s*([\d.]+)\s*(K|Lakh|L)?)?/i);
+  const m = range.match(/₹\s*([\d.]+)\s*(Crore|Cr|K|Lakh|L)?(?:\s*[-–]\s*([\d.]+)\s*(Crore|Cr|K|Lakh|L)?)?/i);
   if (!m) return 0;
   const low = parseFloat(m[1]);
   const lowUnit = UNIT[(m[2] || "").toLowerCase()];
