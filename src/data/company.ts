@@ -4,5 +4,5 @@ export const COMPANY: Record<"legalName" | "email" | "phone" | "address", string
   legalName: null, // registered name of whoever operates the site
   email: null, // an inbox that really receives mail
   phone: "+91 73108 15050",
-  address: "Chandigarh, India", // add the full registered address when available
+  address: "Chandigarh · Patiala · Saharanpur · Amritsar", // add the full registered address when available
 };

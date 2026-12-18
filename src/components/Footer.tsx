@@ -64,7 +64,6 @@ export default function Footer() {
 
             {/* Contact details — filled from src/data/company.ts */}
             <div className="mt-8 space-y-3 text-sm font-light text-cream/70">
-              <p><CompanyDetail field="email" /></p>
               <p><CompanyDetail field="phone" /></p>
               <p><CompanyDetail field="address" /></p>
             </div>
