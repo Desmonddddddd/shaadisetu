@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CuratedRequestButton from "@/components/CuratedRequestButton";
 import { CompanyDetail } from "@/components/CompanyDetail";
+import { buildWhatsappUrl } from "@/lib/whatsapp";
 
 const COLUMNS = [
   {
@@ -35,6 +36,11 @@ const COLUMNS = [
     heading: "Company",
     links: [
       { label: "About Us", href: "/about" },
+      {
+        label: "Contact on WhatsApp",
+        href: buildWhatsappUrl({ context: "Sent from the ShaadiSetu website footer" }),
+        external: true,
+      },
     ],
   },
 ];
@@ -79,12 +85,23 @@ export default function Footer() {
                 <ul className="space-y-3">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-sm font-light text-cream/65 hover:text-cream transition-colors editorial-link"
-                      >
-                        {link.label}
-                      </Link>
+                      {"external" in link ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-light text-cream/65 hover:text-cream transition-colors editorial-link"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="text-sm font-light text-cream/65 hover:text-cream transition-colors editorial-link"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

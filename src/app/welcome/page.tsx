@@ -82,7 +82,7 @@ export default function WelcomePage() {
           <p className="mt-12 text-center text-[0.7rem] uppercase tracking-[0.24em] text-ink-soft">
             Not sure?{" "}
             <Link href="/about" className="editorial-link text-bordeaux">
-              Read the manifesto
+              Read about ShaadiSetu
             </Link>
           </p>
         </div>
