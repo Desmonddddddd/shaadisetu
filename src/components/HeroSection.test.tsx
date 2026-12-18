@@ -25,4 +25,12 @@ describe("HeroSection search", () => {
     // an Enter keypress in the keyword box submits because it is inside the form with a submit button
     expect(form.contains(screen.getByLabelText("Search vendors"))).toBe(true);
   });
+
+  it("states honestly what the site is, with no invented numbers", async () => {
+    const { container } = render(await HeroSection());
+    const text = container.textContent ?? "";
+    expect(text).toMatch(/early access/i);
+    expect(text).toMatch(/Chandigarh, Patiala, Saharanpur, Amritsar/);
+    expect(text).not.toMatch(/\d[\d,]*\+/);
+  });
 });

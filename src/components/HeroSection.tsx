@@ -32,7 +32,7 @@ export default async function HeroSection() {
           <div className="hero-animate hero-delay-1 flex items-center justify-center gap-3 mb-8">
             <span className="block w-12 h-px bg-champagne" />
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-champagne">
-              Plan an Indian wedding
+              Early access · Wedding directory
             </p>
             <span className="block w-12 h-px bg-champagne" />
           </div>
@@ -46,8 +46,10 @@ export default async function HeroSection() {
 
           {/* Subtitle */}
           <p className="hero-animate hero-delay-3 mt-8 text-base md:text-lg text-cream/80 max-w-xl mx-auto leading-relaxed font-light tracking-wide">
-            Browse wedding vendors by city and category, then plan your budget
-            and checklist in one place.
+            A wedding vendor directory with budget and checklist tools, for
+            Chandigarh, Patiala, Saharanpur, Amritsar and other cities. We are
+            in early access: listings are still being added, and some are
+            marked as samples.
           </p>
 
           {/* Search bar */}
