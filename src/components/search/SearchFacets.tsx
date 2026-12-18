@@ -32,14 +32,17 @@ export function SearchFacets({ cities, categories, priceRanges, current }: Props
     const next = new URLSearchParams(params.toString());
     if (value === undefined || value === "") next.delete(key);
     else next.set(key, value);
-    router.push(`/search?${next.toString()}`);
+    next.delete("page"); // a new filter starts again from the first page
+    const qs = next.toString();
+    router.push(qs ? `/search?${qs}` : "/search");
   }
 
   function clearAll() {
     const next = new URLSearchParams();
     const q = params.get("q");
     if (q) next.set("q", q);
-    router.push(`/search?${next.toString()}`);
+    const qs = next.toString();
+    router.push(qs ? `/search?${qs}` : "/search");
   }
 
   const hasFilters = current.city || current.category || current.price;

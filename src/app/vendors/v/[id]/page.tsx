@@ -4,6 +4,7 @@ import { getVendorProfile } from "@/lib/queries/vendors";
 import { getOptionalUserSession } from "@/lib/auth/session";
 import { isVendorSaved } from "@/lib/queries/saved";
 import { VendorProfileHero } from "@/components/vendor/VendorProfileHero";
+import { resolvePortfolio } from "@/lib/vendorImages";
 import { VendorPortfolio } from "@/components/vendor/VendorPortfolio";
 import { VendorPackages } from "@/components/vendor/VendorPackages";
 import { VendorAvailabilityCalendar } from "@/components/vendor/VendorAvailabilityCalendar";
@@ -56,7 +57,7 @@ export default async function VendorProfile({
           <h2 className="text-lg font-semibold text-slate-900 mb-2">About</h2>
           <p className="text-slate-700">{vendor.description}</p>
         </section>
-        <VendorPortfolio images={vendor.portfolio} />
+        <VendorPortfolio images={resolvePortfolio(vendor, vendor.portfolio)} />
         <VendorPackages packages={vendor.packages} />
         <VendorAvailabilityCalendar bookedDates={bookedDates} />
       </div>

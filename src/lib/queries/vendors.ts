@@ -29,7 +29,7 @@ export async function getVendorsForListing(params: {
   categoryId: string;
 }): Promise<Vendor[]> {
   const rows = await db.vendor.findMany({
-    where: { cityId: params.cityId, categoryId: params.categoryId },
+    where: { cityId: params.cityId, categoryId: params.categoryId, moderationState: "live" },
     orderBy: { name: "asc" },
     include: { city: { select: { name: true } } },
   });

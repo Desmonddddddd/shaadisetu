@@ -7,6 +7,7 @@ export interface SearchParams {
   categoryId?: string;
   priceRange?: string;
   limit?: number;
+  offset?: number;
 }
 
 interface RawRow {
@@ -50,10 +51,8 @@ function decodeTags(tagsJson: string): string[] {
  * tsvector index (Prisma's typed query builder doesn't expose tsvector
  * operators).
  */
-export async function searchVendors(params: SearchParams): Promise<Vendor[]> {
-  const limit = Math.min(params.limit ?? 50, 100);
+function buildWhere(params: SearchParams): { where: string; args: unknown[]; rankExpr: string } {
   const q = params.q?.trim() ?? "";
-
   // Build a list of conditions; raw SQL with $N placeholders.
   const conds: string[] = [`v."moderationState" = 'live'`];
   const args: unknown[] = [];
@@ -74,9 +73,27 @@ export async function searchVendors(params: SearchParams): Promise<Vendor[]> {
     conds.push(`v."searchVector" @@ plainto_tsquery('simple', ${queryParam})`);
     rankExpr = `ts_rank(v."searchVector", plainto_tsquery('simple', ${queryParam}))`;
   }
+  return { where: conds.join(" AND "), args, rankExpr };
+}
 
-  const where = conds.join(" AND ");
-  const limitParam = bind(limit);
+/** Total number of live vendors matching the filters, independent of paging. */
+export async function countVendors(params: SearchParams): Promise<number> {
+  const { where, args } = buildWhere(params);
+  const rows = await db.$queryRawUnsafe<{ count: bigint | number }[]>(
+    `SELECT COUNT(*) AS "count" FROM "Vendor" v WHERE ${where}`,
+    ...args,
+  );
+  return Number(rows[0]?.count ?? 0);
+}
+
+export async function searchVendors(params: SearchParams): Promise<Vendor[]> {
+  const limit = Math.min(Math.max(params.limit ?? 50, 1), 200);
+  const offset = Math.max(params.offset ?? 0, 0);
+  const { where, args, rankExpr } = buildWhere(params);
+  args.push(limit);
+  const limitParam = `$${args.length}`;
+  args.push(offset);
+  const offsetParam = `$${args.length}`;
 
   const sql = `
     SELECT
@@ -89,8 +106,8 @@ export async function searchVendors(params: SearchParams): Promise<Vendor[]> {
     FROM "Vendor" v
     JOIN "City" c ON c."id" = v."cityId"
     WHERE ${where}
-    ORDER BY "rank" DESC, v."name" ASC
-    LIMIT ${limitParam}
+    ORDER BY "rank" DESC, v."name" ASC, v."id" ASC
+    LIMIT ${limitParam} OFFSET ${offsetParam}
   `;
 
   const rows = await db.$queryRawUnsafe<RawRow[]>(sql, ...args);

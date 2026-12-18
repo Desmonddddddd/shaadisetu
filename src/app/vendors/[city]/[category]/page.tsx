@@ -13,10 +13,13 @@ interface Params {
 
 export default async function VendorListing({
   params,
+  searchParams,
 }: {
   params: Promise<Params>;
+  searchParams: Promise<{ date?: string }>;
 }) {
   const { city, category } = await params;
+  const { date } = await searchParams;
   const cityRow = await db.city.findUnique({ where: { slug: city } });
   const categoryRow = await db.category.findUnique({ where: { id: category } });
   if (!cityRow || !categoryRow) notFound();
@@ -25,6 +28,18 @@ export default async function VendorListing({
     cityId: cityRow.id,
     categoryId: categoryRow.id,
   });
+
+  // Vendors already booked on the chosen date, so the Date filter really filters.
+  const validDate = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined;
+  const unavailableIds = validDate
+    ? (
+        await db.bookedDate.findMany({
+          where: { date: validDate, vendorId: { in: vendors.map((v) => v.id) } },
+          select: { vendorId: true },
+        })
+      ).map((b) => b.vendorId)
+    : [];
+  const priceRanges = Array.from(new Set(vendors.map((v) => v.priceRange))).sort();
 
   const userSess = await getOptionalUserSession();
   const savedVendorIds = userSess
@@ -40,11 +55,16 @@ export default async function VendorListing({
         <p className="text-sm text-slate-600">{vendors.length} vendors</p>
       </header>
 
-      <VendorListingFilters cityName={cityRow.name} categoryName={categoryRow.name} />
+      <VendorListingFilters
+        cityName={cityRow.name}
+        categoryName={categoryRow.name}
+        budgetOptions={priceRanges}
+      />
       <VendorListingResults
         vendors={vendors}
         isAuthed={!!userSess}
         savedVendorIds={savedVendorIds}
+        unavailableIds={unavailableIds}
       />
     </main>
   );
