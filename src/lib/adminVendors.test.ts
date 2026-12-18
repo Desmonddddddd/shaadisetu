@@ -5,13 +5,14 @@ import {
   approveAndCreate,
   rejectAccount,
   revokeAccount,
+  setListingVisibility,
   type AdminDb,
 } from "./adminVendors";
 
 function makeDb() {
   const db = {
     vendorAccount: { findUnique: vi.fn(), updateMany: vi.fn() },
-    vendor: { findUnique: vi.fn(), findMany: vi.fn(), create: vi.fn() },
+    vendor: { findUnique: vi.fn(), findMany: vi.fn(), create: vi.fn(), update: vi.fn() },
     city: { findUnique: vi.fn() },
     category: { findUnique: vi.fn() },
     adminAuditLog: { create: vi.fn() },
@@ -207,5 +208,29 @@ describe("revokeAccount", () => {
 
   it("refuses an account that is not active", async () => {
     expect(await revokeAccount(as(), ADMIN, { accountId: "acc1" })).toEqual({ ok: false, code: "not_active" });
+  });
+});
+
+describe("setListingVisibility", () => {
+  it("publishes and unpublishes, auditing each", async () => {
+    db.vendor.findUnique.mockResolvedValue({ id: "ven_abc", name: "Studio" });
+    expect((await setListingVisibility(as(), ADMIN, { vendorId: "ven_abc", live: true })).ok).toBe(true);
+    expect(db.vendor.update).toHaveBeenLastCalledWith({ where: { id: "ven_abc" }, data: { moderationState: "live" } });
+    expect(db.adminAuditLog.create.mock.calls[0][0].data).toMatchObject({ action: "vendor.publish", targetId: "ven_abc" });
+    await setListingVisibility(as(), ADMIN, { vendorId: "ven_abc", live: false });
+    expect(db.vendor.update).toHaveBeenLastCalledWith({ where: { id: "ven_abc" }, data: { moderationState: "pending" } });
+    expect(db.adminAuditLog.create.mock.calls[1][0].data.action).toBe("vendor.unpublish");
+  });
+
+  it("refuses sample listings without the ack, allows with it", async () => {
+    db.vendor.findUnique.mockResolvedValue({ id: "v3", name: "Demo" });
+    expect(await setListingVisibility(as(), ADMIN, { vendorId: "v3", live: false })).toEqual({ ok: false, code: "sample_needs_ack" });
+    expect(db.vendor.update).not.toHaveBeenCalled();
+    expect((await setListingVisibility(as(), ADMIN, { vendorId: "v3", live: false, acknowledgeSample: true })).ok).toBe(true);
+  });
+
+  it("reports a missing listing", async () => {
+    db.vendor.findUnique.mockResolvedValue(null);
+    expect(await setListingVisibility(as(), ADMIN, { vendorId: "x", live: true })).toEqual({ ok: false, code: "vendor_missing" });
   });
 });

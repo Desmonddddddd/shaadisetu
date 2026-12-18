@@ -45,6 +45,11 @@ const rejectSchema = z.object({
   accountId: id,
   reason: z.string().trim().max(500).optional(),
 });
+const visibilitySchema = z.object({
+  vendorId: id,
+  live: z.boolean(),
+  acknowledgeSample: z.boolean().optional(),
+});
 const revokeSchema = z.object({ accountId: id });
 
 type Tx = Parameters<Parameters<AdminDb["$transaction"]>[0]>[0];
@@ -221,5 +226,34 @@ export async function revokeAccount(db: AdminDb, actorEmail: string, input: { ac
       `revoked ${account.email} (was linked to ${account.vendorId ?? "nothing"})`,
     );
     return { email: account.email };
+  });
+}
+
+/** Publish (live) or unpublish (pending) a listing. Sample listings need the explicit ack. */
+export async function setListingVisibility(
+  db: AdminDb,
+  actorEmail: string,
+  input: { vendorId: string; live: boolean; acknowledgeSample?: boolean },
+) {
+  const p = visibilitySchema.safeParse(input);
+  if (!p.success) return { ok: false, code: "invalid" } as Fail;
+  return run(db, async (tx) => {
+    const vendor = await tx.vendor.findUnique({
+      where: { id: p.data.vendorId },
+      select: { id: true, name: true },
+    });
+    if (!vendor) throw new Abort("vendor_missing");
+    const sample = isSampleListing(vendor);
+    if (sample && !p.data.acknowledgeSample) throw new Abort("sample_needs_ack");
+    const state = p.data.live ? "live" : "pending";
+    await tx.vendor.update({ where: { id: vendor.id }, data: { moderationState: state } });
+    await audit(
+      tx,
+      actorEmail,
+      p.data.live ? "vendor.publish" : "vendor.unpublish",
+      vendor.id,
+      `${vendor.name} set to ${state}${sample ? " [sample listing acknowledged]" : ""}`,
+    );
+    return { vendorName: vendor.name };
   });
 }

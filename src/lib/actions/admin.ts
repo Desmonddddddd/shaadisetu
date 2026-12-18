@@ -12,6 +12,7 @@ import {
   approveAndLink,
   rejectAccount,
   revokeAccount,
+  setListingVisibility,
 } from "@/lib/adminVendors";
 import { sendVendorApprovedEmail } from "@/lib/email";
 
@@ -76,4 +77,16 @@ export async function revokeAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin();
   const r = await revokeAccount(db, admin.email, { accountId: str(formData, "accountId") });
   finish(r, "revoked");
+}
+
+export async function setVisibilityAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin();
+  const live = str(formData, "live") === "true";
+  const r = await setListingVisibility(db, admin.email, {
+    vendorId: str(formData, "vendorId"),
+    live,
+    acknowledgeSample: formData.get("ackSample") === "on",
+  });
+  revalidatePath("/", "layout");
+  finish(r, live ? "published" : "unpublished");
 }

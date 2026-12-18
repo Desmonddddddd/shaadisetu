@@ -7,6 +7,7 @@ const core = vi.hoisted(() => ({
   approveAndCreate: vi.fn(),
   rejectAccount: vi.fn(),
   revokeAccount: vi.fn(),
+  setListingVisibility: vi.fn(),
 }));
 const redirect = vi.hoisted(() =>
   vi.fn((url: string) => {
@@ -27,6 +28,7 @@ import {
   approveCreateAction,
   rejectAction,
   revokeAction,
+  setVisibilityAction,
 } from "./admin";
 
 const form = (o: Record<string, string>) => {
@@ -58,6 +60,7 @@ describe("every action re-checks admin first", () => {
     ["approveCreate", () => approveCreateAction(form({ accountId: "a" })), "approveAndCreate"],
     ["reject", () => rejectAction(form({ accountId: "a" })), "rejectAccount"],
     ["revoke", () => revokeAction(form({ accountId: "a" })), "revokeAccount"],
+    ["visibility", () => setVisibilityAction(form({ vendorId: "a", live: "true" })), "setListingVisibility"],
   ])("%s does nothing for a non-admin", async (_n, call, fn) => {
     requireAdmin.mockRejectedValue(new Error("NEXT_NOT_FOUND"));
     expect(await run(call())).toBe("NEXT_NOT_FOUND");
@@ -111,5 +114,22 @@ describe("actions", () => {
     });
     core.revokeAccount.mockResolvedValue({ ok: true, email: "s@b.in" });
     expect(await run(revokeAction(form({ accountId: "a" })))).toBe("REDIRECT:/admin/vendors?done=revoked");
+  });
+});
+
+describe("setVisibilityAction", () => {
+  it("passes live flag and sample ack, redirects with a code", async () => {
+    core.setListingVisibility.mockResolvedValue({ ok: true, vendorName: "S" });
+    expect(await run(setVisibilityAction(form({ vendorId: "v1", live: "true", ackSample: "on" })))).toBe(
+      "REDIRECT:/admin/vendors?done=published",
+    );
+    expect(core.setListingVisibility).toHaveBeenCalledWith(expect.anything(), "owner@example.com", {
+      vendorId: "v1",
+      live: true,
+      acknowledgeSample: true,
+    });
+    expect(await run(setVisibilityAction(form({ vendorId: "v1", live: "false" })))).toBe(
+      "REDIRECT:/admin/vendors?done=unpublished",
+    );
   });
 });

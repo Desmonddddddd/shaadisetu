@@ -6,15 +6,18 @@ import {
   approveLinkAction,
   rejectAction,
   revokeAction,
+  setVisibilityAction,
 } from "@/lib/actions/admin";
 
 // Everything rendered below goes through React's escaping; there is no
 // dangerouslySetInnerHTML and no URL-supplied text (only fixed codes).
 const DONE: Record<string, string> = {
   approved: "Account approved and linked.",
-  created: "Listing created and account approved. The listing still needs moderation before it is live.",
+  created: "Listing created and account approved. Use Publish under Active accounts when it should go live.",
   rejected: "Application rejected.",
   revoked: "Account revoked. It is pending and unlinked.",
+  published: "Listing is now live and visible to the public.",
+  unpublished: "Listing hidden from the public (pending).",
 };
 const ERR: Record<string, string> = {
   invalid: "That input was not valid.",
@@ -52,7 +55,7 @@ export default async function AdminVendorsPage({
     }),
     db.vendorAccount.findMany({
       where: { status: "active" },
-      select: { id: true, email: true, vendor: { select: { id: true, name: true } } },
+      select: { id: true, email: true, vendor: { select: { id: true, name: true, moderationState: true } } },
       orderBy: { createdAt: "asc" },
     }),
     db.city.findMany({ select: { id: true, name: true, state: true }, orderBy: { name: "asc" } }),
@@ -171,12 +174,32 @@ export default async function AdminVendorsPage({
                 {a.vendor ? `${a.vendor.name} (${a.vendor.id})` : "No listing"}
               </p>
             </div>
-            <form action={revokeAction}>
-              <input type="hidden" name="accountId" value={a.id} />
-              <button type="submit" className={`${btn} border border-red-300 text-red-700 bg-white`}>
-                Revoke
-              </button>
-            </form>
+            <div className="flex flex-col gap-2 sm:items-end">
+              {a.vendor && (
+                <form action={setVisibilityAction} className="flex flex-wrap items-center gap-2">
+                  <input type="hidden" name="vendorId" value={a.vendor.id} />
+                  <input type="hidden" name="live" value={a.vendor.moderationState === "live" ? "false" : "true"} />
+                  {isSampleListing(a.vendor) && (
+                    <label className="flex items-center gap-1 text-xs text-slate-600">
+                      <input type="checkbox" name="ackSample" />
+                      <span>I understand this is a sample listing</span>
+                    </label>
+                  )}
+                  <span className="text-xs text-slate-500">
+                    {a.vendor.moderationState === "live" ? "Live" : "Not public"}
+                  </span>
+                  <button type="submit" className={`${btn} border border-gray-300 text-slate-800 bg-white`}>
+                    {a.vendor.moderationState === "live" ? "Unpublish" : "Publish"}
+                  </button>
+                </form>
+              )}
+              <form action={revokeAction}>
+                <input type="hidden" name="accountId" value={a.id} />
+                <button type="submit" className={`${btn} border border-red-300 text-red-700 bg-white`}>
+                  Revoke
+                </button>
+              </form>
+            </div>
           </li>
         ))}
       </ul>
