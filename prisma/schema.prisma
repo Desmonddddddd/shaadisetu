@@ -286,3 +286,16 @@ model CuratedRequest {
 
   @@index([notifyStatus, createdAt])
 }
+
+// Append-only record of owner actions taken from /admin.
+model AdminAuditLog {
+  id         String   @id @default(cuid())
+  actorEmail String
+  action     String
+  targetId   String
+  detail     String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([targetId])
+}
