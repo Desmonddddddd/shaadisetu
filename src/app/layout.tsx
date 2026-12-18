@@ -6,7 +6,7 @@ import { CompareTray } from "@/components/compare/CompareTray";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TrackOfTheDay from "@/components/TrackOfTheDay";
-import SaathiChat from "@/components/SaathiChat";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { getOptionalUserSession } from "@/lib/auth/session";
 import "./globals.css";
 
@@ -45,7 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Footer />
             <CompareTray />
             <TrackOfTheDay />
-            <SaathiChat />
+            <WhatsAppButton />
           </CompareProvider>
         </CityProvider>
       </body>
