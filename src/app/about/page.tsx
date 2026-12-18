@@ -104,7 +104,6 @@ export default function AboutPage() {
               ["Browse the directory.", "Filter vendors by city and category, save the ones you like and compare them side by side."],
               ["Send enquiries.", "Use the enquiry form on a vendor profile. Listings marked Sample listing are demo profiles, not real businesses."],
               ["Plan the money.", "Use the budget planner and the checklist, both saved in your browser."],
-              ["Pick a date.", "Browse indicative auspicious dates. Confirm any muhurat with your family jyotish."],
             ].map(([title, copy], i) => (
               <RevealOnScroll key={title} delay={i * 60}>
                 <div className="editorial-card p-8 h-full">

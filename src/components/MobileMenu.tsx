@@ -81,13 +81,15 @@ export default function MobileMenu() {
                 Stories
               </Link>
             )}
-            <Link
-              href="/muhurat"
-              onClick={() => setIsOpen(false)}
-              className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-cream-soft rounded-lg transition-colors"
-            >
-              Muhurat
-            </Link>
+            {FEATURES.muhurat && (
+              <Link
+                href="/muhurat"
+                onClick={() => setIsOpen(false)}
+                className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-cream-soft rounded-lg transition-colors"
+              >
+                Muhurat
+              </Link>
+            )}
             <Link
               href="/finance"
               onClick={() => setIsOpen(false)}

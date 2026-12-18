@@ -13,7 +13,7 @@ interface Path {
   cover: string;
 }
 
-const paths: Path[] = [
+const allPaths: Path[] = [
   {
     number: "01",
     eyebrow: "By Category",
@@ -57,6 +57,8 @@ const paths: Path[] = [
   },
 ];
 
+const paths = FEATURES.muhurat ? allPaths : allPaths.filter((p) => !p.href.startsWith("/muhurat"));
+
 export default function EntryPaths() {
   const sectionRef = useScrollReveal<HTMLElement>();
 
@@ -73,7 +75,7 @@ export default function EntryPaths() {
           </h2>
           <div className="gold-rule w-32 mx-auto mt-6" />
           <p className="mt-6 text-ink-soft text-sm md:text-base font-light max-w-md mx-auto leading-relaxed">
-            Four paths into the same directory. Pick the one that fits your
+            Three paths into the same directory. Pick the one that fits your
             mood today. Switch any time.
           </p>
         </div>

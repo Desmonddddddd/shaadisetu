@@ -45,7 +45,7 @@ export default function Navbar({ userInitials }: NavbarProps = {}) {
               { label: "Ceremony", href: "/functions" },
               { label: "ShaadiWall", href: "/wall" },
               ...(FEATURES.stories ? [{ label: "Stories", href: "/stories" }] : []),
-              { label: "Muhurat", href: "/muhurat" },
+              ...(FEATURES.muhurat ? [{ label: "Muhurat", href: "/muhurat" }] : []),
               { label: "Finance", href: "/finance" },
             ].map((link) => (
               <Link
